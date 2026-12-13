@@ -1,0 +1,296 @@
+---
+title: Find every integer solution
+description: Use Zryna to solve a bounded quadratic, see when a cart passes the same point twice and reuse the results offline.
+---
+
+What makes **x² − 5x + 6 = 0** true? Try 2. Then try 3. Both work.
+Change the equation below to see when an answer is unique, missing or shared by a whole interval.
+
+<div class="motion-lab equation-lab" id="eq-lab">
+  <div id="eq-load" class="lab-status" role="status">
+    The controls need JavaScript and WebAssembly. The worked examples below also work offline.
+  </div>
+  <fieldset id="eq-controls" disabled>
+    <legend>Choose an example</legend>
+    <div class="lab-presets">
+      <button type="button" data-preset="pair">
+        Two roots
+      </button>
+      <button type="button" data-preset="double">
+        One root
+      </button>
+      <button type="button" data-preset="miss">
+        No roots
+      </button>
+      <button type="button" data-preset="constant">
+        All inputs
+      </button>
+      <button type="button" data-preset="cart">
+        Cart ride
+      </button>
+    </div>
+    <div class="eq-answer" role="status" aria-atomic="true">
+      <p id="eq-formula">ax² + bx + c = target</p>
+      <p id="eq-solutions">Choose a preset or edit the inputs.</p>
+      <p id="eq-proof"></p>
+    </div>
+    <div class="lab-fields" id="eq-roots-fields">
+      <label>
+        a<input id="eq-a" type="text" value="1" />
+      </label>
+      <label>
+        b<input id="eq-b" type="text" value="-5" />
+      </label>
+      <label>
+        c<input id="eq-c" type="text" value="6" />
+      </label>
+      <label>
+        First x<input id="eq-low" type="text" value="0" />
+      </label>
+      <label>
+        Last x<input id="eq-high" type="text" value="5" />
+      </label>
+      <label>
+        Target
+        <input id="eq-target" type="text" value="0" />
+      </label>
+    </div>
+    <div class="lab-fields" id="eq-time-fields" hidden>
+      <label>
+        Start (cm/s)
+        <input id="eq-initial" type="text" value="-4" />
+      </label>
+      <label>
+        Accel. (cm/s²)
+        <input id="eq-acceleration" type="text" value="2" />
+      </label>
+      <label>
+        Target (½ cm)
+        <input id="eq-targetHalfCm" type="text" value="-6" />
+      </label>
+    </div>
+    <p id="eq-hint" class="eq-note"></p>
+    <div id="eq-results" hidden>
+      <figure>
+        <svg id="eq-plot" viewBox="0 0 480 180" role="img" aria-labelledby="eq-caption"></svg>
+        <figcaption id="eq-caption"></figcaption>
+        <div id="eq-window" hidden>
+          <label for="eq-offset">First point on the plot</label>
+          <input type="range" id="eq-offset" min="0" max="1" value="0" />
+          <button type="button" id="eq-other" hidden>
+            Show the other match
+          </button>
+        </div>
+      </figure>
+      <details>
+        <summary>Inspect the plotted values</summary>
+        <table>
+          <thead>
+            <tr>
+              <th id="eq-x-label">x</th>
+              <th id="eq-y-label">Value</th>
+              <th>Match</th>
+            </tr>
+          </thead>
+          <tbody id="eq-rows"></tbody>
+        </table>
+      </details>
+      <details id="eq-data">
+        <summary>Reuse the request and result</summary>
+        <label>
+          Request<textarea rows="3" spellcheck="false" readonly id="eq-request"></textarea>
+        </label>
+        <button type="button" data-copy="request">
+          Copy request
+        </button>
+        <label>
+          Result<textarea rows="3" spellcheck="false" readonly id="eq-result"></textarea>
+        </label>
+        <button type="button" data-copy="result">
+          Copy result
+        </button>
+        <span role="status" id="eq-copy-status"></span>
+      </details>
+    </div>
+  </fieldset>
+</div>
+
+<script type="module" src="/labs/equations/lab.js"></script>
+
+## Read the answer
+
+Start with **Two roots**. Set **First x** to 3. You have removed 2 from the interval,
+so only 3 remains. Change **First x** to 4 and neither answer is in range.
+
+| Preset     | Equation        | Integer solutions in the example           |
+| ---------- | --------------- | ------------------------------------------ |
+| Two roots  | x² − 5x + 6 = 0 | 2 and 3                                    |
+| One root   | x² − 4x + 4 = 0 | 2, counted once                            |
+| No roots   | x² = 2          | None. The two real roots are not integers. |
+| All inputs | 7 = 7           | Every integer from −3 through 3            |
+| Cart ride  | 2t² − 8t = −6   | 1 and 3 seconds                            |
+
+A valid search can return zero matches. An inverted interval or a number outside the
+accepted range is an input error. The controls keep these outcomes separate.
+
+## Write the calculation in Zryna
+
+<a href="/labs/equations/equations.zry" download>
+  Download the complete program
+</a>
+. It uses the existing [control-flow
+profile](/reference/compiler/next/reference/control-flow-modules-v1/). First multiply **a** by **x**
+and add **b**. Multiply that result by **x**, then add **c**.
+
+```ts
+function polynomial(a: i32, b: i32, c: i32, x: i32): i32 {
+  const scaled: i32 = a * x + b;
+  return scaled * x + c;
+}
+```
+
+Each coefficient and each endpoint must be between −1,000 and 1,000. This keeps the
+first intermediate within ±1,001,000 and the final result within ±1,001,001,000.
+A signed `i32` can represent both exactly. Compare directly with the target so even
+the smallest `i32` target needs no subtraction.
+
+The search visits at most 2,001 integers, including both endpoints. After checking the
+bounds, `rootCount` uses this loop.
+
+```ts
+let x: i32 = low;
+let count: i32 = 0;
+while (x <= high) {
+  if (polynomial(a, b, c, x) === target) {
+    count = count + 1;
+  }
+  x = x + 1;
+}
+return count;
+```
+
+`firstRoot` starts at the left endpoint. `lastRoot` starts at the right.
+The page also calls `evaluate` at every integer in the interval and checks the first,
+last and total against those results. If there are more than seven inputs, move the
+slider to inspect a different part of the interval. The answer still covers every input.
+
+| Export                    | No match                                | Invalid input |
+| ------------------------- | --------------------------------------- | ------------- |
+| `firstRoot` or `lastRoot` | 1001                                    | 1002          |
+| `rootCount`               | 0                                       | −1            |
+| `evaluate`                | Always returns a value for valid inputs | 1001001001    |
+
+These return codes belong to this example. None can be confused with a valid answer
+from the same function.
+
+## When does the cart return?
+
+Select **Cart ride**. The cart starts at zero with velocity −4 cm/s and acceleration
+2 cm/s². Its position in half centimeters after **t** seconds is **2t² − 8t**.
+
+| Seconds                      |   0 |   1 |   2 |   3 |   4 |
+| ---------------------------- | --: | --: | --: | --: | --: |
+| Position in half centimeters |   0 |  −6 |  −8 |  −6 |   0 |
+
+The cart passes −3 cm on the way out and again after turning around. Try a target
+of **−8** to find the turn. This mode tests every whole second from 0 through 60.
+For each one it checks the polynomial against the [step-by-step cart simulation](/guides/motion/).
+The initial velocity is limited to ±100 cm/s and the acceleration to ±10 cm/s².
+
+## Run the same request offline
+
+Open **Reuse the request and result** above and copy the request. The two
+WebAssembly modules are fixed Zryna programs. The JavaScript adapter validates each
+request and checks their answers. All calculation stays on your device.
+
+Download these four files into the same empty directory. Keep their original names.
+
+- <a href="/labs/equations/solve.mjs" download>
+    solve.mjs
+  </a>
+  reads one request per line.
+- <a href="/labs/equations/solver.js" download>
+    solver.js
+  </a>
+  checks inputs, module digests and results.
+- <a href="/labs/equations/equations-0a95f337.wasm" download>
+    equations-0a95f337.wasm
+  </a>
+  evaluates and searches integer equations.
+- <a href="/labs/motion/motion-15275256.wasm" download>
+    motion-15275256.wasm
+  </a>
+  computes sums and simulates the cart.
+
+With Node.js 22.22.1 and Bash, run the following.
+
+```bash
+echo '{"op":"time","initial":-4,"acceleration":2,"targetHalfCm":-6}' | node solve.mjs
+```
+
+```json
+{ "ok": true, "op": "time", "status": "two", "count": 2, "values": [1, 3] }
+```
+
+Try all six operations with the <a href="/labs/equations/requests.jsonl" download>sample requests</a>
+and compare the output with the <a href="/labs/equations/expected.jsonl" download>expected results</a>.
+
+```bash
+node solve.mjs < requests.jsonl > results.jsonl
+cmp results.jsonl expected.jsonl
+```
+
+| Operation  | Result                                                              |
+| ---------- | ------------------------------------------------------------------- |
+| `addend`   | Missing signed 32-bit input. `wrapped` records arithmetic overflow. |
+| `evaluate` | Value of the polynomial at x                                        |
+| `roots`    | Integer inputs in the closed interval                               |
+| `position` | Position in half centimeters                                        |
+| `velocity` | Initial velocity in cm/s                                            |
+| `time`     | Whole seconds at the target                                         |
+
+Use one flat JSON object per line. See the <a href="/labs/equations/request.schema.json" download>request schema</a>
+for the exact fields and ranges. Use distinct keys, plain decimal integers and
+unescaped ASCII, up to 512 bytes per line. Fractions, exponent notation and `-0` are
+rejected. An invalid request returns `ok: false`. The batch continues and exits with
+status 1. A startup or runtime failure exits with status 2.
+
+## Rebuild the module
+
+Use the [checkout instructions](/reference/compiler/next/reference/getting-started/)
+at [revision 41c36fef](https://github.com/zryna/zryna/tree/41c36fef08d2b31b828905ea39cecc9861f720e3).
+Save the source as `examples/equations/main.zry` in that checkout, creating the
+directory first. From its root, run the following in Bash.
+
+```bash
+NODE="$(node -p 'process.execPath')"
+cargo run --locked -p zryna -- run examples/equations/main.zry \
+  --profile control-flow-v1 --target webassembly --node "$NODE" \
+  --name equation-check --export rootCount --arg=i32:1 --arg=i32:-5 \
+  --arg=i32:6 --arg=i32:0 --arg=i32:0 --arg=i32:5
+```
+
+Expect `webassembly: i32 2`. Use a fresh name for each run. Change the export to
+`lastRoot` to get 3. To rebuild and compare the exact bytes, run the following.
+
+```bash
+cargo run --locked -p zryna -- build examples/equations/main.zry \
+  --profile control-flow-v1 --target webassembly --name equation-module
+sha256sum examples/equations/main.zry
+sha256sum .zryna/out/equation-module.build/webassembly/equation-module.wasm
+```
+
+Source SHA-256
+
+```text
+04bd48a1509a373cf5588f7c4a9e61de3075248fda5377c244f63da3a911df03
+```
+
+Module SHA-256
+
+```text
+0a95f337668e05a2db317694ef1d5b22cf556604e73523d45c757ea0c00f7eef
+```
+
+The [motion guide](/guides/motion/#reproduce-the-calculation) includes the second
+module’s source and build instructions.

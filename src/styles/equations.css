@@ -1,0 +1,133 @@
+#eq-lab [hidden] {
+	display: none;
+}
+.equation-lab .lab-presets {
+	margin: 0.65rem 0 1rem;
+}
+.equation-lab .lab-presets [aria-pressed='true'] {
+	background: var(--sl-color-accent-high);
+	border-color: var(--sl-color-accent-high);
+	color: var(--sl-color-black);
+}
+.equation-lab .eq-answer {
+	border-left: 0.2rem solid var(--sl-color-accent);
+	padding: 0.3rem 0.9rem;
+	overflow-wrap: anywhere;
+}
+#eq-formula {
+	font: 1.03rem/1.6 var(--sl-font-mono);
+}
+#eq-solutions {
+	color: var(--sl-color-accent-high);
+	font-size: clamp(1.3rem, 5cqi, 1.8rem);
+	line-height: 1.35;
+	font-weight: 700;
+}
+#eq-proof,
+#eq-hint,
+#eq-copy-status {
+	color: var(--sl-color-gray-2);
+	font-size: 0.87rem;
+}
+.equation-lab input {
+	font-variant-numeric: tabular-nums;
+	padding: 0.52rem 0.55rem;
+}
+#eq-results figure {
+	border-block: 1px solid var(--sl-color-gray-5);
+	margin: 1rem 0;
+	padding-block: 0.6rem 0.9rem;
+}
+#eq-plot {
+	max-height: 15rem;
+}
+#eq-plot .eq-target {
+	stroke: var(--sl-color-accent-high);
+	stroke-width: 2;
+	stroke-dasharray: 6 5;
+}
+#eq-plot .eq-stem {
+	stroke: var(--sl-color-gray-4);
+	stroke-width: 1.5;
+}
+#eq-plot .eq-sample {
+	fill: var(--sl-color-gray-2);
+}
+#eq-plot .eq-hit {
+	fill: var(--sl-color-black);
+	stroke: var(--sl-color-accent-high);
+	stroke-width: 4;
+}
+#eq-caption {
+	margin-top: 0.5rem;
+}
+#eq-window {
+	margin-top: 0.85rem;
+}
+#eq-offset {
+	padding: 0;
+	height: 2rem;
+	accent-color: var(--sl-color-accent);
+	cursor: pointer;
+}
+#eq-results details + details {
+	margin-top: 1rem;
+}
+#eq-results table {
+	font-variant-numeric: tabular-nums;
+	margin-top: 0.6rem;
+}
+#eq-results :is(th, td) {
+	padding: 0.3rem 0.5rem;
+}
+#eq-data label {
+	display: block;
+	margin-top: 0.8rem;
+}
+#eq-data textarea {
+	display: block;
+	width: 100%;
+	padding: 0.65rem;
+	margin: 0.3rem 0 0.5rem;
+	border: 1px solid var(--sl-color-gray-4);
+	border-radius: 0.5rem;
+	background: var(--sl-color-black);
+	color: var(--sl-color-white);
+	font: 0.87rem/1.55 var(--sl-font-mono);
+	overflow-wrap: anywhere;
+	resize: vertical;
+	box-sizing: border-box;
+}
+#eq-copy-status {
+	display: block;
+	margin-top: 0.5rem;
+}
+@container (max-width: 30rem) {
+	.equation-lab #eq-roots-fields {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+	}
+	#eq-roots-fields label {
+		grid-column: span 2;
+	}
+	#eq-roots-fields label:nth-child(n + 4) {
+		grid-column: span 3;
+	}
+	#eq-roots-fields label:last-child {
+		grid-column: 1 / -1;
+	}
+	.equation-lab .lab-presets {
+		gap: 0.4rem;
+	}
+	.equation-lab button {
+		padding: 0.55rem 0.7rem;
+	}
+	#eq-results table {
+		font-size: 0.81rem;
+	}
+	#eq-results :is(th, td) {
+		padding: 0.3rem;
+	}
+	#eq-data textarea {
+		min-height: 8.5rem;
+	}
+}

@@ -1,0 +1,13 @@
+{"op":"addend","known":2,"total":4}
+{"op":"addend","known":1,"total":-2147483648}
+{"op":"evaluate","a":1,"b":-5,"c":6,"x":2}
+{"op":"roots","a":1,"b":-5,"c":6,"target":0,"low":-10,"high":10}
+{"op":"roots","a":1,"b":0,"c":0,"target":2,"low":-10,"high":10}
+{"op":"roots","a":1,"b":-4,"c":4,"target":0,"low":-10,"high":10}
+{"op":"roots","a":0,"b":0,"c":7,"target":7,"low":-1000,"high":1000}
+{"op":"position","initial":2,"acceleration":1,"seconds":4}
+{"op":"velocity","targetHalfCm":32,"acceleration":1,"seconds":4}
+{"op":"velocity","targetHalfCm":33,"acceleration":1,"seconds":4}
+{"op":"velocity","targetHalfCm":0,"acceleration":0,"seconds":0}
+{"op":"time","initial":-4,"acceleration":2,"targetHalfCm":-6}
+{"op":"time","initial":0,"acceleration":0,"targetHalfCm":0}

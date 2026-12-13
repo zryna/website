@@ -20,6 +20,19 @@ const PREFIX = '/reference/compiler/next/reference/';
 const TUTORIAL_SOURCE_COMMIT = '841c8aee901782c9f7bf442bfe8eb2fe6b7f6446';
 const GUIDE_CONTENT = new Map([
 	[
+		'/guides/equations/',
+		[
+			'Find every integer solution',
+			'Choose an example',
+			'rootCount',
+			'Run the same request offline',
+			'41c36fef',
+			'webassembly: i32 2',
+			'04bd48a1509a373cf5588f7c4a9e61de3075248fda5377c244f63da3a911df03',
+			'0a95f337668e05a2db317694ef1d5b22cf556604e73523d45c757ea0c00f7eef',
+		],
+	],
+	[
 		'/guides/motion/',
 		[
 			'Find the missing addend',
@@ -145,13 +158,30 @@ export const TUTORIAL_CONTENT = new Map([
 	['/tutorial/project/', ['finalScore', 'javascript: i32 15', 'zryna/zryna#410']],
 ]);
 
+function extractText(node) {
+	if (['script', 'style'].includes(node.tagName)) return '';
+	if (node.nodeName === '#text') return node.value;
+	return (node.childNodes ?? []).map(extractText).join('');
+}
+
 function visibleText(html) {
-	function text(node) {
-		if (['script', 'style'].includes(node.tagName)) return '';
-		if (node.nodeName === '#text') return node.value;
-		return (node.childNodes ?? []).map(text).join('');
+	return extractText(parse(html)).replace(/\s+/g, ' ');
+}
+
+function checkLabNotice(route, html) {
+	const id = route === '/guides/motion/' ? 'lab-status' : 'eq-load';
+	const notices = [];
+	function visit(node) {
+		if (node.attrs?.some((a) => a.name === 'id' && a.value === id)) notices.push(node);
+		for (const child of node.childNodes ?? []) visit(child);
 	}
-	return text(parse(html)).replace(/\s+/g, ' ');
+	visit(parse(html));
+	assert.equal(notices.length, 1, route + ' requires one loading notice');
+	assert.match(
+		extractText(notices[0]),
+		/JavaScript and WebAssembly/,
+		route + ' has a detached fallback',
+	);
 }
 
 export function verifyContent(
@@ -175,6 +205,7 @@ export function verifyContent(
 	for (const marker of GUIDE_CONTENT.get(route) ?? []) {
 		assert(text.includes(marker), `${route}: required content missing: ${marker}`);
 	}
+	if (GUIDE_CONTENT.has(route)) checkLabNotice(route, html);
 	for (const marker of CONTENT.get(route) ?? []) {
 		assert(text.includes(marker), `${route}: required content missing: ${marker}`);
 	}
@@ -210,9 +241,20 @@ export function verifyHttpsRedirect(status, location, origin) {
 	);
 }
 
-async function verifyMotionAssets(origin) {
-	for (const file of ['main.zry', 'lab.js', 'motion-15275256.wasm']) {
-		const asset = `labs/motion/${file}`;
+async function verifyLabAssets(origin) {
+	for (const asset of [
+		'labs/motion/main.zry',
+		'labs/motion/lab.js',
+		'labs/motion/motion-15275256.wasm',
+		'labs/equations/equations.zry',
+		'labs/equations/equations-0a95f337.wasm',
+		'labs/equations/lab.js',
+		'labs/equations/solver.js',
+		'labs/equations/solve.mjs',
+		'labs/equations/request.schema.json',
+		'labs/equations/requests.jsonl',
+		'labs/equations/expected.jsonl',
+	]) {
 		const expected = await readBoundedRegular(path.join(ROOT, 'public', asset), 64 * 1024);
 		let bytes;
 		if (origin) {
@@ -222,7 +264,7 @@ async function verifyMotionAssets(origin) {
 			});
 			assert.equal(response.status, 200, asset);
 			verifyHeaders(response.headers);
-			if (file === 'lab.js') {
+			if (asset.endsWith('.js')) {
 				assert.match(
 					response.headers.get('content-type'),
 					/^(?:application|text)\/javascript(?:;|$)/i,
@@ -262,7 +304,7 @@ async function run() {
 	const observedAt = new Date().toISOString();
 	const responses = [];
 	const { checkerWebsiteCommit, checkerWebsiteTree } = checkerSourceIdentity(mode, ROOT);
-	await verifyMotionAssets(origin);
+	await verifyLabAssets(origin);
 	const routes = [
 		...new Set([
 			'/',

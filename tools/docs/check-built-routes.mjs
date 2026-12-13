@@ -15,6 +15,7 @@ const AUTHORED_ROUTES = [
 	'/guides/getting-started/',
 	'/guides/roadmap/',
 	'/guides/motion/',
+	'/guides/equations/',
 	'/tutorial/',
 	'/tutorial/setup/',
 	'/tutorial/values-and-operators/',

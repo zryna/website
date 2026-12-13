@@ -1,0 +1,13 @@
+{"ok":true,"op":"addend","status":"one","count":1,"values":[2],"wrapped":false}
+{"ok":true,"op":"addend","status":"one","count":1,"values":[2147483647],"wrapped":true}
+{"ok":true,"op":"evaluate","status":"value","value":0}
+{"ok":true,"op":"roots","status":"two","count":2,"values":[2,3]}
+{"ok":true,"op":"roots","status":"none","count":0,"values":[]}
+{"ok":true,"op":"roots","status":"one","count":1,"values":[2]}
+{"ok":true,"op":"roots","status":"all","count":2001,"interval":[-1000,1000]}
+{"ok":true,"op":"position","status":"value","value":32}
+{"ok":true,"op":"velocity","status":"one","count":1,"values":[2]}
+{"ok":true,"op":"velocity","status":"none","count":0,"values":[]}
+{"ok":true,"op":"velocity","status":"all","count":201,"interval":[-100,100]}
+{"ok":true,"op":"time","status":"two","count":2,"values":[1,3]}
+{"ok":true,"op":"time","status":"all","count":61,"interval":[0,60]}
