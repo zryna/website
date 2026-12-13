@@ -8,3 +8,9 @@ fetchTimeout: 300000
 fetchRetries: 5
 fetchRetryMintimeout: 10000
 fetchRetryMaxtimeout: 60000
+
+# Both consumers still request 7.x. The site builds with Node 24, which can load
+# the ESM parser. Remove these pins once upstream requires the corrected release.
+overrides:
+  'css-select@6.0.0>css-what': 8.1.0
+  'svgo@4.1.0>css-what': 8.1.0
