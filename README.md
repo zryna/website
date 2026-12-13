@@ -33,6 +33,17 @@ symlink policy, UTF-8 policy, or deterministic scan budget violates
 browser-runtime enforcement; component roots stay forbidden until that complete owner engine is
 implemented and tested.
 
+## Offline math examples
+
+The [Hindi guide](src/content/docs/guides/ganit.mdx) links to a self-contained browser
+lesson and the same command-line examples as the two English guides. The reviewed inputs
+live under `tools/docs/math` and `public/labs`. To reproduce the archive with the pinned
+Node version, run `node tools/docs/math/pack.mjs`. It writes only the versioned ZIP in
+`public/labs/ganit`. Compare the printed SHA-256 with the guide and run `pnpm verify`.
+When updating the contents after publication, use a new versioned filename and update
+the guide links, expected digest, published-content check and tests together. Check the
+extracted `learn.html` offline before publishing.
+
 ## Production image
 
 ```sh
