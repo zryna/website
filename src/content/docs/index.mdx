@@ -8,6 +8,10 @@ hero:
     - text: Start learning
       link: /guides/getting-started/
       icon: right-arrow
+    - text: Try the motion lab
+      link: /guides/motion/
+      icon: right-arrow
+      variant: secondary
     - text: View the compiler
       link: https://github.com/zryna/zryna
       icon: external
@@ -59,8 +63,8 @@ export function add(left: i32, right: i32): i32 {
     function through strict `i32` carriers.
   </TabItem>
   <TabItem label="WebAssembly">
-    The same verified IR emits an import-free core `.wasm` module directly. Browser bindings, WASI,
-    and Component Model profiles are not part of the current profiles.
+    The same verified IR emits an import-free core `.wasm` module directly. [Run a fixed module in
+    your browser](/guides/motion/) or explore the separate M4 profiles below.
   </TabItem>
   <TabItem label="Native">
     Linux x86-64 builds lower through verified native MIR to a relocatable ELF object; run mode
@@ -80,7 +84,7 @@ replaceable frontend provider
 strict Zryna semantics
     ↓
 verified Universal IR
-    ├── JavaScript backend → .js
+    ├── JavaScript backend → .mjs
     ├── WebAssembly backend → .wasm
     └── native MIR → codegen → executable
 ```

@@ -56,6 +56,33 @@ Use these Dokploy application settings:
 
 Each push to `main` may redeploy only after the repository's required GitHub checks pass.
 
+### Deploy and verify a guide
+
+1. Run `pnpm verify` before pushing a complete change. Open one focused pull request and
+   check the Windows verification and the Linux production image smoke test.
+2. Merge the verified revision. In Dokploy, confirm that the on-push deployment for
+   `zryna/website` shows the merged commit on `main`. Avoid starting a second build
+   for the same revision while one is queued or running.
+3. Use a clean checkout at the deployed commit for the following checks. Write any saved
+   report outside the checkout. The content checker records the identity of its own
+   checkout. Confirm the deployment identity separately in Dokploy.
+
+```sh
+git rev-parse HEAD
+curl -fsS https://zryna.com/healthz
+node tools/docs/check-published-content.mjs --origin https://zryna.com
+```
+
+Expect `ok` and a JSON report with `"result":"passed"`. The checker also compares the
+motion lab source, loader and compiled module with their exact local bytes. Open
+`/guides/motion/` in a fresh browser tab. Check that the missing addend is 2,
+the cart starts at 2 cm/s and **Between steps** reports no exact hit.
+
+If deployment fails, keep the last working revision serving traffic. Inspect the build
+and health logs for the failed commit. If a bad revision is live, restore the last
+verified image when available, then revert the responsible change through a reviewed
+pull request and repeat the checks above. Never put panel credentials in the repository.
+
 ## Architecture
 
 Read [`architecture/ARCHITECTURE.md`](./architecture/ARCHITECTURE.md) before changing the
