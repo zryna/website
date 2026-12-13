@@ -1,0 +1,222 @@
+---
+title: Solve for the missing input
+description: Find a missing addend, then recover a cart's starting velocity with a small Zryna program running in your browser.
+---
+
+You know the answer is 4. One input is 2. What goes in the gap? Work backward, then
+put the missing number back into the sum to check it.
+
+<div class="motion-lab" id="motion-lab">
+  <p class="lab-status" id="lab-status" role="status">
+    The interactive examples need JavaScript and WebAssembly. The worked examples below also work
+    offline with a compiler checkout.
+  </p>
+  <fieldset disabled id="sum-lab">
+    <legend>Find the missing addend</legend>
+    <div class="lab-sum">
+      <label>
+        Known
+        <input id="lab-known" type="text" inputmode="text" value="2" />
+      </label>
+      <span aria-hidden="true">+</span>
+      <div>
+        Missing
+        <output id="lab-missing" aria-label="Missing addend">
+          ?
+        </output>
+      </div>
+      <span aria-hidden="true">=</span>
+      <label>
+        Total
+        <input id="lab-total" type="text" inputmode="text" value="4" />
+      </label>
+    </div>
+    <p class="lab-check" id="lab-proof" role="status"></p>
+  </fieldset>
+</div>
+
+Try a total of **−3** and a known number of **7**. The missing input is **−10**.
+The first function finds it. The second checks the original equation.
+
+```ts
+export function missingAddend(known: i32, total: i32): i32 {
+  return total - known;
+}
+
+export function sumMatches(known: i32, candidate: i32, total: i32): bool {
+  return known + candidate === total;
+}
+```
+
+These are signed 32-bit integers. When subtraction overflows, the result wraps.
+For example, a total of `-2147483648` and a known value of `1` give `2147483647`.
+The check still succeeds because addition wraps too.
+
+## Which velocity reaches the target?
+
+A cart starts at zero. It accelerates by 1 cm/s² for 4 seconds. Find the initial velocity
+that lands it at **16 cm**. The target field counts half centimeters, so enter **32**.
+
+<div class="motion-lab">
+  <fieldset disabled id="cart-lab">
+    <legend>Cart motion</legend>
+    <div class="lab-presets">
+      <button type="button" data-case="exact">
+        Exact hit
+      </button>
+      <button type="button" data-case="miss">
+        Between steps
+      </button>
+      <button type="button" data-case="reverse">
+        Turn around
+      </button>
+      <button type="button" data-case="zero">
+        Zero time
+      </button>
+    </div>
+    <div class="lab-fields">
+      <label>
+        Target (½ cm)
+        <input type="text" inputmode="text" value="32" id="lab-target" />
+      </label>
+      <label>
+        Acceleration (cm/s²)
+        <input type="text" inputmode="text" value="1" id="lab-accel" />
+      </label>
+      <label>
+        Time (s)
+        <input type="text" inputmode="numeric" value="4" id="lab-time" />
+      </label>
+    </div>
+    <div role="status">
+      <output id="lab-velocity" aria-label="Initial velocity">
+        ?
+      </output>
+      <p id="lab-result"></p>
+    </div>
+    <figure id="lab-graph" hidden>
+      <svg
+        viewBox="0 0 520 222"
+        role="img"
+        aria-label="Position in centimeters at each second"
+        id="lab-plot"
+      ></svg>
+      <figcaption>
+        Position (cm) over time (s). Each dot is a result from the compiled program.
+      </figcaption>
+    </figure>
+    <details hidden id="lab-table">
+      <summary>Read the values by second</summary>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Time (s)</th>
+            <th scope="col">Half cm</th>
+            <th scope="col">Position (cm)</th>
+          </tr>
+        </thead>
+        <tbody id="lab-rows"></tbody>
+      </table>
+    </details>
+  </fieldset>
+</div>
+
+<script type="module" src="/labs/motion/lab.js"></script>
+
+Choose **Between steps**. Why does changing the target from 32 to 33 make the solution
+disappear? After four seconds, increasing the starting velocity by 1 cm/s moves the
+cart 4 cm further. That is **eight** half centimeters. The next reachable target is 40.
+
+## Keep the half steps
+
+Assume constant acceleration and whole seconds. During each second the average
+velocity is halfway between the old and new velocities. The position change in half
+centimeters is their sum. This lets us keep the half steps without rounding.
+
+```ts
+while (elapsed < seconds) {
+  twicePosition = twicePosition + 2 * velocity + acceleration;
+  velocity = velocity + acceleration;
+  elapsed = elapsed + 1;
+}
+```
+
+For the exact hit, start at 2 cm/s. At the end of the first second the velocity is
+3 cm/s, so the cart has traveled 5 half centimeters, or 2.5 cm.
+
+| Time (s) | End velocity (cm/s) | Half cm | Position (cm) |
+| -------: | ------------------: | ------: | ------------: |
+|        0 |                   2 |       0 |             0 |
+|        1 |                   3 |       5 |           2.5 |
+|        2 |                   4 |      12 |             6 |
+|        3 |                   5 |      21 |          10.5 |
+|        4 |                   6 |      32 |            16 |
+
+Check the result independently with `2 × initial × time + acceleration × time²`.
+The result is `2 × 2 × 4 + 1 × 16 = 32` half centimeters.
+
+## Know when to stop
+
+The [full Zryna source](/labs/motion/main.zry) tries whole starting velocities from
+−100 through 100 cm/s. It accepts accelerations from −10 through 10 cm/s² and times
+from 0 through 60 seconds. With these limits, positions stay within ±48,000 half
+centimeters. No step overflows. For positive time, the first exact match is unique.
+
+| Result of `initialVelocity` | Meaning                                     |
+| --------------------------- | ------------------------------------------- |
+| −100 through 100            | Verified initial velocity in cm/s           |
+| 101                         | No allowed velocity reaches the target      |
+| 102                         | Invalid time or acceleration                |
+| 103                         | At zero seconds every velocity reaches zero |
+
+These are conventions of this example. The forward function `halfCentimeters` returns
+48001 for inputs outside its domain. Try **Zero time**, then change the target to 1.
+The answer changes from every velocity to none.
+
+## Reproduce the calculation
+
+The controls use one [fixed WebAssembly module](/labs/motion/motion-15275256.wasm)
+compiled from the linked source. Inputs stay in this page. There is no source editor,
+server execution or simulated compiler output. The example uses the
+[M2 scalar profile](/reference/compiler/next/reference/control-flow-modules-v1/) in a
+source checkout, separate from the [0.2.1 tutorial](/tutorial/).
+
+Follow the [checkout setup](/reference/compiler/next/reference/getting-started/).
+For an exact replay use compiler revision
+[`41c36fef`](https://github.com/zryna/zryna/tree/41c36fef08d2b31b828905ea39cecc9861f720e3)
+in a fresh checkout. Save [main.zry](/labs/motion/main.zry) as
+`examples/motion/main.zry`, creating the directory first. Run the following in Bash from the repository root.
+
+```bash
+NODE="$(node -p 'process.execPath')"
+cargo run --locked -p zryna -- run examples/motion/main.zry \
+  --profile control-flow-v1 --target webassembly --node "$NODE" \
+  --name cart-1 --export initialVelocity --arg=i32:32 --arg=i32:1 --arg=i32:4
+```
+
+Expect `webassembly: i32 2`. Use a new name for every run. Repeat with `--target javascript`
+or use `--target all` on a supported Linux x86-64 host with the native toolchain.
+
+<details>
+  <summary>Verify the exact source and module</summary>
+
+```bash
+cargo run --locked -p zryna -- build examples/motion/main.zry \
+  --profile control-flow-v1 --target webassembly --name motion-lab
+sha256sum examples/motion/main.zry
+sha256sum .zryna/out/motion-lab.build/webassembly/motion-lab.wasm
+```
+
+Source SHA-256
+
+```text
+09aa0e0366cd89e8f06abca489049c5068150031465b8724c42ac326e332bd1a
+```
+
+Module SHA-256
+
+```text
+15275256f2823ee8a223b5545738ae63e22f6a07d3e3345b3dd3e0c35e2322af
+```
+
+</details>

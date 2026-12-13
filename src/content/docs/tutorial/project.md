@@ -66,7 +66,8 @@ Run the same invocation with `--target webassembly` and a fresh name. It also re
 
 - Use the [compiler reference](/reference/compiler/next/) for normative detail.
 - Check [compiler status](/reference/compiler-status/) before relying on a feature.
-- Follow [zryna/zryna#410](https://github.com/zryna/zryna/issues/410) for the future capability-restricted browser playground.
+- [Solve an inverse problem](/guides/motion/) using a fixed program in your browser.
+- See [zryna/zryna#410](https://github.com/zryna/zryna/issues/410) for the separate capability-restricted playground scope.
 
 You have completed the current tutorial. Return to the [tutorial overview](/tutorial/) to review the checklist.
 

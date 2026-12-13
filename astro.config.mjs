@@ -15,7 +15,7 @@ export default defineConfig({
 			description:
 				'A strict, JavaScript-friendly language designed for JavaScript, WebAssembly, and native targets.',
 			favicon: '/favicon.svg',
-			customCss: ['./src/styles/custom.css'],
+			customCss: ['./src/styles/custom.css', './src/styles/motion.css'],
 			head: [
 				{
 					tag: 'meta',
@@ -68,6 +68,7 @@ export default defineConfig({
 					label: 'Learn',
 					items: [
 						{ label: 'Getting started', slug: 'guides/getting-started' },
+						{ label: 'Interactive math and motion', slug: 'guides/motion' },
 						{
 							label: 'Run your first programs',
 							slug: 'reference/compiler/next/reference/getting-started',

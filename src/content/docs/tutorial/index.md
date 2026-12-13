@@ -30,6 +30,6 @@ Zryna does **not** promise classes, constructors, inheritance, arbitrary TypeScr
 
 ## About Compile and Run in the browser
 
-These pages do not simulate compiler output. The website is currently static, and compiling to WebAssembly is different from running the compiler safely inside a browser. A capability-restricted playground with real diagnostics and observations is tracked in [zryna/zryna#410](https://github.com/zryna/zryna/issues/410). Until that lands, each lesson gives an authentic local compiler command and its verified output.
+These pages do not simulate compiler output. The website is currently static, and compiling to WebAssembly is different from running the compiler safely inside a browser. The capability-restricted playground has its own [reviewed scope in zryna/zryna#410](https://github.com/zryna/zryna/issues/410). Each of these eight lessons uses the release compiler locally. To change inputs to a fixed compiled program in your browser, try the separate [math and motion lab](/guides/motion/).
 
 [Start with setup →](/tutorial/setup/)

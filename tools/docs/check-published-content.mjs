@@ -18,6 +18,19 @@ import {
 const ROOT = fileURLToPath(new URL('../..', import.meta.url));
 const PREFIX = '/reference/compiler/next/reference/';
 const TUTORIAL_SOURCE_COMMIT = '841c8aee901782c9f7bf442bfe8eb2fe6b7f6446';
+const GUIDE_CONTENT = new Map([
+	[
+		'/guides/motion/',
+		[
+			'Find the missing addend',
+			'initialVelocity',
+			'41c36fef',
+			'09aa0e0366cd89e8f06abca489049c5068150031465b8724c42ac326e332bd1a',
+			'webassembly: i32 2',
+			'15275256f2823ee8a223b5545738ae63e22f6a07d3e3345b3dd3e0c35e2322af',
+		],
+	],
+]);
 export const CONTENT = new Map([
 	[
 		`${PREFIX}native-provider-migration/`,
@@ -159,6 +172,9 @@ export function verifyContent(
 		assert(text.includes('0.2.1'), `${route}: release version missing`);
 		assert(text.includes(TUTORIAL_SOURCE_COMMIT), `${route}: release source commit missing`);
 	}
+	for (const marker of GUIDE_CONTENT.get(route) ?? []) {
+		assert(text.includes(marker), `${route}: required content missing: ${marker}`);
+	}
 	for (const marker of CONTENT.get(route) ?? []) {
 		assert(text.includes(marker), `${route}: required content missing: ${marker}`);
 	}
@@ -194,6 +210,32 @@ export function verifyHttpsRedirect(status, location, origin) {
 	);
 }
 
+async function verifyMotionAssets(origin) {
+	for (const file of ['main.zry', 'lab.js', 'motion-15275256.wasm']) {
+		const asset = `labs/motion/${file}`;
+		const expected = await readBoundedRegular(path.join(ROOT, 'public', asset), 64 * 1024);
+		let bytes;
+		if (origin) {
+			const response = await fetch(new URL(asset, origin), {
+				redirect: 'error',
+				signal: AbortSignal.timeout(20000),
+			});
+			assert.equal(response.status, 200, asset);
+			verifyHeaders(response.headers);
+			if (file === 'lab.js') {
+				assert.match(
+					response.headers.get('content-type'),
+					/^(?:application|text)\/javascript(?:;|$)/i,
+				);
+			}
+			bytes = await boundedPublishedBytes(response, expected.length);
+		} else {
+			bytes = await readBoundedRegular(path.join(ROOT, 'dist', asset), expected.length);
+		}
+		assert.equal(hashResponse(bytes), hashResponse(expected), asset);
+	}
+}
+
 async function run() {
 	const [mode, origin] = process.argv.slice(2);
 	assert(
@@ -220,6 +262,7 @@ async function run() {
 	const observedAt = new Date().toISOString();
 	const responses = [];
 	const { checkerWebsiteCommit, checkerWebsiteTree } = checkerSourceIdentity(mode, ROOT);
+	await verifyMotionAssets(origin);
 	const routes = [
 		...new Set([
 			'/',
@@ -229,6 +272,7 @@ async function run() {
 			'/reference/architecture/',
 			'/reference/documentation-bundles/',
 			...TUTORIAL_CONTENT.keys(),
+			...GUIDE_CONTENT.keys(),
 			...imports.map((entry) => entry.rootRoute),
 			...CONTENT.keys(),
 			...M4_CONTENT.keys(),

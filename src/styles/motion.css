@@ -1,0 +1,178 @@
+.motion-lab {
+	padding: clamp(1rem, 3vw, 1.6rem);
+	color: var(--sl-color-white);
+	border: 1px solid var(--sl-color-gray-5);
+	background: linear-gradient(
+		135deg,
+		color-mix(in srgb, var(--sl-color-accent-low) 52%, var(--sl-color-black)),
+		var(--sl-color-black) 85%
+	);
+	border-radius: 1rem;
+	font-variant-numeric: tabular-nums;
+	container-type: inline-size;
+}
+.motion-lab :where(*) {
+	margin-block: 0;
+}
+.motion-lab [hidden] {
+	display: none;
+}
+.motion-lab fieldset {
+	min-width: 0;
+	padding: 0;
+	margin: 0;
+	border: none;
+}
+.motion-lab legend {
+	font-size: 1.15rem;
+	font-weight: 650;
+	padding: 0;
+}
+.motion-lab .lab-status {
+	font-size: 0.82rem;
+	color: var(--sl-color-accent-high);
+	margin: 0 0 0.6rem;
+}
+.motion-lab .lab-fields,
+.motion-lab .lab-sum {
+	display: grid;
+	gap: 0.7rem;
+	align-items: end;
+	margin-block: 1rem;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.motion-lab .lab-sum {
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+}
+.motion-lab .lab-sum > span {
+	font-size: 1.45rem;
+	line-height: 3rem;
+}
+.motion-lab label,
+.motion-lab .lab-sum > div {
+	font-size: 0.88rem;
+	font-weight: 550;
+	color: var(--sl-color-gray-2);
+}
+.motion-lab input,
+.motion-lab #lab-missing {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	margin-top: 0.25rem;
+	padding: 0.65rem 0.55rem;
+	font: 1rem/1.5 var(--sl-font-mono);
+	border: 1px solid var(--sl-color-gray-4);
+	border-radius: 0.5rem;
+	background: var(--sl-color-black);
+	color: var(--sl-color-white);
+}
+.motion-lab #lab-missing {
+	color: var(--sl-color-accent-high);
+	background: var(--sl-color-accent-low);
+	font-weight: 700;
+	overflow-wrap: anywhere;
+}
+.motion-lab input[aria-invalid='true'] {
+	border-color: var(--sl-color-red-high);
+}
+.motion-lab .lab-presets {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-block: 1rem;
+}
+.motion-lab button {
+	border-radius: 2rem;
+	border: 1px solid var(--sl-color-gray-4);
+	background: var(--sl-color-black);
+	color: var(--sl-color-white);
+	font: inherit;
+	font-size: 0.85rem;
+	padding: 0.45rem 0.85rem;
+	cursor: pointer;
+}
+.motion-lab button:hover,
+.motion-lab button:focus-visible {
+	color: var(--sl-color-accent-high);
+	background: var(--sl-color-accent-low);
+	border-color: var(--sl-color-accent);
+}
+.motion-lab :is(button, input):focus-visible {
+	outline: 2px solid var(--sl-color-accent-high);
+	outline-offset: 3px;
+}
+.motion-lab #lab-velocity {
+	font-size: 1.65rem;
+	line-height: 1.3;
+	font-weight: 700;
+}
+.motion-lab #lab-proof,
+.motion-lab #lab-velocity {
+	color: var(--sl-color-accent-high);
+}
+.motion-lab #lab-proof,
+.motion-lab #lab-result {
+	font-size: 0.95rem;
+}
+.motion-lab #lab-graph {
+	margin: 1rem 0;
+}
+.motion-lab svg {
+	width: 100%;
+	display: block;
+	color: var(--sl-color-gray-2);
+}
+.motion-lab svg text {
+	font: 16px var(--sl-font-mono);
+	fill: currentColor;
+}
+.motion-lab .lab-grid,
+.motion-lab .lab-zero {
+	stroke: var(--sl-color-gray-4);
+	stroke-dasharray: 4 4;
+}
+.motion-lab .lab-zero {
+	stroke-dasharray: none;
+}
+.motion-lab .lab-line {
+	stroke: var(--sl-color-accent);
+	stroke-width: 3;
+	fill: none;
+	stroke-linejoin: round;
+}
+.motion-lab circle {
+	fill: var(--sl-color-accent-high);
+}
+.motion-lab figcaption {
+	font-size: 0.83rem;
+	color: var(--sl-color-gray-2);
+}
+.motion-lab details {
+	border: none;
+	padding: 0;
+}
+.motion-lab summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+.motion-lab table {
+	font-size: 0.9rem;
+	text-align: right;
+}
+@container (max-width: 30rem) {
+	.motion-lab .lab-sum,
+	.motion-lab .lab-fields {
+		grid-template-columns: 1fr;
+	}
+	.motion-lab .lab-sum > span {
+		display: none;
+	}
+	.motion-lab .lab-sum > div {
+		order: 1;
+	}
+	.motion-lab svg text {
+		font-size: 20px;
+	}
+}
