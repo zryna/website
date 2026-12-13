@@ -20,6 +20,18 @@ const PREFIX = '/reference/compiler/next/reference/';
 const TUTORIAL_SOURCE_COMMIT = '841c8aee901782c9f7bf442bfe8eb2fe6b7f6446';
 const GUIDE_CONTENT = new Map([
 	[
+		'/guides/ganit/',
+		[
+			'Zryna में गणित और गति',
+			'Zryna-Math/learn.html',
+			'2 + 2 = 4',
+			'1 और 3 सेकंड',
+			'node solve.mjs',
+			'41c36fef',
+			'a3e713768a679ff9e2e509fc358171ce2a4b70f93aec7d49a0c882eda0e6852c',
+		],
+	],
+	[
 		'/guides/equations/',
 		[
 			'Find every integer solution',
@@ -168,6 +180,20 @@ function visibleText(html) {
 	return extractText(parse(html)).replace(/\s+/g, ' ');
 }
 
+const mathDownload = 'labs/ganit/zryna-math-v1.zip';
+
+function checkMathDownload(html) {
+	const links = [];
+	function visit(node) {
+		if (node.tagName === 'a' && node.attrs.some((a) => a.name === 'download')) {
+			links.push(node.attrs.find((a) => a.name === 'href')?.value);
+		}
+		for (const child of node.childNodes ?? []) visit(child);
+	}
+	visit(parse(html));
+	assert.deepEqual(links, ['/' + mathDownload], 'expected one offline math download');
+}
+
 function checkLabNotice(route, html) {
 	const id = route === '/guides/motion/' ? 'lab-status' : 'eq-load';
 	const notices = [];
@@ -205,7 +231,8 @@ export function verifyContent(
 	for (const marker of GUIDE_CONTENT.get(route) ?? []) {
 		assert(text.includes(marker), `${route}: required content missing: ${marker}`);
 	}
-	if (GUIDE_CONTENT.has(route)) checkLabNotice(route, html);
+	if (route === '/guides/ganit/') checkMathDownload(html);
+	else if (GUIDE_CONTENT.has(route)) checkLabNotice(route, html);
 	for (const marker of CONTENT.get(route) ?? []) {
 		assert(text.includes(marker), `${route}: required content missing: ${marker}`);
 	}
@@ -254,8 +281,10 @@ async function verifyLabAssets(origin) {
 		'labs/equations/request.schema.json',
 		'labs/equations/requests.jsonl',
 		'labs/equations/expected.jsonl',
+		mathDownload,
 	]) {
-		const expected = await readBoundedRegular(path.join(ROOT, 'public', asset), 64 * 1024);
+		const maxBytes = asset === mathDownload ? 128 * 1024 : 64 * 1024;
+		const expected = await readBoundedRegular(path.join(ROOT, 'public', asset), maxBytes);
 		let bytes;
 		if (origin) {
 			const response = await fetch(new URL(asset, origin), {

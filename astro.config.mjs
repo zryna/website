@@ -74,6 +74,7 @@ export default defineConfig({
 						{ label: 'Getting started', slug: 'guides/getting-started' },
 						{ label: 'Interactive math and motion', slug: 'guides/motion' },
 						{ label: 'Find every integer solution', slug: 'guides/equations' },
+						{ label: 'गणित और गति (हिंदी)', slug: 'guides/ganit' },
 						{
 							label: 'Run your first programs',
 							slug: 'reference/compiler/next/reference/getting-started',

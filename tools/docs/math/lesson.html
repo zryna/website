@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="hi">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<meta
+			http-equiv="Content-Security-Policy"
+			content="default-src 'none'; script-src 'sha256-@@SCRIPT_HASH@@' 'wasm-unsafe-eval'; style-src 'sha256-@@STYLE_HASH@@'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'"
+		/>
+		<title>Zryna · गणित और गति सीखें</title>
+		<style>
+			/* lesson styles */
+		</style>
+	</head>
+	<body>
+		<main>
+			<header>
+				<div class="brand"><span>Zryna</span>गणित और गति</div>
+				<span id="health" role="status">प्रोग्राम की जाँच चल रही है…</span>
+			</header>
+			<noscript
+				>इस फ़ाइल में प्रोग्राम चलाने के लिए JavaScript और WebAssembly वाला browser चाहिए।</noscript
+			>
+			<article>
+				<h1>जब योग पता हो तो दूसरी संख्या कैसे खोजें?</h1>
+				<p class="intro">संख्याएँ बदलकर देखिए। Zryna उत्तर निकालकर उसे वापस जोड़ता है।</p>
+			</article>
+			<fieldset id="workspace" disabled>
+				<legend class="sr">अभ्यास चुनें और संख्याएँ भरें</legend>
+				<div class="menu">
+					<label
+						>प्रश्न चुनें<select id="topic">
+							<option value="addend">01　गायब संख्या</option>
+							<option value="evaluate">02　व्यंजक का मान</option>
+							<option value="roots">03　समीकरण के हल</option>
+							<option value="position">04　गाड़ी की स्थिति</option>
+							<option value="velocity">05　शुरुआती वेग</option>
+							<option value="time">06　पहुँचने का समय</option>
+						</select></label
+					>
+					<label>उदाहरण देखें<select id="example"></select></label>
+					<button id="reset" class="ghost">फिर से शुरू करें</button>
+				</div>
+				<div class="desk">
+					<section class="inputs" aria-labelledby="input-heading">
+						<div class="between">
+							<h2 id="input-heading">इनपुट</h2>
+							<span id="functionName" class="mono"></span>
+						</div>
+						<p id="instruction"></p>
+						<div id="fields"></div>
+						<p id="fieldNote" class="note"></p>
+					</section>
+					<section
+						class="answer"
+						aria-live="polite"
+						aria-atomic="true"
+						aria-labelledby="answer-heading"
+					>
+						<div class="between">
+							<h2 id="answer-heading">उत्तर</h2>
+							<span id="case"></span>
+						</div>
+						<p id="equation" class="mono"></p>
+						<p id="value"></p>
+						<p id="explain"></p>
+						<div id="proof"></div>
+					</section>
+				</div>
+				<section id="observations" hidden aria-label="स्थिति के मान">
+					<div class="between">
+						<h2>हर सेकंड पर स्थिति</h2>
+						<label id="timeLabel"
+							>दिखाया गया समय
+							<select id="window"></select
+						></label>
+					</div>
+					<div id="data"></div>
+					<p class="note" id="observationNote"></p>
+				</section>
+				<details id="json">
+					<summary>JSON से प्रोग्राम चलाएँ</summary>
+					<p>
+						एक सवाल लिखें। हर key एक बार आए और संख्याएँ दशमलव पूर्णांक हों। ASCII में अधिकतम 512
+						bytes दें। दूसरे प्रोग्राम के लिए यही लाइन <code>node solve.mjs</code> को दे सकते हैं।
+					</p>
+					<div class="pair">
+						<div>
+							<label
+								>सवाल<textarea
+									id="request"
+									rows="4"
+									spellcheck="false"
+									autocapitalize="off"
+								></textarea>
+							</label>
+							<div class="actions">
+								<button id="run">JSON चलाएँ</button
+								><button class="ghost" id="restore">इनपुट से भरें</button>
+							</div>
+						</div>
+						<div>
+							<label
+								>मशीन का उत्तर<textarea
+									id="response"
+									rows="4"
+									readonly
+									spellcheck="false"
+								></textarea>
+							</label>
+							<div class="actions">
+								<button id="copy" class="ghost">उत्तर कॉपी करें</button
+								><button id="save" class="ghost">सवाल सहेजें</button>
+							</div>
+						</div>
+					</div>
+					<p class="note" role="status" id="message"></p>
+				</details>
+				<details id="program">
+					<summary>वही Zryna कोड पढ़ें</summary>
+					<p>
+						नीचे मूल फ़ाइल है। यह पन्ना उसके पहले से बने WebAssembly को चलाता है। अपना कोड बदलने और
+						फिर compile करने के लिए फ़ाइल सहेजें और compiler checkout का उपयोग करें।
+					</p>
+					<div class="actions">
+						<label class="sr" for="file">Source फ़ाइल</label
+						><select id="file">
+							<option>motion.zry</option>
+							<option>equations.zry</option></select
+						><button class="ghost" id="download">फ़ाइल सहेजें</button>
+					</div>
+					<pre tabindex="0" id="source"></pre>
+				</details>
+			</fieldset>
+			<footer>
+				<p>
+					सभी गणनाएँ इसी डिवाइस पर होती हैं। यह सीमित पूर्णांक गणित और एक आयाम में स्थिर त्वरण का
+					अभ्यास है।
+				</p>
+				<p class="mono">Zryna · control-flow-v1 · 41c36fef</p>
+			</footer>
+		</main>
+		<script type="module">
+			/* lesson script */
+		</script>
+	</body>
+</html>

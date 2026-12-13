@@ -16,6 +16,7 @@ const AUTHORED_ROUTES = [
 	'/guides/roadmap/',
 	'/guides/motion/',
 	'/guides/equations/',
+	'/guides/ganit/',
 	'/tutorial/',
 	'/tutorial/setup/',
 	'/tutorial/values-and-operators/',
