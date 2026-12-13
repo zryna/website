@@ -74,9 +74,11 @@ node tools/docs/check-published-content.mjs --origin https://zryna.com
 ```
 
 Expect `ok` and a JSON report with `"result":"passed"`. The checker also compares the
-motion lab source, loader and compiled module with their exact local bytes. Open
+lab sources, browser scripts, offline examples and compiled modules with their exact local bytes. Open
 `/guides/motion/` in a fresh browser tab. Check that the missing addend is 2,
 the cart starts at 2 cm/s and **Between steps** reports no exact hit.
+At `/guides/equations/`, confirm the two roots are 2 and 3. **Cart ride** should
+show 1 and 3 seconds. Copy the request and compare the result with the offline example.
 
 If deployment fails, keep the last working revision serving traffic. Inspect the build
 and health logs for the failed commit. If a bad revision is live, restore the last

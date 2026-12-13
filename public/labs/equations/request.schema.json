@@ -1,0 +1,172 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Zryna integer examples",
+  "description": "One request per line. Use distinct keys, unescaped ASCII and plain decimal integers. The adapter checks low <= high and the 512-byte line limit separately.",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": ["op", "known", "total"],
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "addend"
+        },
+        "known": {
+          "type": "integer",
+          "minimum": -2147483648,
+          "maximum": 2147483647
+        },
+        "total": {
+          "type": "integer",
+          "minimum": -2147483648,
+          "maximum": 2147483647
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["op", "a", "b", "c", "x"],
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "evaluate"
+        },
+        "a": {
+          "type": "integer",
+          "minimum": -1000,
+          "maximum": 1000
+        },
+        "b": {
+          "type": "integer",
+          "minimum": -1000,
+          "maximum": 1000
+        },
+        "c": {
+          "type": "integer",
+          "minimum": -1000,
+          "maximum": 1000
+        },
+        "x": {
+          "type": "integer",
+          "minimum": -1000,
+          "maximum": 1000
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["op", "a", "b", "c", "target", "low", "high"],
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "roots"
+        },
+        "a": {
+          "type": "integer",
+          "minimum": -1000,
+          "maximum": 1000
+        },
+        "b": {
+          "type": "integer",
+          "minimum": -1000,
+          "maximum": 1000
+        },
+        "c": {
+          "type": "integer",
+          "minimum": -1000,
+          "maximum": 1000
+        },
+        "target": {
+          "type": "integer",
+          "minimum": -2147483648,
+          "maximum": 2147483647
+        },
+        "low": {
+          "type": "integer",
+          "minimum": -1000,
+          "maximum": 1000
+        },
+        "high": {
+          "type": "integer",
+          "minimum": -1000,
+          "maximum": 1000
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["op", "initial", "acceleration", "seconds"],
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "position"
+        },
+        "initial": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "acceleration": {
+          "type": "integer",
+          "minimum": -10,
+          "maximum": 10
+        },
+        "seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["op", "targetHalfCm", "acceleration", "seconds"],
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "velocity"
+        },
+        "targetHalfCm": {
+          "type": "integer",
+          "minimum": -2147483648,
+          "maximum": 2147483647
+        },
+        "acceleration": {
+          "type": "integer",
+          "minimum": -10,
+          "maximum": 10
+        },
+        "seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": ["op", "initial", "acceleration", "targetHalfCm"],
+      "additionalProperties": false,
+      "properties": {
+        "op": {
+          "const": "time"
+        },
+        "initial": {
+          "type": "integer",
+          "minimum": -100,
+          "maximum": 100
+        },
+        "acceleration": {
+          "type": "integer",
+          "minimum": -10,
+          "maximum": 10
+        },
+        "targetHalfCm": {
+          "type": "integer",
+          "minimum": -2147483648,
+          "maximum": 2147483647
+        }
+      }
+    }
+  ]
+}
