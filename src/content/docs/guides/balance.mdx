@@ -1,0 +1,150 @@
+---
+title: Type an equation
+description: Find an unknown integer, check both sides with Zryna and save a calculation to use offline. समीकरण लिखें और उत्तर जाँचें।
+---
+
+**What can you add to 2 to get 4?** Start with `2 + ? = 4`. Change a number or
+try two answers with `x² = 4`. Use **Solve** or press Enter. The calculation runs on your device.
+
+<span lang="hi">
+  **२ में क्या जोड़ें कि ४ मिले?** हिंदी चुनें और अपना सवाल लिखें। [हिंदी में पूरा हल](#steps-hi)
+</span>
+
+<section class="balance-lab" id="hindi">
+  <div id="balance-load" role="status">
+    The controls need JavaScript and WebAssembly. The worked examples below also work on paper.
+    <span lang="hi">नीचे दिए उदाहरणों को काग़ज़ पर भी हल कर सकते हैं।</span>
+  </div>
+</section>
+<script type="module" src="/labs/balance/lab.js"></script>
+
+## Check the answer
+
+Subtract 2 from both sides. Now `x = 4 − 2`, so `x = 2`. Put it back in the
+original question. The left side becomes `2 + 2` and the right side stays 4.
+Move x one place up. Now the left gives 5 and the right gives 4. Only the first guess works.
+
+| Type this       | What to look for                                             |
+| --------------- | ------------------------------------------------------------ |
+| `3(x − 1) = 9`  | Three equal groups of 3. Add 1 back to get x = 4.            |
+| `x² = 4`        | Both −2 and 2 give 4. Change the first x to 0 to see only 2. |
+| `(x − 2)² = 0`  | The factors agree. Count 2 once.                             |
+| `2x = 3`        | The exact answer 3/2 lies between integers.                  |
+| `x + 1 = x + 2` | Subtracting x leaves 1 = 2. No input works.                  |
+| `x + 1 = 1 + x` | Both sides agree at every integer in the interval.           |
+
+**When does a cart pass the same point twice?** Its position in centimetres after
+`x` seconds is `x² − 4x`. Try `x² − 4x = −3` from 0 to 5. At 1 second, `1 − 4 = −3`.
+At 3 seconds, `9 − 12 = −3`. At 2 seconds it reaches −4. The same cart passes
+−3 on its way out and back. [Explore the motion in time](/guides/equations/#when-does-the-cart-return).
+
+<h2 id="steps-hi" lang="hi">
+  हिंदी में हल
+</h2>
+
+<div lang="hi">
+
+`२ + ? = ४` में दोनों तरफ़ से २ घटाएँ। अब `? = ४ − २`, यानी **उत्तर २**।
+इसे वापस रखने पर `२ + २ = ४` मिलता है। अगर ३ रखते तो ५ मिलता। स्लाइडर या
+जोड़ने और घटाने के बटन से अलग-अलग मान जाँचें।
+
+- `३(x − १) = ९` में पहले दोनों तरफ़ ३ से भाग दें। `x − १ = ३`। दोनों तरफ़ १ जोड़ें तो `x = ४`।
+- `x² = ४` में −२ और २ दोनों सही हैं। पहली सीमा ० कर दें तो केवल २ मिलेगा।
+- `२x = ३` का हल ३/२ है, जो पूर्णांक नहीं है। `२x = ४` करने पर २ मिलेगा।
+- `x + १ = १ + x` हर मान के लिए सही है। `x + १ = x + २` के लिए कोई जवाब नहीं है।
+
+**गाड़ी एक जगह पर दो बार कब पहुँचेगी?** शुरुआती जगह से उसकी स्थिति `x² − ४x` सेमी है।
+पहला x ० और आखिरी ५ रखें। `x² − ४x = −३` लिखें। एक सेकंड और तीन सेकंड पर स्थिति
+−३ सेमी होगी। दो सेकंड पर गाड़ी −४ सेमी तक जाती है। [वेग और त्वरण समझें](/guides/readings/#hindi)।
+
+**लिखने के नियम** एक ही अज्ञात के लिए `x` या `?` लिखें। जोड़, घटाना, गुणा, कोष्ठक और वर्ग
+लिख सकते हैं। एक `=` लगाएँ। पहली और आखिरी संख्या −१००० से १००० के बीच रखें। दोनों
+संख्याएँ जाँच में शामिल होती हैं। इस अभ्यास में दशमलव और भाग के चिह्न नहीं चलते।
+किसी दूसरे दायरे में खोजने पर उत्तर बदल सकता है।
+
+**ऑफ़लाइन** नीचे वाली ZIP का SHA-256 मिलाएँ। उसे नए फ़ोल्डर में खोलें।
+`Zryna-Balance/learn.html` में हिंदी चुनें या उसी फ़ोल्डर में `node balance.mjs "२ + ? = ४"` चलाएँ।
+`values` में उत्तर है। `witnesses` में हर उत्तर रखकर निकाले गए दोनों तरफ़ के मान हैं।
+
+</div>
+
+## Run locally
+
+<a class="math-download" href="/labs/balance/zryna-balance-v1.zip" download>
+  Download the lesson and code · ऑफ़लाइन अभ्यास (ZIP)
+</a>
+
+Compare the ZIP with this SHA-256 before opening it.
+
+```text
+590415f8d8820943e751889fa9f34905d8f41fd3dfcffb30b4d8befc4d2c6a73
+```
+
+On Linux use `sha256sum zryna-balance-v1.zip`. In PowerShell use
+`Get-FileHash -Algorithm SHA256 -LiteralPath .\zryna-balance-v1.zip`.
+Extract into a new directory. Open **Zryna-Balance/learn.html** in a browser with
+Web Crypto and WebAssembly. With Node.js 22 or 24 you can also run these commands
+inside `Zryna-Balance`.
+
+```sh
+node balance.mjs "2 + ? = 4"
+node balance.mjs "x² − ४x = −३" 0 5
+node balance.mjs "(x - 1)(x - 3) = 0" 2 5
+```
+
+The first answer has `values` equal to `[2]`. The second gives `[1,3]`. The last
+search starts at 2, so only `[3]` remains. Read `status` for `none`, `one`,
+`two` or `all`. Only an identity, such as `x = x`, returns `all` and an
+`interval`. Each `witnesses` entry gives an input and both original values as exact decimal strings.
+For an identity the examples are the distinct endpoints. `checked` is the number of integers tried.
+
+A search with no matches still exits 0. Invalid input exits 2. Use `error.field`
+and `error.position` to correct the input, counting from 1. If verification fails
+the program exits 1. Recheck the download.
+
+## Use the same calculation in code
+
+For `2 + x = 4`, move the constant to the right to get `x = 2`. Over −3 to 3,
+the resulting `request` is this single line.
+
+```json
+{ "op": "roots", "a": 0, "b": 1, "c": 0, "target": 2, "low": -3, "high": 3 }
+```
+
+Pass the line to `solve.mjs` in this download. You can also send the six integer
+fields without `op` as the arguments to `zryna_roots` in the separate
+[local tools download](/guides/local-tools/). In the exercise, open **Use this
+calculation in another program** to copy either form.
+
+### What can I type?
+
+- Write one equals sign. `x`, `X` and `?` denote the same number. Use English or
+  Devanagari digits and integer constants. Use `+`, `-` or `−`, `*`, `×` or `·`,
+  parentheses and a single `^2` or `²` on a term. `-x²` means `-(x²)`.
+- Write `2x`, `3(x+1)` or `(x-1)(x+1)` for multiplication. Use `*` between
+  two numbers. Spaces and tabs may separate terms. Division, decimal points and
+  other variables fall outside this exercise.
+- Use up to 128 UTF-16 code units, eight levels of parentheses and degree two
+  or less at every step. Each literal and each intermediate coefficient on
+  either side must stay within ±10¹².
+- Collecting terms gives `ax² + bx = target`. Keep `a` and `b` between −1000 and
+  1000, and `target` between −2147483648 and 2147483647. Enter each endpoint
+  in up to 16 characters. Both endpoints must be integers from −1000 to 1000.
+  For a wider linear problem see [exact integer inputs](/guides/compute/).
+
+### Which part runs in Zryna?
+
+This equation notation belongs to the guide. In [the reader](/labs/balance/reader.js),
+JavaScript parses the two expressions and combines their coefficients with exact integers.
+The [Zryna program](/labs/equations/equations.zry) runs as WebAssembly.
+It evaluates the polynomial, counts all matching inputs and finds the first
+and last. The reader then substitutes every candidate into both original
+expressions. It withholds the answer if the results disagree.
+
+[Read the search and rebuild it](/guides/equations/#rebuild-the-module).
+The source and the compiled module have these SHA-256 digests, in that order.
+
+```text
+04bd48a1509a373cf5588f7c4a9e61de3075248fda5377c244f63da3a911df03
+0a95f337668e05a2db317694ef1d5b22cf556604e73523d45c757ea0c00f7eef
+```

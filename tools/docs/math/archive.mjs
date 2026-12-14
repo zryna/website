@@ -4,9 +4,14 @@ import { storedZip } from '../../../public/labs/projects/zip.js';
 // These older lessons each have one directory with a flat, reviewed file list.
 export function archive(files, folder = 'Zryna-Math') {
 	assert(
-		['Zryna-Math', 'Zryna-Readings', 'Zryna-Compute', 'Zryna-Tools', 'Zryna-Systems'].includes(
-			folder,
-		),
+		[
+			'Zryna-Math',
+			'Zryna-Readings',
+			'Zryna-Compute',
+			'Zryna-Tools',
+			'Zryna-Systems',
+			'Zryna-Balance',
+		].includes(folder),
 	);
 	assert(files.size > 0 && files.size <= 24);
 	const entries = new Map();

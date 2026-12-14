@@ -195,6 +195,13 @@ into a new directory. Run `node check.mjs --check` in `Zryna-Check` and check
 that `ran` is false. Try 01 with the installed preview and confirm `i32` and 2.
 Run `all` for each target and expect 70 results. Repeat on the other host.
 
+For the equation guide run `node tools/docs/balance/pack.mjs` before verification
+if an input to the offline archive changes. Check the new ZIP digest in the guide
+and the published content check. At `/guides/balance/#hindi` try `२ + ? = ४`,
+a quadratic with two roots and a reversed interval. Move x by one and verify
+the two displayed values. Extract the ZIP into a new folder and try the same
+question offline with `learn.html` and `node balance.mjs "2 + ? = 4"`.
+
 If deployment fails, keep the last working revision serving traffic. Inspect the build
 and health logs for the failed commit. If a bad revision is live, restore the last
 verified image when available, then revert the responsible change through a reviewed

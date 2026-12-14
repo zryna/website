@@ -23,6 +23,7 @@ const AUTHORED_ROUTES = [
 	'/guides/motion/',
 	'/guides/readings/',
 	'/guides/equations/',
+	'/guides/balance/',
 	'/guides/ganit/',
 	'/tutorial/',
 	'/tutorial/setup/',
