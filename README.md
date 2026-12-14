@@ -101,6 +101,16 @@ the JSON index and eight topic files under `public/labs/examples/0.2.3/`.
 Run `node --test tests/docs/examples.test.mjs` and `pnpm verify`. Check that
 each command still matches a run from the complete project with its lock.
 
+For the [local exercise checker](tools/docs/examples/check/README.md), use
+`node tools/docs/examples/check/pack.mjs` after formatting, then update the
+download digest in the example guide. Run `node --test tests/docs/check-examples.test.mjs`
+and `pnpm verify`. To review `manifest-pins.json`, run each case from the original
+projects on both supported hosts with the verified preview. Use the book's first
+attempt name on each of the JavaScript and WebAssembly targets. Compare the
+typed response, sources, invocation, results and emitted file against that run's
+`zryna-manifest-v2.json`. Hash the original manifest bytes. Both hosts must agree
+for each of the 140 entries. Review any difference before changing a digest.
+
 ## Production image
 
 ```sh
@@ -179,6 +189,11 @@ copied link in a fresh tab. Disable scripts and confirm all eight topic files
 remain available. Follow `/llms.txt` to the index. Run the guide's local reader
 against the published index and addition file. Expect `missingAddend i32 2`
 and `sumMatches true`.
+
+At `/guides/examples/#check-one-or-all`, verify the ZIP digest and extract it
+into a new directory. Run `node check.mjs --check` in `Zryna-Check` and check
+that `ran` is false. Try 01 with the installed preview and confirm `i32` and 2.
+Run `all` for each target and expect 70 results. Repeat on the other host.
 
 If deployment fails, keep the last working revision serving traffic. Inspect the build
 and health logs for the failed commit. If a bad revision is live, restore the last

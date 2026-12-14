@@ -40,6 +40,7 @@ function plain(topics) {
 		'- [Complete projects](' +
 			download.url +
 			') · Verify the download and use the full project folders with both manifests and locks. Run from Zryna-Practice.',
+		'- [Run one or all 70 examples](https://zryna.com/guides/examples/#check-one-or-all) · Verify the optional local checker and a separate 0.2.3 release. A successful run reports zryna.example-check.v1 with ok and ran both true, a target, a count and typed results.',
 		'- [Install and verify](https://zryna.com/guides/projects/#get-ready) · Installation and project instructions.',
 		'- [Developer Preview](https://github.com/zryna/zryna/releases/tag/v0.2.3) · Release files, checksums and limits.',
 		'',
