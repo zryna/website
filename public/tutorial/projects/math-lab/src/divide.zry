@@ -1,0 +1,38 @@
+// Represent low - high as two nonpositive parts without forming the sum.
+export function part(low: i32, high: i32, first: bool): i32 {
+  if (low < 0) {
+    if (high >= 0) {
+      if (first) {
+        return low;
+      }
+      return -high;
+    }
+  }
+  if (first) {
+    return low - high;
+  }
+  return 0;
+}
+
+// The amount is nonpositive and the step is at most -2.
+export function split(amount: i32, step: i32, wantRest: bool): i32 {
+  if (step > -2) {
+    return 0;
+  }
+  let rest: i32 = amount;
+  let groups: i32 = 0;
+  while (rest <= step) {
+    let chunk: i32 = step;
+    let count: i32 = -1;
+    while (chunk >= rest - chunk) {
+      chunk = chunk + chunk;
+      count = count + count;
+    }
+    rest = rest - chunk;
+    groups = groups + count;
+  }
+  if (wantRest) {
+    return rest;
+  }
+  return groups;
+}

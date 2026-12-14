@@ -20,6 +20,21 @@ const PREFIX = '/reference/compiler/next/reference/';
 const TUTORIAL_SOURCE_COMMIT = '841c8aee901782c9f7bf442bfe8eb2fe6b7f6446';
 const GUIDE_CONTENT = new Map([
 	[
+		'/guides/projects/',
+		[
+			'Write and run Zryna',
+			'0.2.3 Developer Preview',
+			'0decfd2056a77824003e386fcd78839b5b78d6b9',
+			'70 examples',
+			'first-sum.zip',
+			'math-lab',
+			'measure-lab',
+			'ZRYNA-P4004',
+			'शुरुआत',
+			'ec1f13836053158cbaf53873474605539de54011965bdf817b04ab69a8e72b77',
+		],
+	],
+	[
 		'/guides/systems/',
 		[
 			'Solve two equations',
@@ -235,6 +250,7 @@ function visibleText(html) {
 	return extractText(parse(html)).replace(/\s+/g, ' ');
 }
 
+const projectsDownload = 'labs/projects/zryna-projects-0.2.3.zip';
 const mathDownload = 'labs/ganit/zryna-math-v1.zip';
 const readingsDownload = 'labs/readings/zryna-readings-v1.zip';
 const systemsDownload = 'labs/systems/zryna-systems-v1.zip';
@@ -259,6 +275,7 @@ function checkLabNotice(route, html) {
 		'/guides/equations/': 'eq-load',
 		'/guides/readings/': 'readings-load',
 		'/guides/systems/': 'systems-load',
+		'/guides/projects/': 'project-load',
 		'/guides/compute/': 'compute-load',
 	}[route];
 	assert(id, 'missing lab notice identifier');
@@ -271,7 +288,7 @@ function checkLabNotice(route, html) {
 	assert.equal(notices.length, 1, route + ' requires one loading notice');
 	assert.match(
 		extractText(notices[0]),
-		/JavaScript and WebAssembly/,
+		route === '/guides/projects/' ? /editor needs JavaScript/ : /JavaScript and WebAssembly/,
 		route + ' has a detached fallback',
 	);
 }
@@ -298,6 +315,7 @@ export function verifyContent(
 		assert(text.includes(marker), `${route}: required content missing: ${marker}`);
 	}
 	if (route === '/guides/readings/') checkMathDownload(html, readingsDownload);
+	if (route === '/guides/projects/') checkMathDownload(html, projectsDownload);
 	if (route === '/guides/systems/') checkMathDownload(html, systemsDownload);
 	if (route === '/guides/compute/') checkMathDownload(html, computeDownload);
 	if (route === '/guides/ganit/') checkMathDownload(html, mathDownload);
@@ -369,6 +387,11 @@ async function verifyLabAssets(origin) {
 		'labs/systems/plot.js',
 		'labs/systems/lab.js',
 		systemsDownload,
+		'labs/projects/lab.js',
+		'labs/projects/project.js',
+		'labs/projects/controls.js',
+		'labs/projects/zip.js',
+		projectsDownload,
 		computeDownload,
 		toolsDownload,
 		readingsDownload,

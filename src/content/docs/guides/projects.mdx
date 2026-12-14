@@ -1,0 +1,180 @@
+---
+title: Write and run Zryna
+description: Create a project locally and run it with Zryna 0.2.3. Includes two ready-to-run projects, 70 checked examples and instructions in English and Hindi.
+---
+
+What number turns **2** into **4** when you add it? Write a function for the
+missing number. Then change one operator and check how the result changes.
+
+<span id="hindi" lang="hi">
+  [हिंदी में पूरा पाठ पढ़ें](#शुरुआत) या नीचे अपना कोड लिखें।
+</span>
+
+Use the [0.2.3 Developer Preview](https://github.com/zryna/zryna/releases/tag/v0.2.3)
+on Linux or Windows x86-64. The editor creates a source ZIP on your device.
+Your installed compiler checks and runs the code. For a calculation that runs
+here immediately, try [solve for an input](/guides/compute/).
+
+<section class="project-lab">
+  <div role="status" id="project-load">
+    The editor needs JavaScript. You can still download the two complete projects below.
+    <span lang="hi">दो तैयार प्रोजेक्ट नीचे से डाउनलोड करें।</span>
+  </div>
+</section>
+<script type="module" src="/labs/projects/lab.js"></script>
+
+## Get ready
+
+1. [Verify the published archive and install it](https://github.com/zryna/zryna/blob/41c36fef08d2b31b828905ea39cecc9861f720e3/docs/BETA_INSTALLATION.md).
+   Keep projects outside the installation. The release source is
+   [`0decfd2056a77824003e386fcd78839b5b78d6b9`](https://github.com/zryna/zryna/tree/0decfd2056a77824003e386fcd78839b5b78d6b9).
+2. Make the verified `bin` directory available in this shell. Check `zryna --version`.
+   It should print `zryna 0.2.3`. The archive supplies the runtime for JavaScript
+   and core WebAssembly. You can use either target on both hosts.
+3. Choose **Download my project** and open `first-sum.zip` in an empty directory.
+   Open a terminal in the directory **containing** `first-sum`. Check that
+   `first-sum/src/main.zry` is the source you just reviewed.
+
+### Run your code
+
+Use these commands in Bash or PowerShell. The first command creates a lock for
+your new project. The second runs its exported function.
+
+```sh
+zryna package resolve first-sum --source-root . --mode update
+zryna run src/main.zry --project-root first-sum --profile control-flow-v1 --target webassembly --name first-try --export missing --arg=i32:2 --arg=i32:4 --json
+```
+
+In `missing(known, total)`, each argument has type `i32`, a signed 32-bit
+integer. The line `return total - known;` gives `4 − 2 = 2`. Check the original
+question by adding `2 + 2`. You get 4.
+
+**Try a change.** Replace `total - known` with `total + known`. Keep the
+function name and arguments. Export again to a fresh folder. Run both commands.
+You should now see 6. Which calculation checks the missing number?
+
+For a different input, keep the same source and lock. Change the final
+`--arg=i32:4` to `--arg=i32:9` and give the run a different name such as
+`--name try-nine`. With the **original** subtraction program you get 7.
+
+### Read the answer in another program
+
+Check for exit status 0, `ok: true`, the expected target and a returned value.
+This is the `results[0]` object from the unedited example.
+
+```json
+{
+  "target": "webassembly",
+  "outcome": { "kind": "returned", "value": { "type": "i32", "value": 2 } }
+}
+```
+
+Read the type as well as the number. On failure inspect `diagnostics`. For
+example, changing the return expression to `(total - known)` produced exit
+status 3 and `ZRYNA-F1103` with this compiler. Try a typed intermediate instead.
+
+```ts
+const remaining: i32 = total - known;
+return remaining;
+```
+
+## Two complete projects
+
+<a class="math-download" href="/labs/projects/zryna-projects-0.2.3.zip" download>
+  Download both projects · दोनों प्रोजेक्ट डाउनलोड करें (ZIP)
+</a>
+
+This separate download contains 20 Zryna source files, two manifests and frozen
+locks, an offline copy of the editor and **70 examples**. The compiler is a
+separate download. Compare the ZIP's SHA-256 with this value before use.
+
+```text
+ec1f13836053158cbaf53873474605539de54011965bdf817b04ab69a8e72b77
+```
+
+In Linux Bash use `sha256sum zryna-projects-0.2.3.zip`. In PowerShell use
+`Get-FileHash -Algorithm SHA256 -LiteralPath .\zryna-projects-0.2.3.zip`.
+Extract into a fresh directory and open `Zryna-Projects`. Review `README.md`
+and check the files against `SHA256SUMS`. Open `write.html` to use the editor
+offline.
+
+### Run an existing project
+
+These two packages already have locks. Use `frozen` to check them. Run each
+line separately in Bash or PowerShell inside `Zryna-Projects`.
+
+```sh
+zryna package resolve math-lab --source-root . --mode frozen
+zryna package resolve measure-lab --source-root . --mode frozen
+zryna run src/add.zry --project-root math-lab --profile control-flow-v1 --target javascript --name find-two --export missingAddend --arg=i32:2 --arg=i32:4
+zryna run src/add.zry --project-root math-lab --profile control-flow-v1 --target webassembly --name check-two --export sumMatches --arg=i32:2 --arg=i32:2 --arg=i32:4
+```
+
+You should see `javascript: i32 2`, then `webassembly: bool true`. The simple
+addend example uses wrapping arithmetic. For an answer that might exceed the
+signed range, use the [exact integer example](/guides/compute/).
+
+### Predict and check a cart's motion
+
+Start at zero with a velocity of 2 cm/s and acceleration of 2 cm/s².
+After four seconds the cart has travelled `2 × 4 + 2 × 4² ÷ 2 = 24` cm.
+The program counts **half-centimetres**, so it reports **48**. Feed that
+result back to find the starting velocity.
+
+```sh
+zryna run src/ride.zry --project-root measure-lab --profile control-flow-v1 --target webassembly --name roll --export halfCentimeters --arg=i32:2 --arg=i32:2 --arg=i32:4
+zryna run src/search.zry --project-root measure-lab --profile control-flow-v1 --target javascript --name rewind --export initialVelocity --arg=i32:48 --arg=i32:2 --arg=i32:4 --json
+```
+
+The recovered velocity is 2 cm/s. Change 48 to 49 and choose a fresh name.
+You get 101, the program's signal for **no allowed velocity**. A command can
+succeed even when the mathematical problem has no solution.
+
+| Explore                                        | Lines of `cases.jsonl` | Where to look                                                 |
+| ---------------------------------------------- | ---------------------- | ------------------------------------------------------------- |
+| Addition and prices                            | 1–9                    | `math-lab/src/add.zry` and `prices.zry`                       |
+| [Exact integers](/guides/compute/)             | 10–25                  | `math-lab/src/linear.zry`                                     |
+| [Multiple answers](/guides/equations/)         | 26–32                  | `math-lab/src/roots.zry`                                      |
+| [Motion](/guides/motion/)                      | 33–44                  | `measure-lab/src/ride.zry` and `search.zry`                   |
+| [Velocity and acceleration](/guides/readings/) | 45–55                  | `measure-lab/src/reading.zry`, `fit.zry` and `prediction.zry` |
+| [Two equations](/guides/systems/)              | 56–70                  | `measure-lab/src/constraint.zry` and `system.zry`             |
+
+## शुरुआत
+
+**सवाल** आपके पास दो कंचे हैं। कुल चार करने के लिए कितने और चाहिए?
+`known` में 2 और `total` में 4 दें। `return total - known;` से उत्तर 2 मिलता है।
+वापस जोड़कर देखें। दो और दो मिलकर चार हो जाते हैं।
+
+1. [0.2.3 का डाउनलोड और जाँच](#get-ready) पूरा करें। Bash या PowerShell में
+   `zryna --version` से `zryna 0.2.3` मिलना चाहिए।
+2. [ऊपर अपना कोड लिखें](#hindi) और **मेरा प्रोजेक्ट डाउनलोड करें** चुनें।
+   खाली फ़ोल्डर में ZIP खोलें। जहाँ `first-sum` फ़ोल्डर दिख रहा है,
+   वहीं [ये दो कमांड](#run-your-code) चलाएँ। पहली कमांड लॉक बनाती है।
+   दूसरी कोड चलाती है। परिणाम में `type` का मान `i32` और `value` का मान 2 देखें।
+3. अब घटाने की जगह जोड़ें। नया ZIP किसी दूसरी खाली जगह खोलें और दोबारा चलाएँ।
+   इस बार उत्तर 6 होगा। अगर सिर्फ़ इनपुट बदलें तो उसी प्रोजेक्ट में नया `--name` दें।
+4. तैयार उदाहरण चाहिए तो [दोनों प्रोजेक्ट लें](#two-complete-projects)।
+   `Zryna-Projects` में [दोनों लॉक जाँचें](#run-an-existing-project)।
+   [गाड़ी वाले उदाहरण](#predict-and-check-a-carts-motion) में उत्तर 48 आधे सेंटीमीटर
+   यानी 24 सेमी है। 48 से वापस 2 सेमी प्रति सेकंड का शुरुआती वेग मिलता है।
+5. इंटरनेट बंद करके `write.html` खोलें। **हिंदी** चुनकर नया अभ्यास बना सकते हैं।
+   कोड इसी डिवाइस पर रहता है। एडिटर विंडो बंद करने से पहले ZIP सेव कर लें।
+
+## When a command fails
+
+- **Wrong folder.** The shell should show the named project as a child directory.
+  Keep the project name unchanged and use `src/main.zry` with forward slashes.
+- **Edited source.** The inventory records file sizes and hashes. For the small
+  editor, download a fresh project after every source change. Do not replace the
+  lock of a downloaded example to work around a mismatch.
+- **`ZRYNA-P4004`.** Check the file named in your project, its bytes and the
+  [package limits](https://github.com/zryna/zryna/blob/0decfd2056a77824003e386fcd78839b5b78d6b9/docs/PACKAGE_RESOLUTION.md).
+  Each source file can use at most 1,024 UTF-8 bytes. A Hindi character can
+  occupy several bytes. The editor counts the final line break.
+- **`ZRYNA-C1009`.** Pick a fresh `--name`. Keep any earlier output you need.
+- **Wrong platform or version.** Windows uses JavaScript and WebAssembly.
+  Native execution needs a supported Linux toolchain. The [eight-lesson
+  course](/tutorial/) uses 0.2.1 and has its own workspace.
+
+These exercises use the experimental installed compiler. They do not establish
+a stable release, support for arbitrary TypeScript or a browser compiler.

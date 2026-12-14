@@ -69,6 +69,22 @@ all five outputs. For the module build use `build` with `--profile control-flow-
 Use `node tools/docs/systems/pack.mjs` to regenerate the separate ZIP. Match its digest
 against the guide and the published-content check, then run `pnpm verify`.
 
+The [installed projects guide](src/content/docs/guides/projects.mdx) uses
+[0.2.3](https://github.com/zryna/zryna/releases/tag/v0.2.3) separately from
+the 0.2.1 course. Keep each source within 1,024 UTF-8 bytes. In a clean copy
+of `public/tutorial/projects` use the verified 0.2.3 executable to run
+`zryna package resolve math-lab --source-root . --mode frozen` and repeat for
+`measure-lab`. Keep generated output outside this repository. Follow the
+[exercise list](tools/docs/projects/README.md) on both portable targets
+and Linux native. After editing any source, review its package inventory,
+regenerate that project's lock with `--mode update` in the separate copy
+and repeat the frozen check before copying the reviewed files back.
+
+Build the source ZIP with `node tools/docs/projects/pack.mjs`. Match the
+digest with the guide and the published-content checker. Run
+`node --test tests/docs/projects.test.mjs` and `pnpm verify`. Keep student
+code out of build inputs. The text editor writes a two-file ZIP locally.
+
 ## Production image
 
 ```sh
@@ -129,6 +145,12 @@ in Bash. In `demo.jsonl` check for two guesses and a position of 6 cm.
 At `/guides/systems/` verify the prices 20 and 10. Select **A moving cart** for
 5/4 and 1/2. Check a repeated line and conflicting totals in both languages. In
 the extracted ZIP, open `learn.html` offline and compare all 20 command responses.
+
+At `/guides/projects/` use **Download my project**. Check the two commands
+from a new directory with the installed 0.2.3 preview. Confirm a returned
+`i32` value of 2. Change the operator to addition, download again and use
+a fresh directory. Expect 6. Compare the separate two-project ZIP with
+the printed digest. Open its `write.html` without a network connection.
 
 If deployment fails, keep the last working revision serving traffic. Inspect the build
 and health logs for the failed commit. If a bad revision is live, restore the last

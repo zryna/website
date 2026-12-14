@@ -1,0 +1,27 @@
+import { answer } from "./difference.zry";
+import { part, split } from "./divide.zry";
+
+export function grouped(low: i32, high: i32, step: i32, belowZero: bool, wantStatus: bool): i32 {
+  const left: i32 = part(low, high, true);
+  const right: i32 = part(low, high, false);
+  const r: i32 = split(left, step, true);
+  const s: i32 = split(right, step, true);
+
+  // Two remainders make either zero or one whole step in an exact solution.
+  let carry: i32 = 0;
+  if (r === step - s) {
+    carry = -1;
+  } else {
+    if (r !== 0) {
+      return 0;
+    }
+    if (s !== 0) {
+      return 0;
+    }
+  }
+  const groups: i32 = split(left, step, false) + split(right, step, false) + carry;
+  if (belowZero) {
+    return answer(1, groups, wantStatus);
+  }
+  return answer(1, -groups, wantStatus);
+}

@@ -1,0 +1,46 @@
+export function validTime(t: i32): bool {
+  if (t < 0) {
+    return false;
+  }
+  return t <= 20;
+}
+
+function validReading(t: i32, h: i32): bool {
+  if (validTime(t) === false) {
+    return false;
+  }
+  if (h < -3000) {
+    return false;
+  }
+  return h <= 3000;
+}
+
+// -1 invalid, 0 impossible, 1 unique, 2 more than one possible model.
+export function fitStatus(t1: i32, h1: i32, t2: i32, h2: i32): i32 {
+  if (validReading(t1, h1) === false) {
+    return -1;
+  }
+  if (validReading(t2, h2) === false) {
+    return -1;
+  }
+  if (t1 === 0) {
+    if (h1 !== 0) {
+      return 0;
+    }
+  }
+  if (t2 === 0) {
+    if (h2 !== 0) {
+      return 0;
+    }
+  }
+  if (t1 === t2) {
+    if (h1 !== h2) {
+      return 0;
+    }
+    return 2;
+  }
+  if (t1 * t2 === 0) {
+    return 2;
+  }
+  return 1;
+}

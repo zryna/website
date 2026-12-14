@@ -1,0 +1,31 @@
+import { gcd, split } from "./factor.zry";
+
+function magnitude(value: i32): i32 {
+  if (value < 0) {
+    return -value;
+  }
+  return value;
+}
+
+// A zero denominator or an unrepresentable magnitude yields the pair 0/0.
+export function reducedPart(value: i32, scale: i32, numerator: bool): i32 {
+  const n: i32 = magnitude(value);
+  const d: i32 = magnitude(scale);
+  if (n < 0) {
+    return 0;
+  }
+  if (d <= 0) {
+    return 0;
+  }
+  const factor: i32 = gcd(n, d);
+  if (numerator) {
+    const top: i32 = split(n, factor, false);
+    const negative: bool = value < 0;
+    const flip: bool = scale < 0;
+    if (negative !== flip) {
+      return -top;
+    }
+    return top;
+  }
+  return split(d, factor, false);
+}

@@ -1,0 +1,38 @@
+function bounded(value: i32): bool {
+  if (value < -1000) {
+    return false;
+  }
+  return value <= 1000;
+}
+
+export function validRange(a: i32, b: i32, c: i32, low: i32, high: i32): bool {
+  if (bounded(a) === false) {
+    return false;
+  }
+  if (bounded(b) === false) {
+    return false;
+  }
+  if (bounded(c) === false) {
+    return false;
+  }
+  if (low < -1000) {
+    return false;
+  }
+  if (high > 1000) {
+    return false;
+  }
+  return low <= high;
+}
+
+export function polynomial(a: i32, b: i32, c: i32, x: i32): i32 {
+  const scaled: i32 = a * x + b;
+  return scaled * x + c;
+}
+
+// A valid result has magnitude at most 1001001000.
+export function evaluate(a: i32, b: i32, c: i32, x: i32): i32 {
+  if (validRange(a, b, c, x, x)) {
+    return polynomial(a, b, c, x);
+  }
+  return 1001001001;
+}

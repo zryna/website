@@ -1,0 +1,22 @@
+import { solve } from "./solve.zry";
+
+// 0 none, 1 one solution, 2 all i32 values, 3 outside i32.
+export function linearStatus(a: i32, b: i32, c: i32): i32 {
+  return solve(a, b, c, true);
+}
+
+// Read only for status 1. Zero on its own is ambiguous.
+export function linearInput(a: i32, b: i32, c: i32): i32 {
+  return solve(a, b, c, false);
+}
+
+export function matchesInput(a: i32, b: i32, c: i32, x: i32): bool {
+  const status: i32 = linearStatus(a, b, c);
+  if (status === 2) {
+    return true;
+  }
+  if (status !== 1) {
+    return false;
+  }
+  return linearInput(a, b, c) === x;
+}
