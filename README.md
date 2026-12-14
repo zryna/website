@@ -50,6 +50,12 @@ verified module, two Zryna sources and example client. Check its digest and
 `SHA256SUMS`, then open `Zryna-Readings/learn.html` offline. Compare
 `node solve.mjs < requests.jsonl` with `expected.jsonl` before publishing.
 
+The [input guide](src/content/docs/guides/compute.mdx) combines all eight operations.
+Use `node tools/docs/compute/pack.mjs` to assemble its separate download.
+Verify the printed digest against the guide and published-content check. Extract
+the ZIP, run `sha256sum -c SHA256SUMS` and compare the 32 command results
+with `expected.jsonl`. Check `Zryna-Compute/learn.html` without a network.
+
 ## Production image
 
 ```sh
@@ -99,6 +105,9 @@ show 1 and 3 seconds. Copy the request and compare the result with the offline e
 At `/guides/readings/` the initial velocity is 5/4 cm/s and the acceleration is
 1/2 cm/s². The prediction at 3 s is 6 cm. Switch to Hindi and confirm that the
 measurements persist. Check conflicting and insufficient readings separately.
+At `/guides/compute/` choose **A false match** and check that −1 fails. Replace
+it with 2147483647 and use the request button. Expect `matches: true`.
+Switch to Hindi, edit a field and confirm that the new answer replaces the old one.
 
 If deployment fails, keep the last working revision serving traffic. Inspect the build
 and health logs for the failed commit. If a bad revision is live, restore the last

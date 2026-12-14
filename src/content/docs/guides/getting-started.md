@@ -13,6 +13,9 @@ with a versioned starter workspace.
 
 [हिंदी में गणित और गति सीखें](/guides/ganit/) — छह अभ्यास एक बार डाउनलोड करें और इंटरनेट के बिना चलाएँ।
 
+For mixed batches, [get one offline client with all eight calculations](/guides/compute/).
+[पूर्णांक का सही उत्तर हिंदी में जाँचें](/guides/compute/#hindi)।
+
 For installation, runnable examples, expected results, and common errors, follow
 [Run your first Zryna programs](/reference/compiler/next/reference/getting-started/).
 That compiler-owned walkthrough explains the exact toolchain, M1/M2 profile selection,

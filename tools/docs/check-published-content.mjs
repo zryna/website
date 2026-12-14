@@ -20,6 +20,20 @@ const PREFIX = '/reference/compiler/next/reference/';
 const TUTORIAL_SOURCE_COMMIT = '841c8aee901782c9f7bf442bfe8eb2fe6b7f6446';
 const GUIDE_CONTENT = new Map([
 	[
+		'/guides/compute/',
+		[
+			'Solve for an input',
+			'Zryna-Compute/learn.html',
+			'3 × x + 2 = 8',
+			'हिंदी में हल',
+			'node solve.mjs',
+			'41c36fef',
+			'1521b520ccf1e4fc8ca54854f530e2939064f607ba41b1f895cf3feb38f151c4',
+			'f36c003f990fb4b54e2f08f64a0e8b27a39557a23a96aaf0212dc09ad8ae5e9c',
+			'9288be38ed1e190bb208edec3c22609385392c25c2c03bf5b9903c8ddd21f039',
+		],
+	],
+	[
 		'/guides/readings/',
 		[
 			'Find velocity and acceleration',
@@ -197,6 +211,7 @@ function visibleText(html) {
 
 const mathDownload = 'labs/ganit/zryna-math-v1.zip';
 const readingsDownload = 'labs/readings/zryna-readings-v1.zip';
+const computeDownload = 'labs/compute/zryna-compute-v1.zip';
 
 function checkMathDownload(html, path) {
 	const links = [];
@@ -215,6 +230,7 @@ function checkLabNotice(route, html) {
 		'/guides/motion/': 'lab-status',
 		'/guides/equations/': 'eq-load',
 		'/guides/readings/': 'readings-load',
+		'/guides/compute/': 'compute-load',
 	}[route];
 	assert(id, 'missing lab notice identifier');
 	const notices = [];
@@ -253,6 +269,7 @@ export function verifyContent(
 		assert(text.includes(marker), `${route}: required content missing: ${marker}`);
 	}
 	if (route === '/guides/readings/') checkMathDownload(html, readingsDownload);
+	if (route === '/guides/compute/') checkMathDownload(html, computeDownload);
 	if (route === '/guides/ganit/') checkMathDownload(html, mathDownload);
 	else if (GUIDE_CONTENT.has(route)) checkLabNotice(route, html);
 	for (const marker of CONTENT.get(route) ?? []) {
@@ -309,6 +326,12 @@ async function verifyLabAssets(origin) {
 		'labs/readings/solver.js',
 		'labs/readings/controls.js',
 		'labs/readings/lab.js',
+		'labs/compute/linear.zry',
+		'labs/compute/linear-f36c003f.wasm',
+		'labs/compute/engine.js',
+		'labs/compute/controls.js',
+		'labs/compute/lab.js',
+		computeDownload,
 		readingsDownload,
 		mathDownload,
 	]) {
