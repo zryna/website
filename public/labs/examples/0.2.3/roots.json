@@ -1,0 +1,400 @@
+{
+  "format": "zryna.examples.v1",
+  "topic": "roots",
+  "title": { "en": "Polynomials", "hi": "बहुपद" },
+  "notes": {
+    "en": "Use coefficients and x in −1000…1000. Test integers from low through high, with low ≤ high. Bad inputs give −1 for rootCount, 1001001001 for evaluate and 1002 for firstRoot or lastRoot. A missing root gives 1001.",
+    "hi": "गुणांक और x को −1000…1000 में रखें। low से high तक हर पूर्णांक जाँचें। गलत सीमा पर rootCount से −1, evaluate से 1001001001 और firstRoot या lastRoot से 1002 मिलते हैं। मूल न मिले तो 1001 आता है।"
+  },
+  "compiler": "0.2.3",
+  "channel": "Developer Preview",
+  "release": "https://github.com/zryna/zryna/releases/tag/v0.2.3",
+  "profile": "control-flow-v1",
+  "target": "webassembly",
+  "download": {
+    "url": "https://zryna.com/labs/practice/zryna-practice-0.2.3.zip",
+    "sha256": "ba5961581516d058e82ff5761401668b3ef2f83782db9cf097b6e671a543cd16",
+    "directory": "Zryna-Practice"
+  },
+  "project": "math-lab",
+  "files": [
+    {
+      "path": "src/polynomial.zry",
+      "imports": [],
+      "sha256": "2d78095c63c37f9db661b9026e4e9293b2b87da0d8b4df7ac76b17c18e2b6bd2",
+      "text": "function bounded(value: i32): bool {\n  if (value < -1000) {\n    return false;\n  }\n  return value <= 1000;\n}\n\nexport function validRange(a: i32, b: i32, c: i32, low: i32, high: i32): bool {\n  if (bounded(a) === false) {\n    return false;\n  }\n  if (bounded(b) === false) {\n    return false;\n  }\n  if (bounded(c) === false) {\n    return false;\n  }\n  if (low < -1000) {\n    return false;\n  }\n  if (high > 1000) {\n    return false;\n  }\n  return low <= high;\n}\n\nexport function polynomial(a: i32, b: i32, c: i32, x: i32): i32 {\n  const scaled: i32 = a * x + b;\n  return scaled * x + c;\n}\n\n// A valid result has magnitude at most 1001001000.\nexport function evaluate(a: i32, b: i32, c: i32, x: i32): i32 {\n  if (validRange(a, b, c, x, x)) {\n    return polynomial(a, b, c, x);\n  }\n  return 1001001001;\n}\n"
+    },
+    {
+      "path": "src/roots.zry",
+      "imports": ["src/polynomial.zry"],
+      "sha256": "82777b281cc55d3f8b1b162a530c9b45bf633f5e694b24440c5240314e7738f5",
+      "text": "import { polynomial, validRange } from \"./polynomial.zry\";\n\nexport function firstRoot(a: i32, b: i32, c: i32, target: i32, low: i32, high: i32): i32 {\n  if (validRange(a, b, c, low, high) === false) {\n    return 1002;\n  }\n  let x: i32 = low;\n  while (x <= high) {\n    if (polynomial(a, b, c, x) === target) {\n      return x;\n    }\n    x = x + 1;\n  }\n  return 1001;\n}\n\nexport function lastRoot(a: i32, b: i32, c: i32, target: i32, low: i32, high: i32): i32 {\n  if (validRange(a, b, c, low, high) === false) {\n    return 1002;\n  }\n  let x: i32 = high;\n  while (x >= low) {\n    if (polynomial(a, b, c, x) === target) {\n      return x;\n    }\n    x = x - 1;\n  }\n  return 1001;\n}\n\nexport function rootCount(a: i32, b: i32, c: i32, target: i32, low: i32, high: i32): i32 {\n  if (validRange(a, b, c, low, high) === false) {\n    return -1;\n  }\n  let x: i32 = low;\n  let count: i32 = 0;\n  while (x <= high) {\n    if (polynomial(a, b, c, x) === target) {\n      count = count + 1;\n    }\n    x = x + 1;\n  }\n  return count;\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "example-26",
+      "entry": "src/polynomial.zry",
+      "export": "evaluate",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 1 },
+        { "name": "b", "type": "i32", "value": -5 },
+        { "name": "c", "type": "i32", "value": 6 },
+        { "name": "x", "type": "i32", "value": 3 }
+      ],
+      "expected": { "type": "i32", "value": 0 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "1x² − 5x + 6",
+          "task": "Evaluate at x = 3",
+          "reasoning": "(1 × 3 − 5) × 3 + 6 = 0"
+        },
+        "hi": {
+          "problem": "1x² − 5x + 6",
+          "task": "इस मान पर गणना करें। x = 3",
+          "reasoning": "(1 × 3 − 5) × 3 + 6 = 0"
+        }
+      },
+      "modules": ["src/polynomial.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/polynomial.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-26-1",
+        "--export",
+        "evaluate",
+        "--arg=i32:1",
+        "--arg=i32:-5",
+        "--arg=i32:6",
+        "--arg=i32:3",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-27",
+      "entry": "src/roots.zry",
+      "export": "rootCount",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 1 },
+        { "name": "b", "type": "i32", "value": -5 },
+        { "name": "c", "type": "i32", "value": 6 },
+        { "name": "target", "type": "i32", "value": 0 },
+        { "name": "low", "type": "i32", "value": -5 },
+        { "name": "high", "type": "i32", "value": 5 }
+      ],
+      "expected": { "type": "i32", "value": 2 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "1x² − 5x + 6 = 0",
+          "task": "-5 ≤ x ≤ 5. Count distinct integer solutions. Use −1 if the interval is reversed.",
+          "reasoning": "Factor the polynomial. (x − 2)(x − 3) = 0"
+        },
+        "hi": {
+          "problem": "1x² − 5x + 6 = 0",
+          "task": "-5 ≤ x ≤ 5. अलग पूर्णांक हल गिनें। उलटी सीमा पर −1 दें।",
+          "reasoning": "गुणनखंड बनाएँ। (x − 2)(x − 3) = 0"
+        }
+      },
+      "modules": ["src/roots.zry", "src/polynomial.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/roots.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-27-1",
+        "--export",
+        "rootCount",
+        "--arg=i32:1",
+        "--arg=i32:-5",
+        "--arg=i32:6",
+        "--arg=i32:0",
+        "--arg=i32:-5",
+        "--arg=i32:5",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-28",
+      "entry": "src/roots.zry",
+      "export": "firstRoot",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 1 },
+        { "name": "b", "type": "i32", "value": -5 },
+        { "name": "c", "type": "i32", "value": 6 },
+        { "name": "target", "type": "i32", "value": 0 },
+        { "name": "low", "type": "i32", "value": -5 },
+        { "name": "high", "type": "i32", "value": 5 }
+      ],
+      "expected": { "type": "i32", "value": 2 },
+      "related": [
+        {
+          "role": "count",
+          "name": "example-27",
+          "entry": "src/roots.zry",
+          "export": "rootCount",
+          "args": [1, -5, 6, 0, -5, 5],
+          "expected": { "type": "i32", "value": 2 }
+        }
+      ],
+      "explanation": {
+        "en": {
+          "problem": "1x² − 5x + 6 = 0",
+          "task": "-5 ≤ x ≤ 5. Find the smallest integer solution.",
+          "reasoning": "Factor the polynomial. (x − 2)(x − 3) = 0"
+        },
+        "hi": {
+          "problem": "1x² − 5x + 6 = 0",
+          "task": "-5 ≤ x ≤ 5. सबसे छोटा पूर्णांक हल निकालें।",
+          "reasoning": "गुणनखंड बनाएँ। (x − 2)(x − 3) = 0"
+        }
+      },
+      "modules": ["src/roots.zry", "src/polynomial.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/roots.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-28-1",
+        "--export",
+        "firstRoot",
+        "--arg=i32:1",
+        "--arg=i32:-5",
+        "--arg=i32:6",
+        "--arg=i32:0",
+        "--arg=i32:-5",
+        "--arg=i32:5",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-29",
+      "entry": "src/roots.zry",
+      "export": "lastRoot",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 1 },
+        { "name": "b", "type": "i32", "value": -5 },
+        { "name": "c", "type": "i32", "value": 6 },
+        { "name": "target", "type": "i32", "value": 0 },
+        { "name": "low", "type": "i32", "value": -5 },
+        { "name": "high", "type": "i32", "value": 5 }
+      ],
+      "expected": { "type": "i32", "value": 3 },
+      "related": [
+        {
+          "role": "count",
+          "name": "example-27",
+          "entry": "src/roots.zry",
+          "export": "rootCount",
+          "args": [1, -5, 6, 0, -5, 5],
+          "expected": { "type": "i32", "value": 2 }
+        }
+      ],
+      "explanation": {
+        "en": {
+          "problem": "1x² − 5x + 6 = 0",
+          "task": "-5 ≤ x ≤ 5. Find the largest integer solution.",
+          "reasoning": "Factor the polynomial. (x − 2)(x − 3) = 0"
+        },
+        "hi": {
+          "problem": "1x² − 5x + 6 = 0",
+          "task": "-5 ≤ x ≤ 5. सबसे बड़ा पूर्णांक हल निकालें।",
+          "reasoning": "गुणनखंड बनाएँ। (x − 2)(x − 3) = 0"
+        }
+      },
+      "modules": ["src/roots.zry", "src/polynomial.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/roots.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-29-1",
+        "--export",
+        "lastRoot",
+        "--arg=i32:1",
+        "--arg=i32:-5",
+        "--arg=i32:6",
+        "--arg=i32:0",
+        "--arg=i32:-5",
+        "--arg=i32:5",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-30",
+      "entry": "src/roots.zry",
+      "export": "rootCount",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 1 },
+        { "name": "b", "type": "i32", "value": 0 },
+        { "name": "c", "type": "i32", "value": 0 },
+        { "name": "target", "type": "i32", "value": -1 },
+        { "name": "low", "type": "i32", "value": -4 },
+        { "name": "high", "type": "i32", "value": 4 }
+      ],
+      "expected": { "type": "i32", "value": 0 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "1x² + 0x + 0 = -1",
+          "task": "-4 ≤ x ≤ 4. Count distinct integer solutions. Use −1 if the interval is reversed.",
+          "reasoning": "A square cannot be negative."
+        },
+        "hi": {
+          "problem": "1x² + 0x + 0 = -1",
+          "task": "-4 ≤ x ≤ 4. अलग पूर्णांक हल गिनें। उलटी सीमा पर −1 दें।",
+          "reasoning": "किसी पूर्णांक का वर्ग ऋणात्मक नहीं होता।"
+        }
+      },
+      "modules": ["src/roots.zry", "src/polynomial.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/roots.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-30-1",
+        "--export",
+        "rootCount",
+        "--arg=i32:1",
+        "--arg=i32:0",
+        "--arg=i32:0",
+        "--arg=i32:-1",
+        "--arg=i32:-4",
+        "--arg=i32:4",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-31",
+      "entry": "src/roots.zry",
+      "export": "rootCount",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 0 },
+        { "name": "b", "type": "i32", "value": 0 },
+        { "name": "c", "type": "i32", "value": 7 },
+        { "name": "target", "type": "i32", "value": 7 },
+        { "name": "low", "type": "i32", "value": 5 },
+        { "name": "high", "type": "i32", "value": 4 }
+      ],
+      "expected": { "type": "i32", "value": -1 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "0x² + 0x + 7 = 7",
+          "task": "5 ≤ x ≤ 4. Count distinct integer solutions. Use −1 if the interval is reversed.",
+          "reasoning": "The lower bound exceeds the upper bound."
+        },
+        "hi": {
+          "problem": "0x² + 0x + 7 = 7",
+          "task": "5 ≤ x ≤ 4. अलग पूर्णांक हल गिनें। उलटी सीमा पर −1 दें।",
+          "reasoning": "पहली सीमा आखिरी से बड़ी है।"
+        }
+      },
+      "modules": ["src/roots.zry", "src/polynomial.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/roots.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-31-1",
+        "--export",
+        "rootCount",
+        "--arg=i32:0",
+        "--arg=i32:0",
+        "--arg=i32:7",
+        "--arg=i32:7",
+        "--arg=i32:5",
+        "--arg=i32:4",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-32",
+      "entry": "src/roots.zry",
+      "export": "rootCount",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 1 },
+        { "name": "b", "type": "i32", "value": -2 },
+        { "name": "c", "type": "i32", "value": 1 },
+        { "name": "target", "type": "i32", "value": 0 },
+        { "name": "low", "type": "i32", "value": -1 },
+        { "name": "high", "type": "i32", "value": 8 }
+      ],
+      "expected": { "type": "i32", "value": 1 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "1x² − 2x + 1 = 0",
+          "task": "-1 ≤ x ≤ 8. Count distinct integer solutions. Use −1 if the interval is reversed.",
+          "reasoning": "The root 1 is repeated. Count it once."
+        },
+        "hi": {
+          "problem": "1x² − 2x + 1 = 0",
+          "task": "-1 ≤ x ≤ 8. अलग पूर्णांक हल गिनें। उलटी सीमा पर −1 दें।",
+          "reasoning": "1 दो बार मिलता है। उसे एक बार गिनें।"
+        }
+      },
+      "modules": ["src/roots.zry", "src/polynomial.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/roots.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-32-1",
+        "--export",
+        "rootCount",
+        "--arg=i32:1",
+        "--arg=i32:-2",
+        "--arg=i32:1",
+        "--arg=i32:0",
+        "--arg=i32:-1",
+        "--arg=i32:8",
+        "--json"
+      ]
+    }
+  ]
+}

@@ -20,6 +20,19 @@ const PREFIX = '/reference/compiler/next/reference/';
 const TUTORIAL_SOURCE_COMMIT = '841c8aee901782c9f7bf442bfe8eb2fe6b7f6446';
 const GUIDE_CONTENT = new Map([
 	[
+		'/guides/examples/',
+		[
+			'Find a Zryna example',
+			'0.2.3 Developer Preview',
+			'zryna.example-index.v1',
+			'zryna.examples.v1',
+			'missingAddend i32 2',
+			'sumMatches true',
+			'उदाहरण कैसे पढ़ें',
+			'5/4 सेमी प्रति सेकंड',
+		],
+	],
+	[
 		'/guides/practice/',
 		[
 			'Practice with 70 examples',
@@ -290,6 +303,7 @@ function checkLabNotice(route, html) {
 		'/guides/systems/': 'systems-load',
 		'/guides/projects/': 'project-load',
 		'/guides/practice/': 'practice-load',
+		'/guides/examples/': 'examples-load',
 		'/guides/compute/': 'compute-load',
 	}[route];
 	assert(id, 'missing lab notice identifier');
@@ -302,11 +316,13 @@ function checkLabNotice(route, html) {
 	assert.equal(notices.length, 1, route + ' requires one loading notice');
 	assert.match(
 		extractText(notices[0]),
-		route === '/guides/practice/'
-			? /exercise book needs JavaScript/
-			: route === '/guides/projects/'
-				? /editor needs JavaScript/
-				: /JavaScript and WebAssembly/,
+		route === '/guides/examples/'
+			? /Search needs JavaScript/
+			: route === '/guides/practice/'
+				? /exercise book needs JavaScript/
+				: route === '/guides/projects/'
+					? /editor needs JavaScript/
+					: /JavaScript and WebAssembly/,
 		route + ' has a detached fallback',
 	);
 }
@@ -417,6 +433,21 @@ async function verifyLabAssets(origin) {
 		'labs/practice/results.js',
 		'labs/practice/controls.js',
 		'labs/practice/lab.js',
+		'llms.txt',
+		'labs/examples/catalog.js',
+		'labs/examples/search.js',
+		'labs/examples/lab.js',
+		...[
+			'index',
+			'addition',
+			'prices',
+			'linear',
+			'roots',
+			'position',
+			'velocity',
+			'readings',
+			'systems',
+		].map((key) => 'labs/examples/0.2.3/' + key + '.json'),
 		practiceDownload,
 		computeDownload,
 		toolsDownload,
@@ -433,6 +464,10 @@ async function verifyLabAssets(origin) {
 			});
 			assert.equal(response.status, 200, asset);
 			verifyHeaders(response.headers);
+			if (asset.endsWith('.json'))
+				assert.match(response.headers.get('content-type'), /^application\/json(?:;|$)/i);
+			if (asset === 'llms.txt')
+				assert.match(response.headers.get('content-type'), /^text\/plain(?:;|$)/i);
 			if (asset.endsWith('.js')) {
 				assert.match(
 					response.headers.get('content-type'),

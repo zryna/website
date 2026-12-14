@@ -1,0 +1,923 @@
+{
+  "format": "zryna.examples.v1",
+  "topic": "linear",
+  "title": { "en": "One unknown", "hi": "एक अज्ञात" },
+  "notes": {
+    "en": "For ax + b = c, linearStatus returns 0 for no integer, 1 for one i32, 2 for any i32 and 3 for a solution outside i32. Read linearInput only for status 1.",
+    "hi": "ax + b = c में linearStatus का 0 कोई पूर्णांक हल नहीं, 1 एक i32, 2 हर i32 और 3 सीमा से बाहर का हल है। केवल 1 मिलने पर linearInput पढ़ें।"
+  },
+  "compiler": "0.2.3",
+  "channel": "Developer Preview",
+  "release": "https://github.com/zryna/zryna/releases/tag/v0.2.3",
+  "profile": "control-flow-v1",
+  "target": "webassembly",
+  "download": {
+    "url": "https://zryna.com/labs/practice/zryna-practice-0.2.3.zip",
+    "sha256": "ba5961581516d058e82ff5761401668b3ef2f83782db9cf097b6e671a543cd16",
+    "directory": "Zryna-Practice"
+  },
+  "project": "math-lab",
+  "files": [
+    {
+      "path": "src/difference.zry",
+      "imports": [],
+      "sha256": "75623596ed978588815759ae7b41b53cc958ac4c2f13566bd2d0083e08451c70",
+      "text": "export function answer(code: i32, value: i32, wantStatus: bool): i32 {\n  if (wantStatus) {\n    return code;\n  }\n  return value;\n}\n\n// Check for signed overflow before subtracting, including the case a = -1.\nexport function difference(left: i32, right: i32, wantStatus: bool): i32 {\n  if (right > 0) {\n    const minimum: i32 = -2147483647 - 1;\n    if (left < minimum + right) {\n      return answer(3, 0, wantStatus);\n    }\n  }\n  if (right < 0) {\n    if (left > 2147483647 + right) {\n      return answer(3, 0, wantStatus);\n    }\n  }\n  return answer(1, left - right, wantStatus);\n}\n"
+    },
+    {
+      "path": "src/divide.zry",
+      "imports": [],
+      "sha256": "6a1813f68be5fff59bf3f593a13a350be39c8dff83702428375f7718fc555da6",
+      "text": "// Represent low - high as two nonpositive parts without forming the sum.\nexport function part(low: i32, high: i32, first: bool): i32 {\n  if (low < 0) {\n    if (high >= 0) {\n      if (first) {\n        return low;\n      }\n      return -high;\n    }\n  }\n  if (first) {\n    return low - high;\n  }\n  return 0;\n}\n\n// The amount is nonpositive and the step is at most -2.\nexport function split(amount: i32, step: i32, wantRest: bool): i32 {\n  if (step > -2) {\n    return 0;\n  }\n  let rest: i32 = amount;\n  let groups: i32 = 0;\n  while (rest <= step) {\n    let chunk: i32 = step;\n    let count: i32 = -1;\n    while (chunk >= rest - chunk) {\n      chunk = chunk + chunk;\n      count = count + count;\n    }\n    rest = rest - chunk;\n    groups = groups + count;\n  }\n  if (wantRest) {\n    return rest;\n  }\n  return groups;\n}\n"
+    },
+    {
+      "path": "src/grouped.zry",
+      "imports": ["src/difference.zry", "src/divide.zry"],
+      "sha256": "27b7ea27ba46eaf62fe04bb9fdc01e9dd46e5cb3f550cd7856f06b7d57e07773",
+      "text": "import { answer } from \"./difference.zry\";\nimport { part, split } from \"./divide.zry\";\n\nexport function grouped(low: i32, high: i32, step: i32, belowZero: bool, wantStatus: bool): i32 {\n  const left: i32 = part(low, high, true);\n  const right: i32 = part(low, high, false);\n  const r: i32 = split(left, step, true);\n  const s: i32 = split(right, step, true);\n\n  // Two remainders make either zero or one whole step in an exact solution.\n  let carry: i32 = 0;\n  if (r === step - s) {\n    carry = -1;\n  } else {\n    if (r !== 0) {\n      return 0;\n    }\n    if (s !== 0) {\n      return 0;\n    }\n  }\n  const groups: i32 = split(left, step, false) + split(right, step, false) + carry;\n  if (belowZero) {\n    return answer(1, groups, wantStatus);\n  }\n  return answer(1, -groups, wantStatus);\n}\n"
+    },
+    {
+      "path": "src/linear.zry",
+      "imports": ["src/solve.zry"],
+      "sha256": "6b61ada6be3b9606f7dacb2c0cfdba676717efb9750c05d2f2f878de4c5444c5",
+      "text": "import { solve } from \"./solve.zry\";\n\n// 0 none, 1 one solution, 2 all i32 values, 3 outside i32.\nexport function linearStatus(a: i32, b: i32, c: i32): i32 {\n  return solve(a, b, c, true);\n}\n\n// Read only for status 1. Zero on its own is ambiguous.\nexport function linearInput(a: i32, b: i32, c: i32): i32 {\n  return solve(a, b, c, false);\n}\n\nexport function matchesInput(a: i32, b: i32, c: i32, x: i32): bool {\n  const status: i32 = linearStatus(a, b, c);\n  if (status === 2) {\n    return true;\n  }\n  if (status !== 1) {\n    return false;\n  }\n  return linearInput(a, b, c) === x;\n}\n"
+    },
+    {
+      "path": "src/solve.zry",
+      "imports": ["src/difference.zry", "src/grouped.zry"],
+      "sha256": "b072bcde02eaae4ac928a29381c9218566808971f082d727bad636b5a46ca5d0",
+      "text": "import { answer, difference } from \"./difference.zry\";\nimport { grouped } from \"./grouped.zry\";\n\nexport function solve(a: i32, b: i32, c: i32, wantStatus: bool): i32 {\n  if (a === 0) {\n    if (b === c) {\n      return answer(2, 0, wantStatus);\n    }\n    return 0;\n  }\n  if (a === 1) {\n    return difference(c, b, wantStatus);\n  }\n  if (a === -1) {\n    return difference(b, c, wantStatus);\n  }\n\n  let low: i32 = b;\n  let high: i32 = c;\n  if (c < b) {\n    low = c;\n    high = b;\n  }\n  let step: i32 = a;\n  if (a > 0) {\n    step = -a;\n  }\n  const falling: bool = c < b;\n  const negative: bool = a < 0;\n  return grouped(low, high, step, falling !== negative, wantStatus);\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "example-10",
+      "entry": "src/linear.zry",
+      "export": "linearStatus",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 3 },
+        { "name": "b", "type": "i32", "value": 2 },
+        { "name": "c", "type": "i32", "value": 8 }
+      ],
+      "expected": { "type": "i32", "value": 1 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "3x + 2 = 8",
+          "task": "Choose 0 for no integer, 1 for one i32, 2 for any i32 or 3 for a solution outside i32.",
+          "reasoning": "x = 6 / (3). Check divisibility, then the range −2147483648 to 2147483647."
+        },
+        "hi": {
+          "problem": "3x + 2 = 8",
+          "task": "कोड चुनें। 0 कोई पूर्णांक हल नहीं, 1 एक i32 हल, 2 हर i32 सही, 3 हल i32 से बाहर।",
+          "reasoning": "x = 6 / (3). पहले देखें कि भाग पूरा लगता है या नहीं। फिर सीमा −2147483648 से 2147483647 जाँचें।"
+        }
+      },
+      "modules": [
+        "src/linear.zry",
+        "src/solve.zry",
+        "src/difference.zry",
+        "src/grouped.zry",
+        "src/divide.zry"
+      ],
+      "argv": [
+        "zryna",
+        "run",
+        "src/linear.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-10-1",
+        "--export",
+        "linearStatus",
+        "--arg=i32:3",
+        "--arg=i32:2",
+        "--arg=i32:8",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-11",
+      "entry": "src/linear.zry",
+      "export": "linearInput",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 3 },
+        { "name": "b", "type": "i32", "value": 2 },
+        { "name": "c", "type": "i32", "value": 8 }
+      ],
+      "expected": { "type": "i32", "value": 2 },
+      "related": [
+        {
+          "role": "status",
+          "name": "example-10",
+          "entry": "src/linear.zry",
+          "export": "linearStatus",
+          "args": [3, 2, 8],
+          "expected": { "type": "i32", "value": 1 }
+        }
+      ],
+      "explanation": {
+        "en": {
+          "problem": "3x + 2 = 8",
+          "task": "Find the signed integer x.",
+          "reasoning": "x = 6 / (3). Check divisibility, then the range −2147483648 to 2147483647."
+        },
+        "hi": {
+          "problem": "3x + 2 = 8",
+          "task": "x का पूर्णांक मान निकालें।",
+          "reasoning": "x = 6 / (3). पहले देखें कि भाग पूरा लगता है या नहीं। फिर सीमा −2147483648 से 2147483647 जाँचें।"
+        }
+      },
+      "modules": [
+        "src/linear.zry",
+        "src/solve.zry",
+        "src/difference.zry",
+        "src/grouped.zry",
+        "src/divide.zry"
+      ],
+      "argv": [
+        "zryna",
+        "run",
+        "src/linear.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-11-1",
+        "--export",
+        "linearInput",
+        "--arg=i32:3",
+        "--arg=i32:2",
+        "--arg=i32:8",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-12",
+      "entry": "src/linear.zry",
+      "export": "linearStatus",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 3 },
+        { "name": "b", "type": "i32", "value": 2 },
+        { "name": "c", "type": "i32", "value": 9 }
+      ],
+      "expected": { "type": "i32", "value": 0 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "3x + 2 = 9",
+          "task": "Choose 0 for no integer, 1 for one i32, 2 for any i32 or 3 for a solution outside i32.",
+          "reasoning": "x = 7 / (3). Check divisibility, then the range −2147483648 to 2147483647."
+        },
+        "hi": {
+          "problem": "3x + 2 = 9",
+          "task": "कोड चुनें। 0 कोई पूर्णांक हल नहीं, 1 एक i32 हल, 2 हर i32 सही, 3 हल i32 से बाहर।",
+          "reasoning": "x = 7 / (3). पहले देखें कि भाग पूरा लगता है या नहीं। फिर सीमा −2147483648 से 2147483647 जाँचें।"
+        }
+      },
+      "modules": [
+        "src/linear.zry",
+        "src/solve.zry",
+        "src/difference.zry",
+        "src/grouped.zry",
+        "src/divide.zry"
+      ],
+      "argv": [
+        "zryna",
+        "run",
+        "src/linear.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-12-1",
+        "--export",
+        "linearStatus",
+        "--arg=i32:3",
+        "--arg=i32:2",
+        "--arg=i32:9",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-13",
+      "entry": "src/linear.zry",
+      "export": "linearStatus",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 0 },
+        { "name": "b", "type": "i32", "value": 7 },
+        { "name": "c", "type": "i32", "value": 7 }
+      ],
+      "expected": { "type": "i32", "value": 2 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "0x + 7 = 7",
+          "task": "Choose 0 for no integer, 1 for one i32, 2 for any i32 or 3 for a solution outside i32.",
+          "reasoning": "The left side is constant. Compare it with the right side."
+        },
+        "hi": {
+          "problem": "0x + 7 = 7",
+          "task": "कोड चुनें। 0 कोई पूर्णांक हल नहीं, 1 एक i32 हल, 2 हर i32 सही, 3 हल i32 से बाहर।",
+          "reasoning": "बाईं तरफ़ का मान x से नहीं बदलता। इसे दाईं तरफ़ से मिलाएँ।"
+        }
+      },
+      "modules": [
+        "src/linear.zry",
+        "src/solve.zry",
+        "src/difference.zry",
+        "src/grouped.zry",
+        "src/divide.zry"
+      ],
+      "argv": [
+        "zryna",
+        "run",
+        "src/linear.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-13-1",
+        "--export",
+        "linearStatus",
+        "--arg=i32:0",
+        "--arg=i32:7",
+        "--arg=i32:7",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-14",
+      "entry": "src/linear.zry",
+      "export": "linearStatus",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 0 },
+        { "name": "b", "type": "i32", "value": 7 },
+        { "name": "c", "type": "i32", "value": 8 }
+      ],
+      "expected": { "type": "i32", "value": 0 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "0x + 7 = 8",
+          "task": "Choose 0 for no integer, 1 for one i32, 2 for any i32 or 3 for a solution outside i32.",
+          "reasoning": "The left side is constant. Compare it with the right side."
+        },
+        "hi": {
+          "problem": "0x + 7 = 8",
+          "task": "कोड चुनें। 0 कोई पूर्णांक हल नहीं, 1 एक i32 हल, 2 हर i32 सही, 3 हल i32 से बाहर।",
+          "reasoning": "बाईं तरफ़ का मान x से नहीं बदलता। इसे दाईं तरफ़ से मिलाएँ।"
+        }
+      },
+      "modules": [
+        "src/linear.zry",
+        "src/solve.zry",
+        "src/difference.zry",
+        "src/grouped.zry",
+        "src/divide.zry"
+      ],
+      "argv": [
+        "zryna",
+        "run",
+        "src/linear.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-14-1",
+        "--export",
+        "linearStatus",
+        "--arg=i32:0",
+        "--arg=i32:7",
+        "--arg=i32:8",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-15",
+      "entry": "src/linear.zry",
+      "export": "linearStatus",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 1 },
+        { "name": "b", "type": "i32", "value": -2147483648 },
+        { "name": "c", "type": "i32", "value": 2147483647 }
+      ],
+      "expected": { "type": "i32", "value": 3 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "1x − 2147483648 = 2147483647",
+          "task": "Choose 0 for no integer, 1 for one i32, 2 for any i32 or 3 for a solution outside i32.",
+          "reasoning": "x = 4294967295 / (1). Check divisibility, then the range −2147483648 to 2147483647."
+        },
+        "hi": {
+          "problem": "1x − 2147483648 = 2147483647",
+          "task": "कोड चुनें। 0 कोई पूर्णांक हल नहीं, 1 एक i32 हल, 2 हर i32 सही, 3 हल i32 से बाहर।",
+          "reasoning": "x = 4294967295 / (1). पहले देखें कि भाग पूरा लगता है या नहीं। फिर सीमा −2147483648 से 2147483647 जाँचें।"
+        }
+      },
+      "modules": [
+        "src/linear.zry",
+        "src/solve.zry",
+        "src/difference.zry",
+        "src/grouped.zry",
+        "src/divide.zry"
+      ],
+      "argv": [
+        "zryna",
+        "run",
+        "src/linear.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-15-1",
+        "--export",
+        "linearStatus",
+        "--arg=i32:1",
+        "--arg=i32:-2147483648",
+        "--arg=i32:2147483647",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-16",
+      "entry": "src/linear.zry",
+      "export": "linearStatus",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 2 },
+        { "name": "b", "type": "i32", "value": -2147483648 },
+        { "name": "c", "type": "i32", "value": 2147483646 }
+      ],
+      "expected": { "type": "i32", "value": 1 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "2x − 2147483648 = 2147483646",
+          "task": "Choose 0 for no integer, 1 for one i32, 2 for any i32 or 3 for a solution outside i32.",
+          "reasoning": "x = 4294967294 / (2). Check divisibility, then the range −2147483648 to 2147483647."
+        },
+        "hi": {
+          "problem": "2x − 2147483648 = 2147483646",
+          "task": "कोड चुनें। 0 कोई पूर्णांक हल नहीं, 1 एक i32 हल, 2 हर i32 सही, 3 हल i32 से बाहर।",
+          "reasoning": "x = 4294967294 / (2). पहले देखें कि भाग पूरा लगता है या नहीं। फिर सीमा −2147483648 से 2147483647 जाँचें।"
+        }
+      },
+      "modules": [
+        "src/linear.zry",
+        "src/solve.zry",
+        "src/difference.zry",
+        "src/grouped.zry",
+        "src/divide.zry"
+      ],
+      "argv": [
+        "zryna",
+        "run",
+        "src/linear.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-16-1",
+        "--export",
+        "linearStatus",
+        "--arg=i32:2",
+        "--arg=i32:-2147483648",
+        "--arg=i32:2147483646",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-17",
+      "entry": "src/linear.zry",
+      "export": "linearInput",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 2 },
+        { "name": "b", "type": "i32", "value": -2147483648 },
+        { "name": "c", "type": "i32", "value": 2147483646 }
+      ],
+      "expected": { "type": "i32", "value": 2147483647 },
+      "related": [
+        {
+          "role": "status",
+          "name": "example-16",
+          "entry": "src/linear.zry",
+          "export": "linearStatus",
+          "args": [2, -2147483648, 2147483646],
+          "expected": { "type": "i32", "value": 1 }
+        }
+      ],
+      "explanation": {
+        "en": {
+          "problem": "2x − 2147483648 = 2147483646",
+          "task": "Find the signed integer x.",
+          "reasoning": "x = 4294967294 / (2). Check divisibility, then the range −2147483648 to 2147483647."
+        },
+        "hi": {
+          "problem": "2x − 2147483648 = 2147483646",
+          "task": "x का पूर्णांक मान निकालें।",
+          "reasoning": "x = 4294967294 / (2). पहले देखें कि भाग पूरा लगता है या नहीं। फिर सीमा −2147483648 से 2147483647 जाँचें।"
+        }
+      },
+      "modules": [
+        "src/linear.zry",
+        "src/solve.zry",
+        "src/difference.zry",
+        "src/grouped.zry",
+        "src/divide.zry"
+      ],
+      "argv": [
+        "zryna",
+        "run",
+        "src/linear.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-17-1",
+        "--export",
+        "linearInput",
+        "--arg=i32:2",
+        "--arg=i32:-2147483648",
+        "--arg=i32:2147483646",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-18",
+      "entry": "src/linear.zry",
+      "export": "linearStatus",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": -1 },
+        { "name": "b", "type": "i32", "value": 0 },
+        { "name": "c", "type": "i32", "value": -2147483648 }
+      ],
+      "expected": { "type": "i32", "value": 3 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "-1x + 0 = -2147483648",
+          "task": "Choose 0 for no integer, 1 for one i32, 2 for any i32 or 3 for a solution outside i32.",
+          "reasoning": "x = -2147483648 / (-1). Check divisibility, then the range −2147483648 to 2147483647."
+        },
+        "hi": {
+          "problem": "-1x + 0 = -2147483648",
+          "task": "कोड चुनें। 0 कोई पूर्णांक हल नहीं, 1 एक i32 हल, 2 हर i32 सही, 3 हल i32 से बाहर।",
+          "reasoning": "x = -2147483648 / (-1). पहले देखें कि भाग पूरा लगता है या नहीं। फिर सीमा −2147483648 से 2147483647 जाँचें।"
+        }
+      },
+      "modules": [
+        "src/linear.zry",
+        "src/solve.zry",
+        "src/difference.zry",
+        "src/grouped.zry",
+        "src/divide.zry"
+      ],
+      "argv": [
+        "zryna",
+        "run",
+        "src/linear.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-18-1",
+        "--export",
+        "linearStatus",
+        "--arg=i32:-1",
+        "--arg=i32:0",
+        "--arg=i32:-2147483648",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-19",
+      "entry": "src/linear.zry",
+      "export": "linearStatus",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 1 },
+        { "name": "b", "type": "i32", "value": 0 },
+        { "name": "c", "type": "i32", "value": -2147483648 }
+      ],
+      "expected": { "type": "i32", "value": 1 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "1x + 0 = -2147483648",
+          "task": "Choose 0 for no integer, 1 for one i32, 2 for any i32 or 3 for a solution outside i32.",
+          "reasoning": "x = -2147483648 / (1). Check divisibility, then the range −2147483648 to 2147483647."
+        },
+        "hi": {
+          "problem": "1x + 0 = -2147483648",
+          "task": "कोड चुनें। 0 कोई पूर्णांक हल नहीं, 1 एक i32 हल, 2 हर i32 सही, 3 हल i32 से बाहर।",
+          "reasoning": "x = -2147483648 / (1). पहले देखें कि भाग पूरा लगता है या नहीं। फिर सीमा −2147483648 से 2147483647 जाँचें।"
+        }
+      },
+      "modules": [
+        "src/linear.zry",
+        "src/solve.zry",
+        "src/difference.zry",
+        "src/grouped.zry",
+        "src/divide.zry"
+      ],
+      "argv": [
+        "zryna",
+        "run",
+        "src/linear.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-19-1",
+        "--export",
+        "linearStatus",
+        "--arg=i32:1",
+        "--arg=i32:0",
+        "--arg=i32:-2147483648",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-20",
+      "entry": "src/linear.zry",
+      "export": "linearInput",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 1 },
+        { "name": "b", "type": "i32", "value": 0 },
+        { "name": "c", "type": "i32", "value": -2147483648 }
+      ],
+      "expected": { "type": "i32", "value": -2147483648 },
+      "related": [
+        {
+          "role": "status",
+          "name": "example-19",
+          "entry": "src/linear.zry",
+          "export": "linearStatus",
+          "args": [1, 0, -2147483648],
+          "expected": { "type": "i32", "value": 1 }
+        }
+      ],
+      "explanation": {
+        "en": {
+          "problem": "1x + 0 = -2147483648",
+          "task": "Find the signed integer x.",
+          "reasoning": "x = -2147483648 / (1). Check divisibility, then the range −2147483648 to 2147483647."
+        },
+        "hi": {
+          "problem": "1x + 0 = -2147483648",
+          "task": "x का पूर्णांक मान निकालें।",
+          "reasoning": "x = -2147483648 / (1). पहले देखें कि भाग पूरा लगता है या नहीं। फिर सीमा −2147483648 से 2147483647 जाँचें।"
+        }
+      },
+      "modules": [
+        "src/linear.zry",
+        "src/solve.zry",
+        "src/difference.zry",
+        "src/grouped.zry",
+        "src/divide.zry"
+      ],
+      "argv": [
+        "zryna",
+        "run",
+        "src/linear.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-20-1",
+        "--export",
+        "linearInput",
+        "--arg=i32:1",
+        "--arg=i32:0",
+        "--arg=i32:-2147483648",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-21",
+      "entry": "src/linear.zry",
+      "export": "linearStatus",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 2 },
+        { "name": "b", "type": "i32", "value": 1 },
+        { "name": "c", "type": "i32", "value": -5 }
+      ],
+      "expected": { "type": "i32", "value": 1 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "2x + 1 = -5",
+          "task": "Choose 0 for no integer, 1 for one i32, 2 for any i32 or 3 for a solution outside i32.",
+          "reasoning": "x = -6 / (2). Check divisibility, then the range −2147483648 to 2147483647."
+        },
+        "hi": {
+          "problem": "2x + 1 = -5",
+          "task": "कोड चुनें। 0 कोई पूर्णांक हल नहीं, 1 एक i32 हल, 2 हर i32 सही, 3 हल i32 से बाहर।",
+          "reasoning": "x = -6 / (2). पहले देखें कि भाग पूरा लगता है या नहीं। फिर सीमा −2147483648 से 2147483647 जाँचें।"
+        }
+      },
+      "modules": [
+        "src/linear.zry",
+        "src/solve.zry",
+        "src/difference.zry",
+        "src/grouped.zry",
+        "src/divide.zry"
+      ],
+      "argv": [
+        "zryna",
+        "run",
+        "src/linear.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-21-1",
+        "--export",
+        "linearStatus",
+        "--arg=i32:2",
+        "--arg=i32:1",
+        "--arg=i32:-5",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-22",
+      "entry": "src/linear.zry",
+      "export": "linearInput",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 2 },
+        { "name": "b", "type": "i32", "value": 1 },
+        { "name": "c", "type": "i32", "value": -5 }
+      ],
+      "expected": { "type": "i32", "value": -3 },
+      "related": [
+        {
+          "role": "status",
+          "name": "example-21",
+          "entry": "src/linear.zry",
+          "export": "linearStatus",
+          "args": [2, 1, -5],
+          "expected": { "type": "i32", "value": 1 }
+        }
+      ],
+      "explanation": {
+        "en": {
+          "problem": "2x + 1 = -5",
+          "task": "Find the signed integer x.",
+          "reasoning": "x = -6 / (2). Check divisibility, then the range −2147483648 to 2147483647."
+        },
+        "hi": {
+          "problem": "2x + 1 = -5",
+          "task": "x का पूर्णांक मान निकालें।",
+          "reasoning": "x = -6 / (2). पहले देखें कि भाग पूरा लगता है या नहीं। फिर सीमा −2147483648 से 2147483647 जाँचें।"
+        }
+      },
+      "modules": [
+        "src/linear.zry",
+        "src/solve.zry",
+        "src/difference.zry",
+        "src/grouped.zry",
+        "src/divide.zry"
+      ],
+      "argv": [
+        "zryna",
+        "run",
+        "src/linear.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-22-1",
+        "--export",
+        "linearInput",
+        "--arg=i32:2",
+        "--arg=i32:1",
+        "--arg=i32:-5",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-23",
+      "entry": "src/linear.zry",
+      "export": "matchesInput",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 2 },
+        { "name": "b", "type": "i32", "value": -2147483648 },
+        { "name": "c", "type": "i32", "value": 2147483646 },
+        { "name": "x", "type": "i32", "value": -1 }
+      ],
+      "expected": { "type": "bool", "value": false },
+      "related": [
+        {
+          "role": "status",
+          "name": "example-16",
+          "entry": "src/linear.zry",
+          "export": "linearStatus",
+          "args": [2, -2147483648, 2147483646],
+          "expected": { "type": "i32", "value": 1 }
+        }
+      ],
+      "explanation": {
+        "en": {
+          "problem": "2x − 2147483648 = 2147483646",
+          "task": "Does this candidate work over the integers? x = -1",
+          "reasoning": "Check without wrapping. 2 × (-1) − 2147483648 = -2147483650"
+        },
+        "hi": {
+          "problem": "2x − 2147483648 = 2147483646",
+          "task": "क्या यह मान पूर्णांक गणना में सही है? x = -1",
+          "reasoning": "32-बिट में लपेटे बिना जाँचें। 2 × (-1) − 2147483648 = -2147483650"
+        }
+      },
+      "modules": [
+        "src/linear.zry",
+        "src/solve.zry",
+        "src/difference.zry",
+        "src/grouped.zry",
+        "src/divide.zry"
+      ],
+      "argv": [
+        "zryna",
+        "run",
+        "src/linear.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-23-1",
+        "--export",
+        "matchesInput",
+        "--arg=i32:2",
+        "--arg=i32:-2147483648",
+        "--arg=i32:2147483646",
+        "--arg=i32:-1",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-24",
+      "entry": "src/linear.zry",
+      "export": "matchesInput",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 2 },
+        { "name": "b", "type": "i32", "value": -2147483648 },
+        { "name": "c", "type": "i32", "value": 2147483646 },
+        { "name": "x", "type": "i32", "value": 2147483647 }
+      ],
+      "expected": { "type": "bool", "value": true },
+      "related": [
+        {
+          "role": "status",
+          "name": "example-16",
+          "entry": "src/linear.zry",
+          "export": "linearStatus",
+          "args": [2, -2147483648, 2147483646],
+          "expected": { "type": "i32", "value": 1 }
+        }
+      ],
+      "explanation": {
+        "en": {
+          "problem": "2x − 2147483648 = 2147483646",
+          "task": "Does this candidate work over the integers? x = 2147483647",
+          "reasoning": "Check without wrapping. 2 × (2147483647) − 2147483648 = 2147483646"
+        },
+        "hi": {
+          "problem": "2x − 2147483648 = 2147483646",
+          "task": "क्या यह मान पूर्णांक गणना में सही है? x = 2147483647",
+          "reasoning": "32-बिट में लपेटे बिना जाँचें। 2 × (2147483647) − 2147483648 = 2147483646"
+        }
+      },
+      "modules": [
+        "src/linear.zry",
+        "src/solve.zry",
+        "src/difference.zry",
+        "src/grouped.zry",
+        "src/divide.zry"
+      ],
+      "argv": [
+        "zryna",
+        "run",
+        "src/linear.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-24-1",
+        "--export",
+        "matchesInput",
+        "--arg=i32:2",
+        "--arg=i32:-2147483648",
+        "--arg=i32:2147483646",
+        "--arg=i32:2147483647",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-25",
+      "entry": "src/linear.zry",
+      "export": "matchesInput",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 0 },
+        { "name": "b", "type": "i32", "value": 7 },
+        { "name": "c", "type": "i32", "value": 7 },
+        { "name": "x", "type": "i32", "value": -100 }
+      ],
+      "expected": { "type": "bool", "value": true },
+      "related": [
+        {
+          "role": "status",
+          "name": "example-13",
+          "entry": "src/linear.zry",
+          "export": "linearStatus",
+          "args": [0, 7, 7],
+          "expected": { "type": "i32", "value": 2 }
+        }
+      ],
+      "explanation": {
+        "en": {
+          "problem": "0x + 7 = 7",
+          "task": "Does this candidate work over the integers? x = -100",
+          "reasoning": "The left side is constant. Compare it with the right side."
+        },
+        "hi": {
+          "problem": "0x + 7 = 7",
+          "task": "क्या यह मान पूर्णांक गणना में सही है? x = -100",
+          "reasoning": "बाईं तरफ़ का मान x से नहीं बदलता। इसे दाईं तरफ़ से मिलाएँ।"
+        }
+      },
+      "modules": [
+        "src/linear.zry",
+        "src/solve.zry",
+        "src/difference.zry",
+        "src/grouped.zry",
+        "src/divide.zry"
+      ],
+      "argv": [
+        "zryna",
+        "run",
+        "src/linear.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-25-1",
+        "--export",
+        "matchesInput",
+        "--arg=i32:0",
+        "--arg=i32:7",
+        "--arg=i32:7",
+        "--arg=i32:-100",
+        "--json"
+      ]
+    }
+  ]
+}

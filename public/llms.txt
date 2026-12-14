@@ -1,0 +1,37 @@
+# Zryna
+
+> A programming language with an experimental 0.2.3 Developer Preview. These examples use control-flow-v1, typed integer arguments and WebAssembly.
+
+## Start here
+
+- [Find a working example](https://zryna.com/guides/examples/) · Search in English or Hindi, inspect the source and save one complete JSON example.
+- [Example index](https://zryna.com/labs/examples/0.2.3/index.json) · Eight topics, 70 examples, SHA-256 and byte sizes. Each topic includes the exact source modules it uses.
+- [Complete projects](https://zryna.com/labs/practice/zryna-practice-0.2.3.zip) · Verify the download and use the full project folders with both manifests and locks. Run from Zryna-Practice.
+- [Install and verify](https://zryna.com/guides/projects/#get-ready) · Installation and project instructions.
+- [Developer Preview](https://github.com/zryna/zryna/releases/tag/v0.2.3) · Release files, checksums and limits.
+
+## Worked examples
+
+- [Addition](https://zryna.com/labs/examples/0.2.3/addition.json) · example-01 through example-03. जोड़।
+- [Notebooks and pens](https://zryna.com/labs/examples/0.2.3/prices.json) · example-04 through example-09. कॉपी और पेन।
+- [One unknown](https://zryna.com/labs/examples/0.2.3/linear.json) · example-10 through example-25. एक अज्ञात।
+- [Polynomials](https://zryna.com/labs/examples/0.2.3/roots.json) · example-26 through example-32. बहुपद।
+- [Position](https://zryna.com/labs/examples/0.2.3/position.json) · example-33 through example-38. गाड़ी की स्थिति।
+- [Starting velocity](https://zryna.com/labs/examples/0.2.3/velocity.json) · example-39 through example-44. शुरुआती वेग।
+- [Two readings](https://zryna.com/labs/examples/0.2.3/readings.json) · example-45 through example-55. दो माप।
+- [Two equations](https://zryna.com/labs/examples/0.2.3/systems.json) · example-56 through example-70. दो समीकरण।
+
+## How to read an example
+
+Start with addition and example-01. For 2 + x = 4, missingAddend(2, 4) returns i32 2. Check it with sumMatches(2, 2, 4) in example-02.
+Read notes before interpreting a value. Addition wraps at the i32 boundary. To solve over the integers, check linearStatus before using linearInput.
+Match modules to files to follow imports. Use the full ZIP for execution with the original manifest and lock.
+Inspect argv before running a command. Change --name for repeated runs. Compare the target, returned type and value with expected after a successful exit.
+
+## Further reading
+
+- [Check the output](https://zryna.com/guides/practice/) · Compare the complete JSON response for a chosen exercise.
+- [Local calculations](https://zryna.com/guides/local-tools/) · Eight fixed calculation tools over standard streams.
+- [Tutorial](https://zryna.com/tutorial/) · Lessons for the compiler version listed on each page.
+- [Compiler repository](https://github.com/zryna/zryna) · Follow the versioned source and reference for language behavior.
+- [Roadmap](https://zryna.com/guides/roadmap/) · Separate published profiles from planned work.

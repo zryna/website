@@ -93,6 +93,14 @@ digest in the guide and published-content check, then run
 `node --test tests/docs/practice.test.mjs` and `pnpm verify`. Check the installed
 responses in a new working directory. Keep output and student input out of the site.
 
+The [example finder](src/content/docs/guides/examples.mdx) reads the same modules
+and questions. When the practice archive changes, review its digest in
+`public/labs/examples/catalog.js` and the guide references. Run
+`node tools/docs/examples/export.mjs` after formatting. It writes `public/llms.txt`,
+the JSON index and eight topic files under `public/labs/examples/0.2.3/`.
+Run `node --test tests/docs/examples.test.mjs` and `pnpm verify`. Check that
+each command still matches a run from the complete project with its lock.
+
 ## Production image
 
 ```sh
@@ -164,6 +172,13 @@ At `/guides/practice/` try exercise 01, first with the returned integer and then
 a string in its place. In Hindi, check २ and the same JSON offline. Confirm changing
 the target clears the previous response. Check the archive, both locks and the
 printed name for a repeated run on each system.
+
+At `/guides/examples/#hindi`, search for ४६ and save the JSON. Check that
+`velocityNumerator` returns 5 and the linked denominator returns 4. Open the
+copied link in a fresh tab. Disable scripts and confirm all eight topic files
+remain available. Follow `/llms.txt` to the index. Run the guide's local reader
+against the published index and addition file. Expect `missingAddend i32 2`
+and `sumMatches true`.
 
 If deployment fails, keep the last working revision serving traffic. Inspect the build
 and health logs for the failed commit. If a bad revision is live, restore the last

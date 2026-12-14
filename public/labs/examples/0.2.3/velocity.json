@@ -1,0 +1,300 @@
+{
+  "format": "zryna.examples.v1",
+  "topic": "velocity",
+  "title": { "en": "Starting velocity", "hi": "शुरुआती वेग" },
+  "notes": {
+    "en": "The destination counts half-centimetres. Use acceleration within ±10 cm/s² and time 0…60 s. Velocity ranges from −100 to 100 cm/s. Codes 101, 102 and 103 mean unreachable, invalid and any allowed velocity respectively.",
+    "hi": "मंज़िल आधे सेमी में दें। त्वरण ±10 सेमी/सेकंड² और समय 0…60 सेकंड में रखें। वेग −100 से 100 सेमी/सेकंड तक है। 101 असंभव, 102 गलत इनपुट और 103 हर मान्य वेग के लिए है।"
+  },
+  "compiler": "0.2.3",
+  "channel": "Developer Preview",
+  "release": "https://github.com/zryna/zryna/releases/tag/v0.2.3",
+  "profile": "control-flow-v1",
+  "target": "webassembly",
+  "download": {
+    "url": "https://zryna.com/labs/practice/zryna-practice-0.2.3.zip",
+    "sha256": "ba5961581516d058e82ff5761401668b3ef2f83782db9cf097b6e671a543cd16",
+    "directory": "Zryna-Practice"
+  },
+  "project": "measure-lab",
+  "files": [
+    {
+      "path": "src/ride.zry",
+      "imports": [],
+      "sha256": "3cbee7290f697ad0e4944cb06cb42a0761eb266503822c2ababdcd2f8930ff59",
+      "text": "export function validModel(acceleration: i32, seconds: i32): bool {\n  if (acceleration < -10) {\n    return false;\n  }\n  if (acceleration > 10) {\n    return false;\n  }\n  if (seconds < 0) {\n    return false;\n  }\n  return seconds <= 60;\n}\n\nfunction integrate(initial: i32, acceleration: i32, seconds: i32): i32 {\n  let velocity: i32 = initial;\n  let twicePosition: i32 = 0;\n  let elapsed: i32 = 0;\n  while (elapsed < seconds) {\n    twicePosition = twicePosition + 2 * velocity + acceleration;\n    velocity = velocity + acceleration;\n    elapsed = elapsed + 1;\n  }\n  return twicePosition;\n}\n\n// Positions count half-centimetres. 48001 means bad input.\nexport function halfCentimeters(initial: i32, acceleration: i32, seconds: i32): i32 {\n  if (initial < -100) {\n    return 48001;\n  }\n  if (initial > 100) {\n    return 48001;\n  }\n  if (validModel(acceleration, seconds)) {\n    return integrate(initial, acceleration, seconds);\n  }\n  return 48001;\n}\n"
+    },
+    {
+      "path": "src/search.zry",
+      "imports": ["src/ride.zry"],
+      "sha256": "b033d38b187746a2ccb38ac2abcc517aa5d827044fd9371b5ae5d065b3c7bf99",
+      "text": "import { validModel, halfCentimeters } from \"./ride.zry\";\n\n// 101 unreachable, 102 invalid input, 103 any allowed velocity.\nexport function initialVelocity(targetHalfCm: i32, acceleration: i32, seconds: i32): i32 {\n  if (validModel(acceleration, seconds) === false) {\n    return 102;\n  }\n  if (seconds === 0) {\n    if (targetHalfCm === 0) {\n      return 103;\n    }\n    return 101;\n  }\n\n  let candidate: i32 = -100;\n  while (candidate <= 100) {\n    const position: i32 = halfCentimeters(candidate, acceleration, seconds);\n    if (position === targetHalfCm) {\n      return candidate;\n    }\n    if (position > targetHalfCm) {\n      return 101;\n    }\n    candidate = candidate + 1;\n  }\n  return 101;\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "example-39",
+      "entry": "src/search.zry",
+      "export": "initialVelocity",
+      "inputs": [
+        { "name": "targetHalfCm", "type": "i32", "value": 48 },
+        { "name": "acceleration", "type": "i32", "value": 2 },
+        { "name": "seconds", "type": "i32", "value": 4 }
+      ],
+      "expected": { "type": "i32", "value": 2 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "2x = 48 · a = 2 · t = 4",
+          "task": "Find an integer velocity in −100…100 cm/s. Use 101 for unreachable, 102 for |a| > 10 or t outside 0–60 s, and 103 for any velocity.",
+          "reasoning": "v₀ = (2x − at²) / (2t) = 2 cm/s"
+        },
+        "hi": {
+          "problem": "2x = 48 · a = 2 · t = 4",
+          "task": "−100 से 100 सेमी/सेकंड में पूर्णांक वेग निकालें। 101 असम्भव, 102 जब |a| > 10 हो या t 0–60 सेकंड से बाहर हो, 103 हर वेग सही।",
+          "reasoning": "v₀ = (2x − at²) / (2t) = 2 सेमी/सेकंड"
+        }
+      },
+      "modules": ["src/search.zry", "src/ride.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/search.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-39-1",
+        "--export",
+        "initialVelocity",
+        "--arg=i32:48",
+        "--arg=i32:2",
+        "--arg=i32:4",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-40",
+      "entry": "src/search.zry",
+      "export": "initialVelocity",
+      "inputs": [
+        { "name": "targetHalfCm", "type": "i32", "value": 49 },
+        { "name": "acceleration", "type": "i32", "value": 2 },
+        { "name": "seconds", "type": "i32", "value": 4 }
+      ],
+      "expected": { "type": "i32", "value": 101 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "2x = 49 · a = 2 · t = 4",
+          "task": "Find an integer velocity in −100…100 cm/s. Use 101 for unreachable, 102 for |a| > 10 or t outside 0–60 s, and 103 for any velocity.",
+          "reasoning": "No integer velocity reaches this reading."
+        },
+        "hi": {
+          "problem": "2x = 49 · a = 2 · t = 4",
+          "task": "−100 से 100 सेमी/सेकंड में पूर्णांक वेग निकालें। 101 असम्भव, 102 जब |a| > 10 हो या t 0–60 सेकंड से बाहर हो, 103 हर वेग सही।",
+          "reasoning": "किसी अनुमत पूर्णांक वेग से यह स्थिति नहीं आती।"
+        }
+      },
+      "modules": ["src/search.zry", "src/ride.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/search.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-40-1",
+        "--export",
+        "initialVelocity",
+        "--arg=i32:49",
+        "--arg=i32:2",
+        "--arg=i32:4",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-41",
+      "entry": "src/search.zry",
+      "export": "initialVelocity",
+      "inputs": [
+        { "name": "targetHalfCm", "type": "i32", "value": 0 },
+        { "name": "acceleration", "type": "i32", "value": 1 },
+        { "name": "seconds", "type": "i32", "value": 0 }
+      ],
+      "expected": { "type": "i32", "value": 103 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "2x = 0 · a = 1 · t = 0",
+          "task": "Find an integer velocity in −100…100 cm/s. Use 101 for unreachable, 102 for |a| > 10 or t outside 0–60 s, and 103 for any velocity.",
+          "reasoning": "At time zero all starting velocities have position zero."
+        },
+        "hi": {
+          "problem": "2x = 0 · a = 1 · t = 0",
+          "task": "−100 से 100 सेमी/सेकंड में पूर्णांक वेग निकालें। 101 असम्भव, 102 जब |a| > 10 हो या t 0–60 सेकंड से बाहर हो, 103 हर वेग सही।",
+          "reasoning": "आरम्भ में हर वेग पर स्थिति शून्य है।"
+        }
+      },
+      "modules": ["src/search.zry", "src/ride.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/search.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-41-1",
+        "--export",
+        "initialVelocity",
+        "--arg=i32:0",
+        "--arg=i32:1",
+        "--arg=i32:0",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-42",
+      "entry": "src/search.zry",
+      "export": "initialVelocity",
+      "inputs": [
+        { "name": "targetHalfCm", "type": "i32", "value": 1 },
+        { "name": "acceleration", "type": "i32", "value": 1 },
+        { "name": "seconds", "type": "i32", "value": 0 }
+      ],
+      "expected": { "type": "i32", "value": 101 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "2x = 1 · a = 1 · t = 0",
+          "task": "Find an integer velocity in −100…100 cm/s. Use 101 for unreachable, 102 for |a| > 10 or t outside 0–60 s, and 103 for any velocity.",
+          "reasoning": "No integer velocity reaches this reading."
+        },
+        "hi": {
+          "problem": "2x = 1 · a = 1 · t = 0",
+          "task": "−100 से 100 सेमी/सेकंड में पूर्णांक वेग निकालें। 101 असम्भव, 102 जब |a| > 10 हो या t 0–60 सेकंड से बाहर हो, 103 हर वेग सही।",
+          "reasoning": "किसी अनुमत पूर्णांक वेग से यह स्थिति नहीं आती।"
+        }
+      },
+      "modules": ["src/search.zry", "src/ride.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/search.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-42-1",
+        "--export",
+        "initialVelocity",
+        "--arg=i32:1",
+        "--arg=i32:1",
+        "--arg=i32:0",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-43",
+      "entry": "src/search.zry",
+      "export": "initialVelocity",
+      "inputs": [
+        { "name": "targetHalfCm", "type": "i32", "value": 1 },
+        { "name": "acceleration", "type": "i32", "value": 1 },
+        { "name": "seconds", "type": "i32", "value": 61 }
+      ],
+      "expected": { "type": "i32", "value": 102 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "2x = 1 · a = 1 · t = 61",
+          "task": "Find an integer velocity in −100…100 cm/s. Use 101 for unreachable, 102 for |a| > 10 or t outside 0–60 s, and 103 for any velocity.",
+          "reasoning": "The time is outside 0–60 seconds."
+        },
+        "hi": {
+          "problem": "2x = 1 · a = 1 · t = 61",
+          "task": "−100 से 100 सेमी/सेकंड में पूर्णांक वेग निकालें। 101 असम्भव, 102 जब |a| > 10 हो या t 0–60 सेकंड से बाहर हो, 103 हर वेग सही।",
+          "reasoning": "समय 0–60 सेकंड से बाहर है।"
+        }
+      },
+      "modules": ["src/search.zry", "src/ride.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/search.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-43-1",
+        "--export",
+        "initialVelocity",
+        "--arg=i32:1",
+        "--arg=i32:1",
+        "--arg=i32:61",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-44",
+      "entry": "src/search.zry",
+      "export": "initialVelocity",
+      "inputs": [
+        { "name": "targetHalfCm", "type": "i32", "value": -6 },
+        { "name": "acceleration", "type": "i32", "value": 2 },
+        { "name": "seconds", "type": "i32", "value": 3 }
+      ],
+      "expected": { "type": "i32", "value": -4 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "2x = -6 · a = 2 · t = 3",
+          "task": "Find an integer velocity in −100…100 cm/s. Use 101 for unreachable, 102 for |a| > 10 or t outside 0–60 s, and 103 for any velocity.",
+          "reasoning": "v₀ = (2x − at²) / (2t) = -4 cm/s"
+        },
+        "hi": {
+          "problem": "2x = -6 · a = 2 · t = 3",
+          "task": "−100 से 100 सेमी/सेकंड में पूर्णांक वेग निकालें। 101 असम्भव, 102 जब |a| > 10 हो या t 0–60 सेकंड से बाहर हो, 103 हर वेग सही।",
+          "reasoning": "v₀ = (2x − at²) / (2t) = -4 सेमी/सेकंड"
+        }
+      },
+      "modules": ["src/search.zry", "src/ride.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/search.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-44-1",
+        "--export",
+        "initialVelocity",
+        "--arg=i32:-6",
+        "--arg=i32:2",
+        "--arg=i32:3",
+        "--json"
+      ]
+    }
+  ]
+}
