@@ -1,0 +1,132 @@
+---
+title: Find a Zryna example
+description: Search 70 examples in English or Hindi. See each function, its imported files and its typed answer. Save one example or read eight small JSON files.
+---
+
+Try **2 + x = 4**, **वेग** or **linearStatus**. Open any file the example
+imports, then save the code, inputs and expected result together. All 70
+examples use the **0.2.3 Developer Preview**. Use **Copy link** to share the same
+example in the selected language. The link leaves out your search.
+
+<div id="hindi" lang="hi">
+  हिंदी में विषय या सवाल का नंबर खोजें। [JSON पढ़ने का तरीका](#उदाहरण-कैसे-पढ़ें)
+</div>
+
+<section class="examples-lab">
+  <div id="examples-load" role="status">
+    Search needs JavaScript. You can open the eight topic files below without it.
+    <span lang="hi">खोज के लिए JavaScript चाहिए। नीचे हर विषय की फ़ाइल सीधे खोल सकते हैं।</span>
+  </div>
+</section>
+<script type="module" src="/labs/examples/lab.js"></script>
+
+## Choose a topic
+
+The [plain-text index](/llms.txt) links to the guides. For a program, start with
+[the JSON index](/labs/examples/0.2.3/index.json). It gives the names, exports,
+byte size and SHA-256 for each file. Use a topic file when you need several
+examples, or **Save JSON** above for just one.
+
+| Topic · विषय                                                          | Examples | What to look for                                                                  |
+| --------------------------------------------------------------------- | -------- | --------------------------------------------------------------------------------- |
+| [Addition · जोड़](/labs/examples/0.2.3/addition.json)                 | 01–03    | Find a missing input and check it by addition.                                    |
+| [Prices · दाम](/labs/examples/0.2.3/prices.json)                      | 04–09    | Check both counts before computing a total.                                       |
+| [One unknown · एक अज्ञात](/labs/examples/0.2.3/linear.json)           | 10–25    | Separate a unique integer from impossible, unrestricted and out-of-range answers. |
+| [Polynomials · बहुपद](/labs/examples/0.2.3/roots.json)                | 26–32    | Count distinct roots inside a closed interval.                                    |
+| [Position · स्थिति](/labs/examples/0.2.3/position.json)               | 33–38    | Track motion in half-centimetres.                                                 |
+| [Starting velocity · शुरुआती वेग](/labs/examples/0.2.3/velocity.json) | 39–44    | Identify when several starting velocities fit.                                    |
+| [Two readings · दो माप](/labs/examples/0.2.3/readings.json)           | 45–55    | Find a velocity, an acceleration and a new position as fractions.                 |
+| [Two equations · दो समीकरण](/labs/examples/0.2.3/systems.json)        | 56–70    | Solve for two values or explain why a unique pair is missing.                     |
+
+## Read one example
+
+In `example-01`, `missingAddend(2, 4)` returns the integer `2`. In `example-02`,
+`sumMatches(2, 2, 4)` returns the boolean `true`. These two answers play
+different roles. Check the type as well as the value.
+
+Save [addition.json](/labs/examples/0.2.3/addition.json) and
+[index.json](/labs/examples/0.2.3/index.json) in a new folder. To read the files
+locally, save this snippet beside them as `read.mjs`. Run `node read.mjs` with
+Node.js 22.22.1 or 24.20.x. It prints a function, its answer and its check without
+running any command from the file.
+
+```js
+import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+
+const index = JSON.parse(await readFile('index.json', 'utf8'));
+const topic = index.topics.find((item) => item.topic === 'addition');
+const raw = await readFile('addition.json');
+const digest = createHash('sha256').update(raw).digest('hex');
+if (
+  index.format !== 'zryna.example-index.v1' ||
+  raw.length !== topic?.bytes ||
+  digest !== topic.sha256
+)
+  throw Error('Check your two downloads');
+
+const data = JSON.parse(raw);
+if (data.format !== 'zryna.examples.v1' || data.compiler !== '0.2.3' || data.topic !== 'addition')
+  throw Error('Unexpected example file');
+const first = data.examples.find((item) => item.name === 'example-01');
+console.log(first.export, first.expected.type, first.expected.value);
+console.log(first.related[0].export, first.related[0].expected.value);
+```
+
+```text
+missingAddend i32 2
+sumMatches true
+```
+
+The hash compares a file with the index you saved. Verify the origin separately.
+These tutorial records have no compiler release signature.
+
+- Read `notes` for units, limits and status codes. For example, `linearInput`
+  can return zero both as a valid solution and as a placeholder. Use its value
+  only when `linearStatus` returns 1.
+- `entry` selects the source. `modules` lists the entry and every local import it
+  needs. Match each path to `files[].path` in the same project. `files[].sha256`
+  covers the UTF-8 bytes of `text`, including the final newline.
+- `inputs` preserves parameter order. `expected` contains the return type and
+  value. `related` points to the matching check, status or other half of a
+  fraction. Its example number refers to the full topic file.
+- `argv` contains the program name followed by separate arguments. Inspect
+  them first. Search text never becomes part of a command.
+
+## Try it on your computer
+
+1. [Verify and install the preview](/guides/projects/#get-ready).
+2. [Download the complete projects and check the ZIP](/guides/practice/#take-it-offline).
+   Keep the folder structure, package manifests and locks together. The JSON
+   contains the files to read for a case, while the full project is needed to run it.
+3. In `Zryna-Practice`, paste the displayed command. For another run, change
+   `--name` to a fresh name so the compiler can write a new output. Check
+   for exit code 0 and `ok: true`. Confirm the WebAssembly target, type and value.
+4. To [compare the complete response](/guides/practice/), select the same
+   number, target and output name in the exercise book before pasting the JSON.
+
+The example finder searches the included data on your device. It never
+runs programs or sends search text to a server. For calculations with your own
+inputs, try the [local calculation tools](/guides/local-tools/).
+
+## उदाहरण कैसे पढ़ें
+
+<div lang="hi">
+  पहले **०१** खोजें। `2 + x = 4` में जवाब 2 आता है। अब उसी कार्ड में
+  `sumMatches` चुनें। `2 + 2 = 4` की जाँच का जवाब `true` है।
+
+1. **JSON सेव करें** से एक सवाल, उसकी फ़ाइलें, कमांड और नतीजा साथ मिलते हैं।
+   [पूरी सूची](/labs/examples/0.2.3/index.json) में हर विषय की फ़ाइल का पता, आकार और SHA-256 है।
+2. `explanation.hi` में सवाल और हल का तरीका देखें। `notes.hi` में सीमा और
+   इकाइयाँ पढ़ें। `expected.type` और `expected.value` दोनों मिलाएँ।
+3. **४६** खोलें। `velocityNumerator` का उत्तर 5 है। `related` में माप की
+   जाँच और हर देने वाला `velocityDenominator` है। हर 4 है, इसलिए शुरुआती
+   वेग **5/4 सेमी प्रति सेकंड** है। सिर्फ 5 पढ़ने से जवाब बदल जाएगा।
+4. [प्रोजेक्ट डाउनलोड करें](/guides/practice/#hindi) और [कंपाइलर तैयार करें](/guides/projects/#hindi)।
+   `Zryna-Practice` में कमांड देखें और चलाएँ। दोबारा चलाएँ तो `--name` बदलें।
+   आउटपुट को [अभ्यास में जाँचें](/guides/practice/#hindi)।
+
+**लिंक कॉपी करें** से चुना हुआ उदाहरण हिंदी में साझा कर सकते हैं।
+खोज और कॉपी आपके डिवाइस पर होती हैं। यहाँ कोई प्रोग्राम अपने आप नहीं चलता।
+
+</div>

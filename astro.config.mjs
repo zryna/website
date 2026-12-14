@@ -23,6 +23,7 @@ export default defineConfig({
 				'./src/styles/systems.css',
 				'./src/styles/projects.css',
 				'./src/styles/practice.css',
+				'./src/styles/examples.css',
 				'./src/styles/compute.css',
 			],
 			head: [
@@ -79,6 +80,7 @@ export default defineConfig({
 						{ label: 'Getting started', slug: 'guides/getting-started' },
 						{ label: 'Write and run Zryna', slug: 'guides/projects' },
 						{ label: 'Practice with 70 examples', slug: 'guides/practice' },
+						{ label: 'Find an example', slug: 'guides/examples' },
 						{ label: 'Interactive math and motion', slug: 'guides/motion' },
 						{ label: 'Solve for an input', slug: 'guides/compute' },
 						{ label: 'Solve two equations', slug: 'guides/systems' },

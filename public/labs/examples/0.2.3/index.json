@@ -1,0 +1,146 @@
+{
+  "format": "zryna.example-index.v1",
+  "compiler": "0.2.3",
+  "profile": "control-flow-v1",
+  "target": "webassembly",
+  "download": {
+    "url": "https://zryna.com/labs/practice/zryna-practice-0.2.3.zip",
+    "sha256": "ba5961581516d058e82ff5761401668b3ef2f83782db9cf097b6e671a543cd16",
+    "directory": "Zryna-Practice"
+  },
+  "topics": [
+    {
+      "topic": "addition",
+      "title": { "en": "Addition", "hi": "जोड़" },
+      "url": "https://zryna.com/labs/examples/0.2.3/addition.json",
+      "sha256": "3555909cefa1e0d8fc178ffed091034f2991f8f230fb5006bf33126a2eb11ae5",
+      "bytes": 5309,
+      "names": ["example-01", "example-02", "example-03"],
+      "exports": ["missingAddend", "sumMatches"]
+    },
+    {
+      "topic": "prices",
+      "title": { "en": "Notebooks and pens", "hi": "कॉपी और पेन" },
+      "url": "https://zryna.com/labs/examples/0.2.3/prices.json",
+      "sha256": "a144eeb49202e346e2d1502d417b14825b5acd421d4833221c191d5f0f580e4c",
+      "bytes": 9340,
+      "names": ["example-04", "example-05", "example-06", "example-07", "example-08", "example-09"],
+      "exports": ["total"]
+    },
+    {
+      "topic": "linear",
+      "title": { "en": "One unknown", "hi": "एक अज्ञात" },
+      "url": "https://zryna.com/labs/examples/0.2.3/linear.json",
+      "sha256": "048a06735cb1ea2f1610f6ed13a33b84b240711606e6c110328b1f7e4481c0d3",
+      "bytes": 33895,
+      "names": [
+        "example-10",
+        "example-11",
+        "example-12",
+        "example-13",
+        "example-14",
+        "example-15",
+        "example-16",
+        "example-17",
+        "example-18",
+        "example-19",
+        "example-20",
+        "example-21",
+        "example-22",
+        "example-23",
+        "example-24",
+        "example-25"
+      ],
+      "exports": ["linearStatus", "linearInput", "matchesInput"]
+    },
+    {
+      "topic": "roots",
+      "title": { "en": "Polynomials", "hi": "बहुपद" },
+      "url": "https://zryna.com/labs/examples/0.2.3/roots.json",
+      "sha256": "d88120571d608cf305579bcf6555f4ac3e657cb4fc6c18a29dedc2a5397b3c81",
+      "bytes": 14902,
+      "names": [
+        "example-26",
+        "example-27",
+        "example-28",
+        "example-29",
+        "example-30",
+        "example-31",
+        "example-32"
+      ],
+      "exports": ["evaluate", "rootCount", "firstRoot", "lastRoot"]
+    },
+    {
+      "topic": "position",
+      "title": { "en": "Position", "hi": "गाड़ी की स्थिति" },
+      "url": "https://zryna.com/labs/examples/0.2.3/position.json",
+      "sha256": "81ade2092075aa58e9d99491e64e214c310eab66833ed5f01ac1ec41f41bd3fc",
+      "bytes": 11225,
+      "names": ["example-33", "example-34", "example-35", "example-36", "example-37", "example-38"],
+      "exports": ["halfCentimeters"]
+    },
+    {
+      "topic": "velocity",
+      "title": { "en": "Starting velocity", "hi": "शुरुआती वेग" },
+      "url": "https://zryna.com/labs/examples/0.2.3/velocity.json",
+      "sha256": "f04719e0b222fb49cc1f2440f74286b5d5a07b2a9afdd5eb5b8ad3d6f561f6ef",
+      "bytes": 13206,
+      "names": ["example-39", "example-40", "example-41", "example-42", "example-43", "example-44"],
+      "exports": ["initialVelocity"]
+    },
+    {
+      "topic": "readings",
+      "title": { "en": "Two readings", "hi": "दो माप" },
+      "url": "https://zryna.com/labs/examples/0.2.3/readings.json",
+      "sha256": "f280a2549c0b0383fe5126e563bac6c7a499799b58ad3aa145c9786ac4d626a6",
+      "bytes": 28919,
+      "names": [
+        "example-45",
+        "example-46",
+        "example-47",
+        "example-48",
+        "example-49",
+        "example-50",
+        "example-51",
+        "example-52",
+        "example-53",
+        "example-54",
+        "example-55"
+      ],
+      "exports": [
+        "fitStatus",
+        "velocityNumerator",
+        "velocityDenominator",
+        "accelerationNumerator",
+        "accelerationDenominator",
+        "positionNumerator",
+        "positionDenominator"
+      ]
+    },
+    {
+      "topic": "systems",
+      "title": { "en": "Two equations", "hi": "दो समीकरण" },
+      "url": "https://zryna.com/labs/examples/0.2.3/systems.json",
+      "sha256": "91a68b87f3c71bd770a8075949b7ed8f394f19298a03b63969dac5ae28f4fd0e",
+      "bytes": 35705,
+      "names": [
+        "example-56",
+        "example-57",
+        "example-58",
+        "example-59",
+        "example-60",
+        "example-61",
+        "example-62",
+        "example-63",
+        "example-64",
+        "example-65",
+        "example-66",
+        "example-67",
+        "example-68",
+        "example-69",
+        "example-70"
+      ],
+      "exports": ["systemStatus", "xNumerator", "xDenominator", "yNumerator", "yDenominator"]
+    }
+  ]
+}

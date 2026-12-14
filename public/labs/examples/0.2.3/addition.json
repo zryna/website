@@ -1,0 +1,169 @@
+{
+  "format": "zryna.examples.v1",
+  "topic": "addition",
+  "title": { "en": "Addition", "hi": "जोड़" },
+  "notes": {
+    "en": "Addition and subtraction wrap as i32. To solve over the integers, see linearStatus with a = 1.",
+    "hi": "जोड़ और घटाव i32 की सीमा पर लपेटते हैं। पूर्णांक हल के लिए linearStatus में a = 1 रखें।"
+  },
+  "compiler": "0.2.3",
+  "channel": "Developer Preview",
+  "release": "https://github.com/zryna/zryna/releases/tag/v0.2.3",
+  "profile": "control-flow-v1",
+  "target": "webassembly",
+  "download": {
+    "url": "https://zryna.com/labs/practice/zryna-practice-0.2.3.zip",
+    "sha256": "ba5961581516d058e82ff5761401668b3ef2f83782db9cf097b6e671a543cd16",
+    "directory": "Zryna-Practice"
+  },
+  "project": "math-lab",
+  "files": [
+    {
+      "path": "src/add.zry",
+      "imports": [],
+      "sha256": "fa30d152890bdb2aca5238dae008170017e0a40f16048e63c32c5b99b88995e0",
+      "text": "// With i32 wrapping. For an exact integer solution see linear.zry.\nexport function missingAddend(known: i32, total: i32): i32 {\n  return total - known;\n}\n\nexport function sumMatches(known: i32, candidate: i32, total: i32): bool {\n  return known + candidate === total;\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "example-01",
+      "entry": "src/add.zry",
+      "export": "missingAddend",
+      "inputs": [
+        { "name": "known", "type": "i32", "value": 2 },
+        { "name": "total", "type": "i32", "value": 4 }
+      ],
+      "expected": { "type": "i32", "value": 2 },
+      "related": [
+        {
+          "role": "substitute",
+          "name": "example-02",
+          "entry": "src/add.zry",
+          "export": "sumMatches",
+          "args": [2, 2, 4],
+          "expected": { "type": "bool", "value": true }
+        }
+      ],
+      "explanation": {
+        "en": {
+          "problem": "2 + ? = 4",
+          "task": "Which number is missing?",
+          "reasoning": "Subtract the known part from the total. Add your answer back to check."
+        },
+        "hi": {
+          "problem": "2 + ? = 4",
+          "task": "दूसरी संख्या निकालें।",
+          "reasoning": "कुल में से पहली संख्या घटाएँ। फिर दोनों को जोड़कर मिलाएँ।"
+        }
+      },
+      "modules": ["src/add.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/add.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-01-1",
+        "--export",
+        "missingAddend",
+        "--arg=i32:2",
+        "--arg=i32:4",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-02",
+      "entry": "src/add.zry",
+      "export": "sumMatches",
+      "inputs": [
+        { "name": "known", "type": "i32", "value": 2 },
+        { "name": "candidate", "type": "i32", "value": 2 },
+        { "name": "total", "type": "i32", "value": 4 }
+      ],
+      "expected": { "type": "bool", "value": true },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "2 + 2 = 4 ?",
+          "task": "Is the equation true?",
+          "reasoning": "Compare the two sides. 4 = 4"
+        },
+        "hi": {
+          "problem": "2 + 2 = 4 ?",
+          "task": "क्या यह बराबरी सही है?",
+          "reasoning": "दोनों तरफ़ के मान मिलाएँ। 4 = 4"
+        }
+      },
+      "modules": ["src/add.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/add.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-02-1",
+        "--export",
+        "sumMatches",
+        "--arg=i32:2",
+        "--arg=i32:2",
+        "--arg=i32:4",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-03",
+      "entry": "src/add.zry",
+      "export": "sumMatches",
+      "inputs": [
+        { "name": "known", "type": "i32", "value": 2 },
+        { "name": "candidate", "type": "i32", "value": 1 },
+        { "name": "total", "type": "i32", "value": 4 }
+      ],
+      "expected": { "type": "bool", "value": false },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "2 + 1 = 4 ?",
+          "task": "Is the equation true?",
+          "reasoning": "Compare the two sides. 3 ≠ 4"
+        },
+        "hi": {
+          "problem": "2 + 1 = 4 ?",
+          "task": "क्या यह बराबरी सही है?",
+          "reasoning": "दोनों तरफ़ के मान मिलाएँ। 3 ≠ 4"
+        }
+      },
+      "modules": ["src/add.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/add.zry",
+        "--project-root",
+        "math-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-03-1",
+        "--export",
+        "sumMatches",
+        "--arg=i32:2",
+        "--arg=i32:1",
+        "--arg=i32:4",
+        "--json"
+      ]
+    }
+  ]
+}

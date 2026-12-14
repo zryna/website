@@ -1,0 +1,988 @@
+{
+  "format": "zryna.examples.v1",
+  "topic": "systems",
+  "title": { "en": "Two equations", "hi": "दो समीकरण" },
+  "notes": {
+    "en": "For ax + by = c and dx + ey = f use inputs within ±32767. systemStatus returns −1 for invalid, 0 for none, 1 for one pair, 2 for a line and 3 for all pairs. Use reduced fractions only for status 1.",
+    "hi": "ax + by = c और dx + ey = f में इनपुट ±32767 में रखें। systemStatus का −1 गलत इनपुट, 0 कोई हल नहीं, 1 एक जोड़ी, 2 एक रेखा और 3 हर जोड़ी है। केवल 1 मिलने पर सरल भिन्न पढ़ें।"
+  },
+  "compiler": "0.2.3",
+  "channel": "Developer Preview",
+  "release": "https://github.com/zryna/zryna/releases/tag/v0.2.3",
+  "profile": "control-flow-v1",
+  "target": "webassembly",
+  "download": {
+    "url": "https://zryna.com/labs/practice/zryna-practice-0.2.3.zip",
+    "sha256": "ba5961581516d058e82ff5761401668b3ef2f83782db9cf097b6e671a543cd16",
+    "directory": "Zryna-Practice"
+  },
+  "project": "measure-lab",
+  "files": [
+    {
+      "path": "src/constraint.zry",
+      "imports": ["src/rows.zry"],
+      "sha256": "f8f427d21fbe567cc86f52c8e4ec6fb83be58a94e0bb06ceec8142730dbd8c46",
+      "text": "import { validRow, constantRow, determinant } from \"./rows.zry\";\n\n// -1 invalid, 0 no pair, 1 one pair, 2 a line of solutions, 3 all pairs.\nexport function systemStatus(a: i32, b: i32, c: i32, d: i32, e: i32, f: i32): i32 {\n  if (validRow(a, b, c) === false) {\n    return -1;\n  }\n  if (validRow(d, e, f) === false) {\n    return -1;\n  }\n  if (constantRow(a, b)) {\n    if (c !== 0) {\n      return 0;\n    }\n    if (constantRow(d, e)) {\n      if (f !== 0) {\n        return 0;\n      }\n      return 3;\n    }\n    return 2;\n  }\n  if (determinant(a, b, d, e) !== 0) {\n    return 1;\n  }\n  // A nonzero first row fixes a line. Both elimination checks are needed\n  // because either coefficient may be zero.\n  if (determinant(c, b, f, e) !== 0) {\n    return 0;\n  }\n  if (determinant(a, c, d, f) !== 0) {\n    return 0;\n  }\n  return 2;\n}\n"
+    },
+    {
+      "path": "src/factor.zry",
+      "imports": [],
+      "sha256": "1b60820ae3373113c658985203106f92b517cf35593ac43f1384b98d989c9a08",
+      "text": "// Both values are nonnegative and step is positive. Double only while the chunk fits.\nexport function split(value: i32, step: i32, wantRemainder: bool): i32 {\n  if (step <= 0) {\n    return 0;\n  }\n  let left: i32 = value;\n  let groups: i32 = 0;\n  while (left >= step) {\n    let chunk: i32 = step;\n    let count: i32 = 1;\n    while (chunk <= left - chunk) {\n      chunk = chunk + chunk;\n      count = count + count;\n    }\n    left = left - chunk;\n    groups = groups + count;\n  }\n  if (wantRemainder) {\n    return left;\n  }\n  return groups;\n}\n\nexport function gcd(a: i32, b: i32): i32 {\n  let x: i32 = a;\n  let y: i32 = b;\n  while (y > 0) {\n    const remainder: i32 = split(x, y, true);\n    x = y;\n    y = remainder;\n  }\n  return x;\n}\n"
+    },
+    {
+      "path": "src/fraction.zry",
+      "imports": ["src/factor.zry"],
+      "sha256": "2ea023c9e5dff508a67f4eba863ff8154aadc351e6712427ec010bfba563576b",
+      "text": "import { gcd, split } from \"./factor.zry\";\n\nfunction magnitude(value: i32): i32 {\n  if (value < 0) {\n    return -value;\n  }\n  return value;\n}\n\n// A zero denominator or an unrepresentable magnitude yields the pair 0/0.\nexport function reducedPart(value: i32, scale: i32, numerator: bool): i32 {\n  const n: i32 = magnitude(value);\n  const d: i32 = magnitude(scale);\n  if (n < 0) {\n    return 0;\n  }\n  if (d <= 0) {\n    return 0;\n  }\n  const factor: i32 = gcd(n, d);\n  if (numerator) {\n    const top: i32 = split(n, factor, false);\n    const negative: bool = value < 0;\n    const flip: bool = scale < 0;\n    if (negative !== flip) {\n      return -top;\n    }\n    return top;\n  }\n  return split(d, factor, false);\n}\n"
+    },
+    {
+      "path": "src/rows.zry",
+      "imports": [],
+      "sha256": "2c1460ca096c10ca3a31d5d974da5c7adca6f3c59e42a83096b6eb3f503efcbe",
+      "text": "function valid(n: i32): bool {\n  if (n < -32767) {\n    return false;\n  }\n  return n <= 32767;\n}\n\nexport function validRow(a: i32, b: i32, c: i32): bool {\n  if (valid(a) === false) {\n    return false;\n  }\n  if (valid(b) === false) {\n    return false;\n  }\n  return valid(c);\n}\n\nexport function constantRow(a: i32, b: i32): bool {\n  if (a !== 0) {\n    return false;\n  }\n  return b === 0;\n}\n\n// Keep the products and their difference inside i32 by checking both rows first.\nexport function determinant(a: i32, b: i32, d: i32, e: i32): i32 {\n  return a * e - b * d;\n}\n"
+    },
+    {
+      "path": "src/system.zry",
+      "imports": ["src/constraint.zry", "src/fraction.zry", "src/rows.zry"],
+      "sha256": "96b46ae85962f76be38caaf69a11b68873c587d80363ca22abe747afdbb4733a",
+      "text": "import { systemStatus } from \"./constraint.zry\";\nimport { reducedPart } from \"./fraction.zry\";\nimport { determinant } from \"./rows.zry\";\n\nfunction part(a: i32, b: i32, c: i32, d: i32, e: i32, f: i32, x: bool, top: bool): i32 {\n  if (systemStatus(a, b, c, d, e, f) !== 1) {\n    return 0;\n  }\n  const scale: i32 = determinant(a, b, d, e);\n  if (x) {\n    return reducedPart(determinant(c, b, f, e), scale, top);\n  }\n  return reducedPart(determinant(a, c, d, f), scale, top);\n}\n\nexport function xNumerator(a: i32, b: i32, c: i32, d: i32, e: i32, f: i32): i32 {\n  return part(a, b, c, d, e, f, true, true);\n}\n\nexport function xDenominator(a: i32, b: i32, c: i32, d: i32, e: i32, f: i32): i32 {\n  return part(a, b, c, d, e, f, true, false);\n}\n\nexport function yNumerator(a: i32, b: i32, c: i32, d: i32, e: i32, f: i32): i32 {\n  return part(a, b, c, d, e, f, false, true);\n}\n\nexport function yDenominator(a: i32, b: i32, c: i32, d: i32, e: i32, f: i32): i32 {\n  return part(a, b, c, d, e, f, false, false);\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "example-56",
+      "entry": "src/constraint.zry",
+      "export": "systemStatus",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 2 },
+        { "name": "b", "type": "i32", "value": 1 },
+        { "name": "c", "type": "i32", "value": 50 },
+        { "name": "d", "type": "i32", "value": 1 },
+        { "name": "e", "type": "i32", "value": 2 },
+        { "name": "f", "type": "i32", "value": 40 }
+      ],
+      "expected": { "type": "i32", "value": 1 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "2x + 1y = 50   ·   1x + 2y = 40",
+          "task": "Use −1 for input outside ±32767, 0 for no pair, 1 for one pair, 2 for a line and 3 for all pairs.",
+          "reasoning": "The determinant is nonzero."
+        },
+        "hi": {
+          "problem": "2x + 1y = 50   ·   1x + 2y = 40",
+          "task": "सभी इनपुट ±32767 तक हों। −1 गलत इनपुट, 0 कोई जोड़ी नहीं, 1 एक जोड़ी, 2 एक रेखा और 3 हर जोड़ी सही।",
+          "reasoning": "निर्धारक शून्य नहीं है।"
+        }
+      },
+      "modules": ["src/constraint.zry", "src/rows.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/constraint.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-56-1",
+        "--export",
+        "systemStatus",
+        "--arg=i32:2",
+        "--arg=i32:1",
+        "--arg=i32:50",
+        "--arg=i32:1",
+        "--arg=i32:2",
+        "--arg=i32:40",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-57",
+      "entry": "src/system.zry",
+      "export": "xNumerator",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 2 },
+        { "name": "b", "type": "i32", "value": 1 },
+        { "name": "c", "type": "i32", "value": 50 },
+        { "name": "d", "type": "i32", "value": 1 },
+        { "name": "e", "type": "i32", "value": 2 },
+        { "name": "f", "type": "i32", "value": 40 }
+      ],
+      "expected": { "type": "i32", "value": 20 },
+      "related": [
+        {
+          "role": "status",
+          "name": "example-56",
+          "entry": "src/constraint.zry",
+          "export": "systemStatus",
+          "args": [2, 1, 50, 1, 2, 40],
+          "expected": { "type": "i32", "value": 1 }
+        },
+        {
+          "role": "denominator",
+          "name": "example-58",
+          "entry": "src/system.zry",
+          "export": "xDenominator",
+          "args": [2, 1, 50, 1, 2, 40],
+          "expected": { "type": "i32", "value": 1 }
+        }
+      ],
+      "explanation": {
+        "en": {
+          "problem": "2x + 1y = 50   ·   1x + 2y = 40",
+          "task": "Give the reduced numerator of x.",
+          "reasoning": "Eliminate one variable first. x = 20/1, y = 10/1."
+        },
+        "hi": {
+          "problem": "2x + 1y = 50   ·   1x + 2y = 40",
+          "task": "x के सरल भिन्न का अंश बताइए।",
+          "reasoning": "पहले एक चर हटाएँ। x = 20/1, y = 10/1."
+        }
+      },
+      "modules": [
+        "src/system.zry",
+        "src/constraint.zry",
+        "src/rows.zry",
+        "src/fraction.zry",
+        "src/factor.zry"
+      ],
+      "argv": [
+        "zryna",
+        "run",
+        "src/system.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-57-1",
+        "--export",
+        "xNumerator",
+        "--arg=i32:2",
+        "--arg=i32:1",
+        "--arg=i32:50",
+        "--arg=i32:1",
+        "--arg=i32:2",
+        "--arg=i32:40",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-58",
+      "entry": "src/system.zry",
+      "export": "xDenominator",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 2 },
+        { "name": "b", "type": "i32", "value": 1 },
+        { "name": "c", "type": "i32", "value": 50 },
+        { "name": "d", "type": "i32", "value": 1 },
+        { "name": "e", "type": "i32", "value": 2 },
+        { "name": "f", "type": "i32", "value": 40 }
+      ],
+      "expected": { "type": "i32", "value": 1 },
+      "related": [
+        {
+          "role": "status",
+          "name": "example-56",
+          "entry": "src/constraint.zry",
+          "export": "systemStatus",
+          "args": [2, 1, 50, 1, 2, 40],
+          "expected": { "type": "i32", "value": 1 }
+        },
+        {
+          "role": "numerator",
+          "name": "example-57",
+          "entry": "src/system.zry",
+          "export": "xNumerator",
+          "args": [2, 1, 50, 1, 2, 40],
+          "expected": { "type": "i32", "value": 20 }
+        }
+      ],
+      "explanation": {
+        "en": {
+          "problem": "2x + 1y = 50   ·   1x + 2y = 40",
+          "task": "Give the reduced denominator of x.",
+          "reasoning": "Eliminate one variable first. x = 20/1, y = 10/1."
+        },
+        "hi": {
+          "problem": "2x + 1y = 50   ·   1x + 2y = 40",
+          "task": "x के सरल भिन्न का हर बताइए।",
+          "reasoning": "पहले एक चर हटाएँ। x = 20/1, y = 10/1."
+        }
+      },
+      "modules": [
+        "src/system.zry",
+        "src/constraint.zry",
+        "src/rows.zry",
+        "src/fraction.zry",
+        "src/factor.zry"
+      ],
+      "argv": [
+        "zryna",
+        "run",
+        "src/system.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-58-1",
+        "--export",
+        "xDenominator",
+        "--arg=i32:2",
+        "--arg=i32:1",
+        "--arg=i32:50",
+        "--arg=i32:1",
+        "--arg=i32:2",
+        "--arg=i32:40",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-59",
+      "entry": "src/system.zry",
+      "export": "yNumerator",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 2 },
+        { "name": "b", "type": "i32", "value": 1 },
+        { "name": "c", "type": "i32", "value": 50 },
+        { "name": "d", "type": "i32", "value": 1 },
+        { "name": "e", "type": "i32", "value": 2 },
+        { "name": "f", "type": "i32", "value": 40 }
+      ],
+      "expected": { "type": "i32", "value": 10 },
+      "related": [
+        {
+          "role": "status",
+          "name": "example-56",
+          "entry": "src/constraint.zry",
+          "export": "systemStatus",
+          "args": [2, 1, 50, 1, 2, 40],
+          "expected": { "type": "i32", "value": 1 }
+        },
+        {
+          "role": "denominator",
+          "name": "example-60",
+          "entry": "src/system.zry",
+          "export": "yDenominator",
+          "args": [2, 1, 50, 1, 2, 40],
+          "expected": { "type": "i32", "value": 1 }
+        }
+      ],
+      "explanation": {
+        "en": {
+          "problem": "2x + 1y = 50   ·   1x + 2y = 40",
+          "task": "Give the reduced numerator of y.",
+          "reasoning": "Eliminate one variable first. x = 20/1, y = 10/1."
+        },
+        "hi": {
+          "problem": "2x + 1y = 50   ·   1x + 2y = 40",
+          "task": "y के सरल भिन्न का अंश बताइए।",
+          "reasoning": "पहले एक चर हटाएँ। x = 20/1, y = 10/1."
+        }
+      },
+      "modules": [
+        "src/system.zry",
+        "src/constraint.zry",
+        "src/rows.zry",
+        "src/fraction.zry",
+        "src/factor.zry"
+      ],
+      "argv": [
+        "zryna",
+        "run",
+        "src/system.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-59-1",
+        "--export",
+        "yNumerator",
+        "--arg=i32:2",
+        "--arg=i32:1",
+        "--arg=i32:50",
+        "--arg=i32:1",
+        "--arg=i32:2",
+        "--arg=i32:40",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-60",
+      "entry": "src/system.zry",
+      "export": "yDenominator",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 2 },
+        { "name": "b", "type": "i32", "value": 1 },
+        { "name": "c", "type": "i32", "value": 50 },
+        { "name": "d", "type": "i32", "value": 1 },
+        { "name": "e", "type": "i32", "value": 2 },
+        { "name": "f", "type": "i32", "value": 40 }
+      ],
+      "expected": { "type": "i32", "value": 1 },
+      "related": [
+        {
+          "role": "status",
+          "name": "example-56",
+          "entry": "src/constraint.zry",
+          "export": "systemStatus",
+          "args": [2, 1, 50, 1, 2, 40],
+          "expected": { "type": "i32", "value": 1 }
+        },
+        {
+          "role": "numerator",
+          "name": "example-59",
+          "entry": "src/system.zry",
+          "export": "yNumerator",
+          "args": [2, 1, 50, 1, 2, 40],
+          "expected": { "type": "i32", "value": 10 }
+        }
+      ],
+      "explanation": {
+        "en": {
+          "problem": "2x + 1y = 50   ·   1x + 2y = 40",
+          "task": "Give the reduced denominator of y.",
+          "reasoning": "Eliminate one variable first. x = 20/1, y = 10/1."
+        },
+        "hi": {
+          "problem": "2x + 1y = 50   ·   1x + 2y = 40",
+          "task": "y के सरल भिन्न का हर बताइए।",
+          "reasoning": "पहले एक चर हटाएँ। x = 20/1, y = 10/1."
+        }
+      },
+      "modules": [
+        "src/system.zry",
+        "src/constraint.zry",
+        "src/rows.zry",
+        "src/fraction.zry",
+        "src/factor.zry"
+      ],
+      "argv": [
+        "zryna",
+        "run",
+        "src/system.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-60-1",
+        "--export",
+        "yDenominator",
+        "--arg=i32:2",
+        "--arg=i32:1",
+        "--arg=i32:50",
+        "--arg=i32:1",
+        "--arg=i32:2",
+        "--arg=i32:40",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-61",
+      "entry": "src/constraint.zry",
+      "export": "systemStatus",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 2 },
+        { "name": "b", "type": "i32", "value": 1 },
+        { "name": "c", "type": "i32", "value": 3 },
+        { "name": "d", "type": "i32", "value": 4 },
+        { "name": "e", "type": "i32", "value": 4 },
+        { "name": "f", "type": "i32", "value": 7 }
+      ],
+      "expected": { "type": "i32", "value": 1 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "2x + 1y = 3   ·   4x + 4y = 7",
+          "task": "Use −1 for input outside ±32767, 0 for no pair, 1 for one pair, 2 for a line and 3 for all pairs.",
+          "reasoning": "The determinant is nonzero."
+        },
+        "hi": {
+          "problem": "2x + 1y = 3   ·   4x + 4y = 7",
+          "task": "सभी इनपुट ±32767 तक हों। −1 गलत इनपुट, 0 कोई जोड़ी नहीं, 1 एक जोड़ी, 2 एक रेखा और 3 हर जोड़ी सही।",
+          "reasoning": "निर्धारक शून्य नहीं है।"
+        }
+      },
+      "modules": ["src/constraint.zry", "src/rows.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/constraint.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-61-1",
+        "--export",
+        "systemStatus",
+        "--arg=i32:2",
+        "--arg=i32:1",
+        "--arg=i32:3",
+        "--arg=i32:4",
+        "--arg=i32:4",
+        "--arg=i32:7",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-62",
+      "entry": "src/system.zry",
+      "export": "xNumerator",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 2 },
+        { "name": "b", "type": "i32", "value": 1 },
+        { "name": "c", "type": "i32", "value": 3 },
+        { "name": "d", "type": "i32", "value": 4 },
+        { "name": "e", "type": "i32", "value": 4 },
+        { "name": "f", "type": "i32", "value": 7 }
+      ],
+      "expected": { "type": "i32", "value": 5 },
+      "related": [
+        {
+          "role": "status",
+          "name": "example-61",
+          "entry": "src/constraint.zry",
+          "export": "systemStatus",
+          "args": [2, 1, 3, 4, 4, 7],
+          "expected": { "type": "i32", "value": 1 }
+        },
+        {
+          "role": "denominator",
+          "name": "example-63",
+          "entry": "src/system.zry",
+          "export": "xDenominator",
+          "args": [2, 1, 3, 4, 4, 7],
+          "expected": { "type": "i32", "value": 4 }
+        }
+      ],
+      "explanation": {
+        "en": {
+          "problem": "2x + 1y = 3   ·   4x + 4y = 7",
+          "task": "Give the reduced numerator of x.",
+          "reasoning": "Eliminate one variable first. x = 5/4, y = 1/2."
+        },
+        "hi": {
+          "problem": "2x + 1y = 3   ·   4x + 4y = 7",
+          "task": "x के सरल भिन्न का अंश बताइए।",
+          "reasoning": "पहले एक चर हटाएँ। x = 5/4, y = 1/2."
+        }
+      },
+      "modules": [
+        "src/system.zry",
+        "src/constraint.zry",
+        "src/rows.zry",
+        "src/fraction.zry",
+        "src/factor.zry"
+      ],
+      "argv": [
+        "zryna",
+        "run",
+        "src/system.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-62-1",
+        "--export",
+        "xNumerator",
+        "--arg=i32:2",
+        "--arg=i32:1",
+        "--arg=i32:3",
+        "--arg=i32:4",
+        "--arg=i32:4",
+        "--arg=i32:7",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-63",
+      "entry": "src/system.zry",
+      "export": "xDenominator",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 2 },
+        { "name": "b", "type": "i32", "value": 1 },
+        { "name": "c", "type": "i32", "value": 3 },
+        { "name": "d", "type": "i32", "value": 4 },
+        { "name": "e", "type": "i32", "value": 4 },
+        { "name": "f", "type": "i32", "value": 7 }
+      ],
+      "expected": { "type": "i32", "value": 4 },
+      "related": [
+        {
+          "role": "status",
+          "name": "example-61",
+          "entry": "src/constraint.zry",
+          "export": "systemStatus",
+          "args": [2, 1, 3, 4, 4, 7],
+          "expected": { "type": "i32", "value": 1 }
+        },
+        {
+          "role": "numerator",
+          "name": "example-62",
+          "entry": "src/system.zry",
+          "export": "xNumerator",
+          "args": [2, 1, 3, 4, 4, 7],
+          "expected": { "type": "i32", "value": 5 }
+        }
+      ],
+      "explanation": {
+        "en": {
+          "problem": "2x + 1y = 3   ·   4x + 4y = 7",
+          "task": "Give the reduced denominator of x.",
+          "reasoning": "Eliminate one variable first. x = 5/4, y = 1/2."
+        },
+        "hi": {
+          "problem": "2x + 1y = 3   ·   4x + 4y = 7",
+          "task": "x के सरल भिन्न का हर बताइए।",
+          "reasoning": "पहले एक चर हटाएँ। x = 5/4, y = 1/2."
+        }
+      },
+      "modules": [
+        "src/system.zry",
+        "src/constraint.zry",
+        "src/rows.zry",
+        "src/fraction.zry",
+        "src/factor.zry"
+      ],
+      "argv": [
+        "zryna",
+        "run",
+        "src/system.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-63-1",
+        "--export",
+        "xDenominator",
+        "--arg=i32:2",
+        "--arg=i32:1",
+        "--arg=i32:3",
+        "--arg=i32:4",
+        "--arg=i32:4",
+        "--arg=i32:7",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-64",
+      "entry": "src/system.zry",
+      "export": "yNumerator",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 2 },
+        { "name": "b", "type": "i32", "value": 1 },
+        { "name": "c", "type": "i32", "value": 3 },
+        { "name": "d", "type": "i32", "value": 4 },
+        { "name": "e", "type": "i32", "value": 4 },
+        { "name": "f", "type": "i32", "value": 7 }
+      ],
+      "expected": { "type": "i32", "value": 1 },
+      "related": [
+        {
+          "role": "status",
+          "name": "example-61",
+          "entry": "src/constraint.zry",
+          "export": "systemStatus",
+          "args": [2, 1, 3, 4, 4, 7],
+          "expected": { "type": "i32", "value": 1 }
+        },
+        {
+          "role": "denominator",
+          "name": "example-65",
+          "entry": "src/system.zry",
+          "export": "yDenominator",
+          "args": [2, 1, 3, 4, 4, 7],
+          "expected": { "type": "i32", "value": 2 }
+        }
+      ],
+      "explanation": {
+        "en": {
+          "problem": "2x + 1y = 3   ·   4x + 4y = 7",
+          "task": "Give the reduced numerator of y.",
+          "reasoning": "Eliminate one variable first. x = 5/4, y = 1/2."
+        },
+        "hi": {
+          "problem": "2x + 1y = 3   ·   4x + 4y = 7",
+          "task": "y के सरल भिन्न का अंश बताइए।",
+          "reasoning": "पहले एक चर हटाएँ। x = 5/4, y = 1/2."
+        }
+      },
+      "modules": [
+        "src/system.zry",
+        "src/constraint.zry",
+        "src/rows.zry",
+        "src/fraction.zry",
+        "src/factor.zry"
+      ],
+      "argv": [
+        "zryna",
+        "run",
+        "src/system.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-64-1",
+        "--export",
+        "yNumerator",
+        "--arg=i32:2",
+        "--arg=i32:1",
+        "--arg=i32:3",
+        "--arg=i32:4",
+        "--arg=i32:4",
+        "--arg=i32:7",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-65",
+      "entry": "src/system.zry",
+      "export": "yDenominator",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 2 },
+        { "name": "b", "type": "i32", "value": 1 },
+        { "name": "c", "type": "i32", "value": 3 },
+        { "name": "d", "type": "i32", "value": 4 },
+        { "name": "e", "type": "i32", "value": 4 },
+        { "name": "f", "type": "i32", "value": 7 }
+      ],
+      "expected": { "type": "i32", "value": 2 },
+      "related": [
+        {
+          "role": "status",
+          "name": "example-61",
+          "entry": "src/constraint.zry",
+          "export": "systemStatus",
+          "args": [2, 1, 3, 4, 4, 7],
+          "expected": { "type": "i32", "value": 1 }
+        },
+        {
+          "role": "numerator",
+          "name": "example-64",
+          "entry": "src/system.zry",
+          "export": "yNumerator",
+          "args": [2, 1, 3, 4, 4, 7],
+          "expected": { "type": "i32", "value": 1 }
+        }
+      ],
+      "explanation": {
+        "en": {
+          "problem": "2x + 1y = 3   ·   4x + 4y = 7",
+          "task": "Give the reduced denominator of y.",
+          "reasoning": "Eliminate one variable first. x = 5/4, y = 1/2."
+        },
+        "hi": {
+          "problem": "2x + 1y = 3   ·   4x + 4y = 7",
+          "task": "y के सरल भिन्न का हर बताइए।",
+          "reasoning": "पहले एक चर हटाएँ। x = 5/4, y = 1/2."
+        }
+      },
+      "modules": [
+        "src/system.zry",
+        "src/constraint.zry",
+        "src/rows.zry",
+        "src/fraction.zry",
+        "src/factor.zry"
+      ],
+      "argv": [
+        "zryna",
+        "run",
+        "src/system.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-65-1",
+        "--export",
+        "yDenominator",
+        "--arg=i32:2",
+        "--arg=i32:1",
+        "--arg=i32:3",
+        "--arg=i32:4",
+        "--arg=i32:4",
+        "--arg=i32:7",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-66",
+      "entry": "src/constraint.zry",
+      "export": "systemStatus",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 1 },
+        { "name": "b", "type": "i32", "value": 1 },
+        { "name": "c", "type": "i32", "value": 4 },
+        { "name": "d", "type": "i32", "value": 2 },
+        { "name": "e", "type": "i32", "value": 2 },
+        { "name": "f", "type": "i32", "value": 10 }
+      ],
+      "expected": { "type": "i32", "value": 0 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "1x + 1y = 4   ·   2x + 2y = 10",
+          "task": "Use −1 for input outside ±32767, 0 for no pair, 1 for one pair, 2 for a line and 3 for all pairs.",
+          "reasoning": "The two conditions cannot both hold."
+        },
+        "hi": {
+          "problem": "1x + 1y = 4   ·   2x + 2y = 10",
+          "task": "सभी इनपुट ±32767 तक हों। −1 गलत इनपुट, 0 कोई जोड़ी नहीं, 1 एक जोड़ी, 2 एक रेखा और 3 हर जोड़ी सही।",
+          "reasoning": "दोनों शर्तें एक साथ पूरी नहीं हो सकतीं।"
+        }
+      },
+      "modules": ["src/constraint.zry", "src/rows.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/constraint.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-66-1",
+        "--export",
+        "systemStatus",
+        "--arg=i32:1",
+        "--arg=i32:1",
+        "--arg=i32:4",
+        "--arg=i32:2",
+        "--arg=i32:2",
+        "--arg=i32:10",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-67",
+      "entry": "src/constraint.zry",
+      "export": "systemStatus",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 1 },
+        { "name": "b", "type": "i32", "value": 1 },
+        { "name": "c", "type": "i32", "value": 4 },
+        { "name": "d", "type": "i32", "value": 2 },
+        { "name": "e", "type": "i32", "value": 2 },
+        { "name": "f", "type": "i32", "value": 8 }
+      ],
+      "expected": { "type": "i32", "value": 2 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "1x + 1y = 4   ·   2x + 2y = 8",
+          "task": "Use −1 for input outside ±32767, 0 for no pair, 1 for one pair, 2 for a line and 3 for all pairs.",
+          "reasoning": "The two rows give the same line."
+        },
+        "hi": {
+          "problem": "1x + 1y = 4   ·   2x + 2y = 8",
+          "task": "सभी इनपुट ±32767 तक हों। −1 गलत इनपुट, 0 कोई जोड़ी नहीं, 1 एक जोड़ी, 2 एक रेखा और 3 हर जोड़ी सही।",
+          "reasoning": "दोनों पंक्तियाँ एक ही रेखा देती हैं।"
+        }
+      },
+      "modules": ["src/constraint.zry", "src/rows.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/constraint.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-67-1",
+        "--export",
+        "systemStatus",
+        "--arg=i32:1",
+        "--arg=i32:1",
+        "--arg=i32:4",
+        "--arg=i32:2",
+        "--arg=i32:2",
+        "--arg=i32:8",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-68",
+      "entry": "src/constraint.zry",
+      "export": "systemStatus",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 0 },
+        { "name": "b", "type": "i32", "value": 0 },
+        { "name": "c", "type": "i32", "value": 0 },
+        { "name": "d", "type": "i32", "value": 0 },
+        { "name": "e", "type": "i32", "value": 0 },
+        { "name": "f", "type": "i32", "value": 0 }
+      ],
+      "expected": { "type": "i32", "value": 3 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "0x + 0y = 0   ·   0x + 0y = 0",
+          "task": "Use −1 for input outside ±32767, 0 for no pair, 1 for one pair, 2 for a line and 3 for all pairs.",
+          "reasoning": "Both rows reduce to 0 = 0."
+        },
+        "hi": {
+          "problem": "0x + 0y = 0   ·   0x + 0y = 0",
+          "task": "सभी इनपुट ±32767 तक हों। −1 गलत इनपुट, 0 कोई जोड़ी नहीं, 1 एक जोड़ी, 2 एक रेखा और 3 हर जोड़ी सही।",
+          "reasoning": "दोनों तरफ़ 0 = 0 मिलता है।"
+        }
+      },
+      "modules": ["src/constraint.zry", "src/rows.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/constraint.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-68-1",
+        "--export",
+        "systemStatus",
+        "--arg=i32:0",
+        "--arg=i32:0",
+        "--arg=i32:0",
+        "--arg=i32:0",
+        "--arg=i32:0",
+        "--arg=i32:0",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-69",
+      "entry": "src/constraint.zry",
+      "export": "systemStatus",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 0 },
+        { "name": "b", "type": "i32", "value": 0 },
+        { "name": "c", "type": "i32", "value": 1 },
+        { "name": "d", "type": "i32", "value": 0 },
+        { "name": "e", "type": "i32", "value": 0 },
+        { "name": "f", "type": "i32", "value": 0 }
+      ],
+      "expected": { "type": "i32", "value": 0 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "0x + 0y = 1   ·   0x + 0y = 0",
+          "task": "Use −1 for input outside ±32767, 0 for no pair, 1 for one pair, 2 for a line and 3 for all pairs.",
+          "reasoning": "The two conditions cannot both hold."
+        },
+        "hi": {
+          "problem": "0x + 0y = 1   ·   0x + 0y = 0",
+          "task": "सभी इनपुट ±32767 तक हों। −1 गलत इनपुट, 0 कोई जोड़ी नहीं, 1 एक जोड़ी, 2 एक रेखा और 3 हर जोड़ी सही।",
+          "reasoning": "दोनों शर्तें एक साथ पूरी नहीं हो सकतीं।"
+        }
+      },
+      "modules": ["src/constraint.zry", "src/rows.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/constraint.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-69-1",
+        "--export",
+        "systemStatus",
+        "--arg=i32:0",
+        "--arg=i32:0",
+        "--arg=i32:1",
+        "--arg=i32:0",
+        "--arg=i32:0",
+        "--arg=i32:0",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-70",
+      "entry": "src/constraint.zry",
+      "export": "systemStatus",
+      "inputs": [
+        { "name": "a", "type": "i32", "value": 32768 },
+        { "name": "b", "type": "i32", "value": 1 },
+        { "name": "c", "type": "i32", "value": 2 },
+        { "name": "d", "type": "i32", "value": 3 },
+        { "name": "e", "type": "i32", "value": 4 },
+        { "name": "f", "type": "i32", "value": 5 }
+      ],
+      "expected": { "type": "i32", "value": -1 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "32768x + 1y = 2   ·   3x + 4y = 5",
+          "task": "Use −1 for input outside ±32767, 0 for no pair, 1 for one pair, 2 for a line and 3 for all pairs.",
+          "reasoning": "Check the input range first."
+        },
+        "hi": {
+          "problem": "32768x + 1y = 2   ·   3x + 4y = 5",
+          "task": "सभी इनपुट ±32767 तक हों। −1 गलत इनपुट, 0 कोई जोड़ी नहीं, 1 एक जोड़ी, 2 एक रेखा और 3 हर जोड़ी सही।",
+          "reasoning": "पहले इनपुट की सीमा जाँचें।"
+        }
+      },
+      "modules": ["src/constraint.zry", "src/rows.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/constraint.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-70-1",
+        "--export",
+        "systemStatus",
+        "--arg=i32:32768",
+        "--arg=i32:1",
+        "--arg=i32:2",
+        "--arg=i32:3",
+        "--arg=i32:4",
+        "--arg=i32:5",
+        "--json"
+      ]
+    }
+  ]
+}

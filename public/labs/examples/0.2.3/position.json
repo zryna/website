@@ -1,0 +1,294 @@
+{
+  "format": "zryna.examples.v1",
+  "topic": "position",
+  "title": { "en": "Position", "hi": "गाड़ी की स्थिति" },
+  "notes": {
+    "en": "Start at zero. Initial velocity is within ±100 cm/s, constant acceleration within ±10 cm/s² and time 0…60 s. Divide the result by two for cm. The code 48001 means invalid input.",
+    "hi": "गाड़ी शून्य से चलती है। शुरुआती वेग ±100 सेमी/सेकंड, समान त्वरण ±10 सेमी/सेकंड² और समय 0…60 सेकंड में रखें। सेमी के लिए उत्तर को दो से भाग दें। 48001 गलत इनपुट है।"
+  },
+  "compiler": "0.2.3",
+  "channel": "Developer Preview",
+  "release": "https://github.com/zryna/zryna/releases/tag/v0.2.3",
+  "profile": "control-flow-v1",
+  "target": "webassembly",
+  "download": {
+    "url": "https://zryna.com/labs/practice/zryna-practice-0.2.3.zip",
+    "sha256": "ba5961581516d058e82ff5761401668b3ef2f83782db9cf097b6e671a543cd16",
+    "directory": "Zryna-Practice"
+  },
+  "project": "measure-lab",
+  "files": [
+    {
+      "path": "src/ride.zry",
+      "imports": [],
+      "sha256": "3cbee7290f697ad0e4944cb06cb42a0761eb266503822c2ababdcd2f8930ff59",
+      "text": "export function validModel(acceleration: i32, seconds: i32): bool {\n  if (acceleration < -10) {\n    return false;\n  }\n  if (acceleration > 10) {\n    return false;\n  }\n  if (seconds < 0) {\n    return false;\n  }\n  return seconds <= 60;\n}\n\nfunction integrate(initial: i32, acceleration: i32, seconds: i32): i32 {\n  let velocity: i32 = initial;\n  let twicePosition: i32 = 0;\n  let elapsed: i32 = 0;\n  while (elapsed < seconds) {\n    twicePosition = twicePosition + 2 * velocity + acceleration;\n    velocity = velocity + acceleration;\n    elapsed = elapsed + 1;\n  }\n  return twicePosition;\n}\n\n// Positions count half-centimetres. 48001 means bad input.\nexport function halfCentimeters(initial: i32, acceleration: i32, seconds: i32): i32 {\n  if (initial < -100) {\n    return 48001;\n  }\n  if (initial > 100) {\n    return 48001;\n  }\n  if (validModel(acceleration, seconds)) {\n    return integrate(initial, acceleration, seconds);\n  }\n  return 48001;\n}\n"
+    }
+  ],
+  "examples": [
+    {
+      "name": "example-33",
+      "entry": "src/ride.zry",
+      "export": "halfCentimeters",
+      "inputs": [
+        { "name": "initial", "type": "i32", "value": 2 },
+        { "name": "acceleration", "type": "i32", "value": 2 },
+        { "name": "seconds", "type": "i32", "value": 4 }
+      ],
+      "expected": { "type": "i32", "value": 48 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "v₀ = 2 · a = 2 · t = 4",
+          "task": "Find position in half-centimetres. Use 48001 for |v₀| > 100, |a| > 10 or t outside 0–60 s.",
+          "reasoning": "2v₀t + at² = 48.   x = 24 cm"
+        },
+        "hi": {
+          "problem": "v₀ = 2 · a = 2 · t = 4",
+          "task": "आधे सेमी में स्थिति निकालें। |v₀| > 100, |a| > 10 या t सीमा 0–60 सेकंड से बाहर हो तो 48001 दें।",
+          "reasoning": "2v₀t + at² = 48.   x = 24 सेमी"
+        }
+      },
+      "modules": ["src/ride.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/ride.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-33-1",
+        "--export",
+        "halfCentimeters",
+        "--arg=i32:2",
+        "--arg=i32:2",
+        "--arg=i32:4",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-34",
+      "entry": "src/ride.zry",
+      "export": "halfCentimeters",
+      "inputs": [
+        { "name": "initial", "type": "i32", "value": -4 },
+        { "name": "acceleration", "type": "i32", "value": 2 },
+        { "name": "seconds", "type": "i32", "value": 1 }
+      ],
+      "expected": { "type": "i32", "value": -6 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "v₀ = -4 · a = 2 · t = 1",
+          "task": "Find position in half-centimetres. Use 48001 for |v₀| > 100, |a| > 10 or t outside 0–60 s.",
+          "reasoning": "2v₀t + at² = -6.   x = -3 cm"
+        },
+        "hi": {
+          "problem": "v₀ = -4 · a = 2 · t = 1",
+          "task": "आधे सेमी में स्थिति निकालें। |v₀| > 100, |a| > 10 या t सीमा 0–60 सेकंड से बाहर हो तो 48001 दें।",
+          "reasoning": "2v₀t + at² = -6.   x = -3 सेमी"
+        }
+      },
+      "modules": ["src/ride.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/ride.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-34-1",
+        "--export",
+        "halfCentimeters",
+        "--arg=i32:-4",
+        "--arg=i32:2",
+        "--arg=i32:1",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-35",
+      "entry": "src/ride.zry",
+      "export": "halfCentimeters",
+      "inputs": [
+        { "name": "initial", "type": "i32", "value": -4 },
+        { "name": "acceleration", "type": "i32", "value": 2 },
+        { "name": "seconds", "type": "i32", "value": 3 }
+      ],
+      "expected": { "type": "i32", "value": -6 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "v₀ = -4 · a = 2 · t = 3",
+          "task": "Find position in half-centimetres. Use 48001 for |v₀| > 100, |a| > 10 or t outside 0–60 s.",
+          "reasoning": "2v₀t + at² = -6.   x = -3 cm"
+        },
+        "hi": {
+          "problem": "v₀ = -4 · a = 2 · t = 3",
+          "task": "आधे सेमी में स्थिति निकालें। |v₀| > 100, |a| > 10 या t सीमा 0–60 सेकंड से बाहर हो तो 48001 दें।",
+          "reasoning": "2v₀t + at² = -6.   x = -3 सेमी"
+        }
+      },
+      "modules": ["src/ride.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/ride.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-35-1",
+        "--export",
+        "halfCentimeters",
+        "--arg=i32:-4",
+        "--arg=i32:2",
+        "--arg=i32:3",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-36",
+      "entry": "src/ride.zry",
+      "export": "halfCentimeters",
+      "inputs": [
+        { "name": "initial", "type": "i32", "value": 0 },
+        { "name": "acceleration", "type": "i32", "value": 8 },
+        { "name": "seconds", "type": "i32", "value": 0 }
+      ],
+      "expected": { "type": "i32", "value": 0 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "v₀ = 0 · a = 8 · t = 0",
+          "task": "Find position in half-centimetres. Use 48001 for |v₀| > 100, |a| > 10 or t outside 0–60 s.",
+          "reasoning": "2v₀t + at² = 0.   x = 0 cm"
+        },
+        "hi": {
+          "problem": "v₀ = 0 · a = 8 · t = 0",
+          "task": "आधे सेमी में स्थिति निकालें। |v₀| > 100, |a| > 10 या t सीमा 0–60 सेकंड से बाहर हो तो 48001 दें।",
+          "reasoning": "2v₀t + at² = 0.   x = 0 सेमी"
+        }
+      },
+      "modules": ["src/ride.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/ride.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-36-1",
+        "--export",
+        "halfCentimeters",
+        "--arg=i32:0",
+        "--arg=i32:8",
+        "--arg=i32:0",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-37",
+      "entry": "src/ride.zry",
+      "export": "halfCentimeters",
+      "inputs": [
+        { "name": "initial", "type": "i32", "value": 101 },
+        { "name": "acceleration", "type": "i32", "value": 1 },
+        { "name": "seconds", "type": "i32", "value": 2 }
+      ],
+      "expected": { "type": "i32", "value": 48001 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "v₀ = 101 · a = 1 · t = 2",
+          "task": "Find position in half-centimetres. Use 48001 for |v₀| > 100, |a| > 10 or t outside 0–60 s.",
+          "reasoning": "The starting velocity is outside the model."
+        },
+        "hi": {
+          "problem": "v₀ = 101 · a = 1 · t = 2",
+          "task": "आधे सेमी में स्थिति निकालें। |v₀| > 100, |a| > 10 या t सीमा 0–60 सेकंड से बाहर हो तो 48001 दें।",
+          "reasoning": "शुरू का वेग सीमा से बाहर है।"
+        }
+      },
+      "modules": ["src/ride.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/ride.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-37-1",
+        "--export",
+        "halfCentimeters",
+        "--arg=i32:101",
+        "--arg=i32:1",
+        "--arg=i32:2",
+        "--json"
+      ]
+    },
+    {
+      "name": "example-38",
+      "entry": "src/ride.zry",
+      "export": "halfCentimeters",
+      "inputs": [
+        { "name": "initial", "type": "i32", "value": 100 },
+        { "name": "acceleration", "type": "i32", "value": 10 },
+        { "name": "seconds", "type": "i32", "value": 60 }
+      ],
+      "expected": { "type": "i32", "value": 48000 },
+      "related": [],
+      "explanation": {
+        "en": {
+          "problem": "v₀ = 100 · a = 10 · t = 60",
+          "task": "Find position in half-centimetres. Use 48001 for |v₀| > 100, |a| > 10 or t outside 0–60 s.",
+          "reasoning": "2v₀t + at² = 48000.   x = 24000 cm"
+        },
+        "hi": {
+          "problem": "v₀ = 100 · a = 10 · t = 60",
+          "task": "आधे सेमी में स्थिति निकालें। |v₀| > 100, |a| > 10 या t सीमा 0–60 सेकंड से बाहर हो तो 48001 दें।",
+          "reasoning": "2v₀t + at² = 48000.   x = 24000 सेमी"
+        }
+      },
+      "modules": ["src/ride.zry"],
+      "argv": [
+        "zryna",
+        "run",
+        "src/ride.zry",
+        "--project-root",
+        "measure-lab",
+        "--profile",
+        "control-flow-v1",
+        "--target",
+        "webassembly",
+        "--name",
+        "practice-w-38-1",
+        "--export",
+        "halfCentimeters",
+        "--arg=i32:100",
+        "--arg=i32:10",
+        "--arg=i32:60",
+        "--json"
+      ]
+    }
+  ]
+}
