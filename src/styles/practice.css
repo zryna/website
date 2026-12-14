@@ -1,0 +1,217 @@
+.practice-lab {
+	--pe-paper: var(--sl-color-black, light-dark(#fff, #101922));
+	--pe-muted: var(--sl-color-gray-2, light-dark(#42586b, #c2d4df));
+	--pe-border: var(--sl-color-gray-5, light-dark(#d3dee6, #465763));
+	--pe-ink: var(--sl-color-white, light-dark(#112530, #f5fbff));
+	--pe-accent: light-dark(#00624d, #71ebc4);
+	--pe-panel: light-dark(#ebf8f3, #12362f);
+	--pe-error: light-dark(#872c0b, #ffc794);
+	--pe-code: var(--sl-color-gray-6, light-dark(#f2f6f9, #192633));
+	container-type: inline-size;
+	border: 1px solid var(--pe-border);
+	border-radius: 1rem;
+	padding: clamp(0.65rem, 2vw, 1.4rem);
+	background: var(--pe-paper);
+	color: var(--pe-ink);
+	line-height: 1.6;
+	overflow-wrap: anywhere;
+}
+.practice-lab * {
+	box-sizing: border-box;
+	min-width: 0;
+	margin: 0;
+	letter-spacing: normal;
+}
+.practice-lab :is(.pe-row, .pe-buttons) {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+}
+.practice-lab .pe-row {
+	justify-content: space-between;
+}
+.practice-lab :is(.pe-grid, .pe-filters, .pe-pair) {
+	display: grid;
+	gap: 0.7rem;
+	align-items: start;
+	margin-block: 0.85rem;
+}
+.practice-lab .pe-pair {
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: end;
+}
+.practice-lab .pe-filters {
+	align-items: end;
+}
+.practice-lab .pe-title {
+	display: block;
+	line-height: 1.4;
+	font-size: 1.2rem;
+}
+.practice-lab .pe-problem {
+	padding: clamp(0.7rem, 2vw, 1.1rem);
+	border-radius: 0.85rem;
+	background: var(--pe-panel);
+}
+.practice-lab .pe-count {
+	font-size: 0.925rem;
+	color: var(--pe-accent);
+	font-weight: 650;
+}
+.practice-lab .pe-equation {
+	display: block;
+	margin-block: 0.7rem;
+	font-size: clamp(1.35rem, 5cqi, 1.95rem);
+	line-height: 1.35;
+	font-weight: 720;
+	color: var(--pe-accent);
+	white-space: pre-wrap;
+}
+.practice-lab :is(p, small, pre, code, .pe-status:not(:empty)) {
+	display: block;
+	margin-top: 0.5rem;
+}
+.practice-lab .pe-local .pe-buttons {
+	margin-top: 0.6rem;
+}
+.practice-lab :is(button, select, input, textarea) {
+	min-height: 44px;
+	min-width: 0;
+	font: inherit;
+	color: inherit;
+	line-height: 1.4;
+	padding: 0.65rem 0.75rem;
+	border: 1px solid var(--pe-border);
+	border-radius: 0.6rem;
+	background: var(--pe-paper);
+}
+.practice-lab label {
+	display: block;
+	font-size: 0.94rem;
+	font-weight: 630;
+	margin-bottom: 0.28rem;
+}
+.practice-lab :is(input, textarea, select) {
+	width: 100%;
+	max-width: 100%;
+}
+.practice-lab select {
+	text-overflow: ellipsis;
+}
+.practice-lab textarea {
+	resize: vertical;
+	font-family: ui-monospace, monospace;
+}
+.practice-lab :is(button, summary, select) {
+	cursor: pointer;
+}
+.practice-lab button {
+	font-weight: 620;
+	max-width: 100%;
+	font-size: 1rem;
+	color: var(--pe-accent);
+}
+.practice-lab .pe-primary {
+	color: var(--pe-paper);
+	background: var(--pe-accent);
+	border-color: transparent;
+}
+.practice-lab button:enabled:hover {
+	border-color: var(--pe-accent);
+	background: var(--pe-panel);
+	color: var(--pe-accent);
+}
+.practice-lab button:disabled {
+	opacity: 0.53;
+	cursor: default;
+}
+.practice-lab :focus-visible {
+	outline: 3px solid var(--pe-accent);
+	outline-offset: 3px;
+}
+.practice-lab :is(small, .pe-progress) {
+	font-size: 0.9rem;
+	color: var(--pe-muted);
+}
+.practice-lab .pe-status {
+	font-weight: 620;
+	overflow-wrap: anywhere;
+}
+.practice-lab [data-pass='false'] {
+	color: var(--pe-error);
+}
+.practice-lab [data-pass='true'] {
+	color: var(--pe-accent);
+}
+.practice-lab details {
+	margin-top: 1rem;
+	padding: 0;
+	border: 0;
+	border-top: 1px solid var(--pe-border);
+}
+.practice-lab summary {
+	display: list-item;
+	list-style: revert;
+	position: static;
+	margin: 0;
+	padding: 0.7rem 0;
+	font-weight: 620;
+	color: var(--pe-accent);
+}
+.practice-lab summary::before {
+	display: none;
+}
+.practice-lab summary::marker {
+	content: '▸  ';
+}
+.practice-lab details[open] summary::marker {
+	content: '▾  ';
+}
+.practice-lab summary::-webkit-details-marker {
+	display: none;
+}
+.practice-lab :is(code, pre) {
+	font:
+		0.905rem/1.65 ui-monospace,
+		Consolas,
+		monospace;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	max-height: 23rem;
+	overflow: auto;
+	background: var(--pe-code);
+	color: var(--pe-ink);
+	padding: 0.72rem;
+	border-radius: 0.56rem;
+	margin-bottom: 0.68rem;
+}
+.practice-lab .pe-line {
+	user-select: all;
+}
+.practice-lab .pe-progress {
+	border-top: 1px solid var(--pe-border);
+	padding-top: 0.8rem;
+}
+.practice-lab .pe-local > .pe-buttons + div {
+	margin-top: 0.7rem;
+}
+@container (min-width: 37rem) {
+	.practice-lab .pe-filters {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.17fr) auto;
+	}
+}
+@container (min-width: 46rem) {
+	.practice-lab .pe-grid {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr);
+		gap: 1.1rem;
+	}
+}
+@container (max-width: 22rem) {
+	.practice-lab .pe-pair {
+		grid-template-columns: 1fr;
+	}
+	.practice-lab .pe-buttons button {
+		flex-grow: 1;
+	}
+}

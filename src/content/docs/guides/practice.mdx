@@ -1,0 +1,104 @@
+---
+title: Practice with 70 examples
+description: Predict a result, inspect the Zryna source and compare a real response from your 0.2.3 compiler. Work in English or Hindi, online or offline.
+---
+
+If **2 + x = 4**, what is x? Try the first question. Now check what happens
+when your computer returns the right number with the wrong type.
+
+<span id="hindi" lang="hi">
+  [हिंदी में अभ्यास करें](#पहला-सवाल) या नीचे **हिंदी** चुनें।
+</span>
+
+<section class="practice-lab">
+  <div id="practice-load" role="status">
+    The exercise book needs JavaScript. Download the projects and run the commands below.
+    <span lang="hi">अभ्यास के लिए नीचे दी गई कमांड भी चला सकते हैं।</span>
+  </div>
+</section>
+<script type="module" src="/labs/practice/lab.js"></script>
+
+## Take it offline
+
+<a class="math-download" href="/labs/practice/zryna-practice-0.2.3.zip" download>
+  Download 70 exercises · 70 सवाल डाउनलोड करें (ZIP)
+</a>
+
+The ZIP contains `Zryna-Practice/practice.html`, both projects, 20 modules,
+the two locks, `cases.jsonl`, instructions and checksums. It uses the same
+source and examples as [write and run Zryna](/guides/projects/). If you
+already have those projects, run the commands in `Zryna-Projects` instead.
+
+SHA-256 for `zryna-practice-0.2.3.zip`
+
+```text
+ba5961581516d058e82ff5761401668b3ef2f83782db9cf097b6e671a543cd16
+```
+
+1. [Install and verify the 0.2.3 Developer Preview](/guides/projects/#get-ready)
+   separately. Check `zryna --version` before starting.
+2. Use `sha256sum zryna-practice-0.2.3.zip` in Bash or
+   `Get-FileHash -Algorithm SHA256 -LiteralPath .\zryna-practice-0.2.3.zip`
+   in PowerShell. Compare all 64 characters above.
+3. Extract into an empty folder outside the installation. Open `Zryna-Practice`,
+   check the files against `SHA256SUMS` and open `practice.html`. From that
+   same directory, run these commands in your terminal.
+
+```text
+zryna package resolve math-lab --source-root . --mode frozen
+zryna package resolve measure-lab --source-root . --mode frozen
+zryna run src/add.zry --project-root math-lab --profile control-flow-v1 --target javascript --name practice-j-01-1 --export missingAddend --arg=i32:2 --arg=i32:4 --json
+```
+
+The first two commands check the locks. On success, the third returns an
+`i32` value of **2**. Paste its JSON in exercise 01 with JavaScript selected.
+Then change the value to the string `"2"` in the pasted text and compare again.
+The string fails even though the digit looks right.
+
+## Read a result
+
+- The exercise uses your installed compiler for execution. JavaScript and
+  WebAssembly work on Windows and Linux x86-64. Running all three targets
+  also requires the supported Linux x86-64 native toolchain.
+- Check the exit status separately. Paste only the complete, unchanged JSON
+  response. The page checks the output name, target order, types, values and
+  diagnostic list locally. It cannot verify the origin of the text, the
+  installed compiler, project files or actual exit status.
+- A second run with the same name reports `ZRYNA-C1009`. Choose **New name**
+  and use the updated command. Answers and name counters reset when you
+  reload. The files on disk remain.
+- Without scripting, read one line of `cases.jsonl` per exercise. Use its
+  project, entry, export and arguments in the third command. Give each run a
+  fresh name. Compare the complete typed value with `expected`.
+
+## Three questions to try next
+
+| Exercise  | What to look for                                                                                                                                          |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 23 and 24 | A [signed calculation](/guides/compute/) can wrap to the expected number. Test −1 and 2147483647 against the same equation.                               |
+| 33 and 39 | Start with velocity 2 cm/s and acceleration 2 cm/s². After 4 seconds the position is 48 half-centimetres. [Work backwards](/guides/motion/) to recover 2. |
+| 56 to 60  | A notebook and a pen have two unknown prices. Use [both receipts](/guides/systems/) to find 20 and 10, then check each total.                             |
+
+The cart starts at position zero. Time is in whole seconds and acceleration
+is constant. A position given in half-centimetres is twice the value in
+centimetres. A status code like 101 in exercise 40 means the target is out of
+reach for the allowed velocities. It is never a speed to put into the model.
+
+## पहला सवाल
+
+**दो कंचे हैं। चार करने के लिए कितने और चाहिए?** ऊपर पहले सवाल में `२` लिखें।
+**जाँचें** दबाएँ और तरीका खोलें। अब `2 + 2 = 4` को अपने कंप्यूटर पर भी जाँचें।
+
+1. [ऊपर का डाउनलोड और स्थापना](#take-it-offline) पूरा करें। `Zryna-Practice` में
+   Bash या PowerShell खोलें। ऊपर की तीन कमांड क्रम से चलाएँ।
+2. पहले सवाल पर JavaScript चुनें। आखिरी कमांड का पूरा JSON डालकर **नतीजा मिलाएँ**
+   दबाएँ। फिर `2` को `"2"` करके देखें। अब अंक वही है लेकिन टाइप बदल गया है।
+3. `ZRYNA-C1009` आए तो **नया नाम** दबाएँ और नई कमांड चलाएँ। पेज फिर खोलने
+   पर गिनती वापस शुरू होती है। सहेजे गए प्रोग्राम आपके कंप्यूटर पर ही रहते हैं।
+4. सवाल 33 में चार सेकंड बाद स्थिति 48 आधे सेमी यानी 24 सेमी है। सवाल 39 में
+   यही स्थिति देकर पहला वेग निकालें। 40 में 101 का अर्थ है कि कोई अनुमत वेग नहीं
+   मिला। [दो माप से वेग और त्वरण](/guides/readings/#hindi) भी आज़माएँ।
+
+स्क्रिप्ट बंद हो तो `cases.jsonl` की एक पंक्ति से शुरू करें। ऊपर की तीसरी कमांड में
+प्रोजेक्ट, फ़ाइल, फ़ंक्शन, नाम और इनपुट बदलें। उत्तर का टाइप और मान दोनों मिलाएँ।
+यह पेज केवल चिपकाया हुआ उत्तर जाँचता है। सही compiler और source की पुष्टि अलग से करें।

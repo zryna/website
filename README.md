@@ -85,6 +85,14 @@ digest with the guide and the published-content checker. Run
 `node --test tests/docs/projects.test.mjs` and `pnpm verify`. Keep student
 code out of build inputs. The text editor writes a two-file ZIP locally.
 
+The [exercise book](src/content/docs/guides/practice.mdx) reuses the 70 rows and 20
+modules from both installed projects. Rebuild it with
+`node tools/docs/practice/pack.mjs` after formatting. This writes the browser
+module `public/labs/practice/book.js` and a reproducible offline ZIP. Update the ZIP
+digest in the guide and published-content check, then run
+`node --test tests/docs/practice.test.mjs` and `pnpm verify`. Check the installed
+responses in a new working directory. Keep output and student input out of the site.
+
 ## Production image
 
 ```sh
@@ -151,6 +159,11 @@ from a new directory with the installed 0.2.3 preview. Confirm a returned
 `i32` value of 2. Change the operator to addition, download again and use
 a fresh directory. Expect 6. Compare the separate two-project ZIP with
 the printed digest. Open its `write.html` without a network connection.
+
+At `/guides/practice/` try exercise 01, first with the returned integer and then with
+a string in its place. In Hindi, check २ and the same JSON offline. Confirm changing
+the target clears the previous response. Check the archive, both locks and the
+printed name for a repeated run on each system.
 
 If deployment fails, keep the last working revision serving traffic. Inspect the build
 and health logs for the failed commit. If a bad revision is live, restore the last
