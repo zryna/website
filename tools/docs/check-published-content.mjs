@@ -20,6 +20,21 @@ const PREFIX = '/reference/compiler/next/reference/';
 const TUTORIAL_SOURCE_COMMIT = '841c8aee901782c9f7bf442bfe8eb2fe6b7f6446';
 const GUIDE_CONTENT = new Map([
 	[
+		'/guides/balance/',
+		[
+			'Type an equation',
+			'2 + ? = 4',
+			'हिंदी में हल',
+			'२ + ? = ४',
+			'Zryna-Balance/learn.html',
+			'node balance.mjs',
+			'zryna_roots',
+			'590415f8d8820943e751889fa9f34905d8f41fd3dfcffb30b4d8befc4d2c6a73',
+			'04bd48a1509a373cf5588f7c4a9e61de3075248fda5377c244f63da3a911df03',
+			'0a95f337668e05a2db317694ef1d5b22cf556604e73523d45c757ea0c00f7eef',
+		],
+	],
+	[
 		'/guides/examples/',
 		[
 			'Find a Zryna example',
@@ -279,6 +294,7 @@ function visibleText(html) {
 	return extractText(parse(html)).replace(/\s+/g, ' ');
 }
 
+const balanceDownload = 'labs/balance/zryna-balance-v1.zip';
 const checkDownload = 'labs/examples/zryna-check-0.2.3.zip';
 const practiceDownload = 'labs/practice/zryna-practice-0.2.3.zip';
 const projectsDownload = 'labs/projects/zryna-projects-0.2.3.zip';
@@ -304,6 +320,7 @@ function checkLabNotice(route, html) {
 	const id = {
 		'/guides/motion/': 'lab-status',
 		'/guides/equations/': 'eq-load',
+		'/guides/balance/': 'balance-load',
 		'/guides/readings/': 'readings-load',
 		'/guides/systems/': 'systems-load',
 		'/guides/projects/': 'project-load',
@@ -357,6 +374,7 @@ export function verifyContent(
 	if (route === '/guides/examples/') checkMathDownload(html, checkDownload);
 	if (route === '/guides/practice/') checkMathDownload(html, practiceDownload);
 	if (route === '/guides/projects/') checkMathDownload(html, projectsDownload);
+	if (route === '/guides/balance/') checkMathDownload(html, balanceDownload);
 	if (route === '/guides/systems/') checkMathDownload(html, systemsDownload);
 	if (route === '/guides/compute/') checkMathDownload(html, computeDownload);
 	if (route === '/guides/ganit/') checkMathDownload(html, mathDownload);
@@ -407,6 +425,10 @@ async function verifyLabAssets(origin) {
 		'labs/equations/lab.js',
 		'labs/equations/solver.js',
 		'labs/equations/solve.mjs',
+		'labs/balance/reader.js',
+		'labs/balance/controls.js',
+		'labs/balance/lab.js',
+		balanceDownload,
 		'labs/equations/request.schema.json',
 		'labs/equations/requests.jsonl',
 		'labs/equations/expected.jsonl',

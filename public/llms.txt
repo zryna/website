@@ -32,6 +32,7 @@ Inspect argv before running a command. Change --name for repeated runs. Compare 
 ## Further reading
 
 - [Check the output](https://zryna.com/guides/practice/) · Compare the complete JSON response for a chosen exercise.
+- [Type an equation](https://zryna.com/guides/balance/) · Convert a question like 2 + ? = 4 to a roots request. Read integer answers in the chosen interval and check both sides. The offline download includes balance.mjs.
 - [Local calculations](https://zryna.com/guides/local-tools/) · Eight fixed calculation tools over standard streams.
 - [Tutorial](https://zryna.com/tutorial/) · Lessons for the compiler version listed on each page.
 - [Compiler repository](https://github.com/zryna/zryna) · Follow the versioned source and reference for language behavior.
