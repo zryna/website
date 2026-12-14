@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<meta
+			http-equiv="Content-Security-Policy"
+			content="default-src 'none'; script-src 'sha256-@@SCRIPT_HASH@@' 'wasm-unsafe-eval'; style-src 'sha256-@@STYLE_HASH@@'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'"
+		/>
+		<title>Zryna · Two readings · दो माप</title>
+		<style>
+			/* lesson styles */
+		</style>
+	</head>
+	<body>
+		<main>
+			<header>Zryna <span> / </span> Motion · गति</header>
+			<h1>Where will the cart be?</h1>
+			<p>
+				The cart starts at zero and accelerates at a constant rate. Measure its position twice to
+				find its path.
+			</p>
+			<p lang="hi">
+				गाड़ी शून्य से चलती है और उसका त्वरण स्थिर है। दो बार उसकी स्थिति मापकर आगे की स्थिति पता
+				करें।
+			</p>
+			<section class="readings-lab">
+				<div id="readings-load" role="status">
+					The interactive calculation needs JavaScript and WebAssembly.
+					<span lang="hi">गणना के लिए JavaScript और WebAssembly चाहिए।</span>
+				</div>
+			</section>
+			<h2>Check the fractions</h2>
+			<p>
+				At 1 s the position is 1.5 cm. At 2 s it is 3.5 cm. Double each reading to work in
+				half-centimetres. With initial velocity <i>v</i> and acceleration <i>a</i> we get
+				<b>2v + a = 3</b> and <b>4v + 4a = 7</b>. Subtract twice the first equation from the second.
+				Now <b>2a = 1</b>. Substituting <b>a = 1/2 cm/s²</b> into the first equation gives
+				<b>v = 5/4 cm/s</b>.
+			</p>
+			<p>
+				The cart moves 1.5, 2 and 2.5 cm in the first three seconds. Its position is
+				<b>6 cm after 3 s</b>. Select <b>Turn around</b>. Why can the same position occur at two
+				different times?
+			</p>
+			<section lang="hi">
+				<h2>भिन्न कैसे निकालें?</h2>
+				<p>
+					1 सेकंड पर स्थिति 1.5 cm और 2 सेकंड पर 3.5 cm है। दोनों संख्याओं को दुगुना करने पर
+					<b>2v + a = 3</b> और <b>4v + 4a = 7</b> मिलते हैं। दूसरे समीकरण से पहले का दुगुना घटाएँ।
+					अब <b>2a = 1</b> है। पहले में <b>a = 1/2 cm/s²</b> रखें तो शुरुआती वेग
+					<b>v = 5/4 cm/s</b> मिलता है।
+				</p>
+				<p>
+					पहले तीन सेकंड में गाड़ी 1.5, 2 और 2.5 cm चलती है। 3 सेकंड पर स्थिति <b>6 cm</b> है। अब
+					“दिशा बदलें” चुनें। दो अलग समय पर स्थिति एक जैसी क्यों है?
+				</p>
+			</section>
+			<footer>
+				Dots mark whole seconds. Axis labels may round. Use the table for exact values.
+				<span lang="hi">सटीक मान के लिए तालिका देखें।</span>
+			</footer>
+		</main>
+		<script type="module">
+			/* lesson script */
+		</script>
+	</body>
+</html>

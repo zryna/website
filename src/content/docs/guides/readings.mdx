@@ -1,0 +1,163 @@
+---
+title: Find velocity and acceleration
+description: Measure a cart twice, recover two exact fractions and check its position at any whole second from 0 to 20. Includes a Hindi lesson and an offline example.
+---
+
+A cart starts at position zero. After one second it is at **1.5 cm**.
+After two seconds it is at **3.5 cm**. If its acceleration is constant,
+where will it be after **three seconds**?
+
+<span lang="hi" id="hindi">
+  नीचे **हिंदी** चुनें या [हल पढ़ें](#हल)।
+</span>
+Enter a position in centimetres and drag the time slider to test a prediction.
+
+<section class="readings-lab">
+  <div id="readings-load" role="status">
+    The interactive calculation needs JavaScript and WebAssembly. You can still follow the worked
+    examples below. <span lang="hi">नीचे हल भी दिया है।</span>
+  </div>
+</section>
+<script type="module" src="/labs/readings/lab.js"></script>
+
+The squares show your measurements. The ring marks the time you selected.
+The graph connects one-second samples and may round axis labels. Open
+**All 21 exact positions** for the fractions, including the two measured times.
+
+<a class="math-download" href="/labs/readings/zryna-readings-v1.zip" download>
+  Download the lesson · ऑफ़लाइन पाठ (ZIP)
+</a>
+
+Extract the ZIP and open **Zryna-Readings/learn.html**. The same Zryna calculation
+runs without a network connection. A current browser with WebAssembly is enough.
+
+## Solve for two unknowns
+
+Write `v` for the initial velocity in cm/s and `a` for the acceleration in cm/s².
+At time `t` the position is `x = vt + at²/2` in centimetres.
+Count half-centimetres by setting `h = 2x`. The equation becomes `2tv + t²a = h`.
+
+| Time | Observed position | Half-centimetres | Equation      |
+| ---: | ----------------: | ---------------: | ------------- |
+|  1 s |            1.5 cm |                3 | `2v + a = 3`  |
+|  2 s |            3.5 cm |                7 | `4v + 4a = 7` |
+
+1. Subtract twice the first equation from the second. This leaves `2a = 1`.
+2. Substitute `a = 1/2` back into the first. Now `2v = 5/2` and `v = 5/4`.
+3. At 1 s the two terms give `5/4 + 1/4 = 3/2` cm. At 2 s they give `5/2 + 1 = 7/2` cm. Both positions match.
+4. At 3 s the position is `15/4 + 9/4 = 6` cm.
+
+[fit.zry](/labs/readings/fit.zry) simulates one second at a time.
+In each second the displacement is the current velocity times one second plus
+half the acceleration times one second squared. Then the velocity changes by
+the acceleration times one second. The first three displacements are 1.5, 2
+and 2.5 cm. They add up to **6 cm**.
+
+## When is one answer possible?
+
+Change the example, then edit just one field. The cart can move in either direction.
+Two different positive times give exactly one pair of coefficients for this model.
+
+| Choose          | What to look for                                                                                                                         |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| **Integers**    | At 2 s the cart is at 6 cm. At 4 s it is at 16 cm. Starting at 2 cm/s and accelerating at 1 cm/s² puts it at 45/2 cm after 5 s.          |
+| **Turn around** | The cart is at −3 cm at both 1 and 3 s. It starts at −4 cm/s and accelerates at 2 cm/s². At 2 s it reaches −4 cm and reverses direction. |
+| **Same time**   | Two different positions at the same instant conflict. Change the second position to match the first. Now many solutions fit.             |
+| **Zero time**   | The reading at 0 s repeats the known starting position. Change it to 1 cm to see why no solution fits.                                   |
+
+The lesson assumes exact measurements, a known origin and constant acceleration
+in one dimension. Times are whole seconds from 0 to 20. Observed positions are
+multiples of 0.5 cm from −1500 to 1500 cm. The prediction can lie outside that interval.
+Two readings cannot establish that a real cart has constant acceleration.
+A third measurement lets you test the prediction.
+
+<h2 id="हल" lang="hi">हिंदी में हल</h2>
+<div lang="hi">
+
+गाड़ी शून्य से चलती है। एक सेकंड पर वह 1.5 cm और दो सेकंड पर 3.5 cm पर है।
+त्वरण स्थिर है। **तीन सेकंड पर गाड़ी कहाँ होगी?**
+
+आधे सेंटीमीटर गिनने के लिए दोनों स्थितियों को 2 से गुणा करें।
+शुरुआती वेग `v` और त्वरण `a` लिखें। तब `2v + a = 3` और `4v + 4a = 7` मिलते हैं।
+
+1. दूसरे समीकरण से पहले का दुगुना घटाएँ। अब `2a = 1` है, यानी `a = 1/2` cm/s²।
+2. यह मान पहले समीकरण में रखें। `2v = 5/2` से `v = 5/4` cm/s मिलता है।
+3. पहले तीन सेकंड में गाड़ी 1.5, 2 और 2.5 cm चलती है। जोड़ने पर उत्तर **6 cm** है।
+
+अपने माप लिखने के लिए `१.५` या `1.5` दोनों चलेंगे। “एक ही समय” चुनें।
+एक ही पल पर दो अलग स्थितियाँ संभव नहीं हैं। दोनों माप एक जैसे कर दें तो
+वे एक ही बात बताते हैं। एक निश्चित उत्तर पाने के लिए शून्य के बाद दो अलग समय पर माप लें।
+
+[जोड़, समीकरण और गति के छह और अभ्यास](/guides/ganit/) भी करके देखें।
+
+</div>
+
+## Run the same calculation offline
+
+In a Bash shell, enter the extracted folder and run the following with Node.js 22.22.1.
+The example reads one request per line and writes one result per line.
+
+```sh
+sha256sum -c SHA256SUMS
+node solve.mjs < requests.jsonl > actual.jsonl
+cmp expected.jsonl actual.jsonl
+echo '{"op":"fit","t1":1,"h1":3,"t2":2,"h2":7,"at":3}' | node solve.mjs
+```
+
+The JSON fields `h1` and `h2` count **half-centimetres**. In this example 3 means
+1.5 cm and 7 means 3.5 cm. The returned position is in **centimetres**.
+Each fraction has a numerator `n` and a positive denominator `d`.
+
+```json
+{
+  "ok": true,
+  "op": "fit",
+  "status": "one",
+  "velocityCmPerSecond": { "n": 5, "d": 4 },
+  "accelerationCmPerSecond2": { "n": 1, "d": 2 },
+  "at": 3,
+  "positionCm": { "n": 6, "d": 1 }
+}
+```
+
+Check `ok` first. Then read `status`. Only `one` returns fractions. With `many`, collect
+an independent reading. With `none`, check the measurements. An invalid request
+returns `ok: false` with an error code. The included README explains the input format.
+
+## Rebuild the example
+
+The program uses the [control-flow module profile](/reference/compiler/next/reference/control-flow-modules-v1/).
+It keeps the arithmetic in range by scaling both fractions before stepping.
+The helper [fraction.zry](/labs/readings/fraction.zry) reduces each result.
+The [browser client](/labs/readings/solver.js) verifies both observations and
+the selected prediction with integer products before showing them.
+
+Use [the checkout instructions](/reference/compiler/next/reference/getting-started/) at compiler
+revision [41c36fef](https://github.com/zryna/zryna/tree/41c36fef08d2b31b828905ea39cecc9861f720e3).
+Create `examples/motion/` there. Copy the two source files from the ZIP into
+that directory and run this in Bash from the compiler root.
+
+```bash
+NODE="$(node -p 'process.execPath')"
+cargo run --locked -p zryna -- build examples/motion/fit.zry \
+  --profile control-flow-v1 --target webassembly --node "$NODE" --name readings-1
+sha256sum .zryna/out/readings-1.build/webassembly/readings-1.wasm
+```
+
+Use a fresh build name if you repeat the command. Compare the result against
+the [published module](/labs/readings/fit-04af0dbb.wasm).
+
+<details>
+  <summary>Verify the source, module and download with SHA-256</summary>
+
+```text
+0eacf5a4d9c9b03882e93d320a97fdedb5ee2bd57e19132dd356a296aee68293  fit.zry
+75bc99c96663f15a98e08dec3c9c4e534496831742cae4ae638fc38a469f72a0  fraction.zry
+04af0dbb8feab981ac73a5117957b867754d864979ab1a45294adb86e761e5ec  fit-04af0dbb.wasm
+9132e2e0d5dcb0171d7120b83dd6ef22d60ca15ce687984103a4c5e04e7a3648  zryna-readings-v1.zip
+```
+
+</details>
+
+If acceleration is known, [start with one reading](/guides/motion/).
+To find every time a cart reaches the same position, [solve the equation](/guides/equations/).

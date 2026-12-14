@@ -1,0 +1,89 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { readBoundedRegular } from '../check-bundle.mjs';
+import { archive } from '../math/archive.mjs';
+
+const root = new URL('../../../', import.meta.url);
+const lab = 'public/labs/readings/';
+export const download = 'labs/readings/zryna-readings-v1.zip';
+const wasm = 'fit-04af0dbb.wasm';
+const sha = (data, encoding = 'hex') => createHash('sha256').update(data).digest(encoding);
+const read = (relative) => readBoundedRegular(fileURLToPath(new URL(relative, root)), 64 * 1024);
+const text = async (path) => (await read(path)).toString('utf8');
+
+async function page(files) {
+	const [template, base, style, controls] = await Promise.all([
+		text('tools/docs/readings/lesson.html'),
+		text('tools/docs/readings/lesson.css'),
+		text('src/styles/readings.css'),
+		text(lab + 'controls.js'),
+	]);
+	const css = base + '\n' + style;
+	const script = [
+		files.get('solver.js').toString('utf8'),
+		controls,
+		'const encoded = ' + JSON.stringify(files.get(wasm).toString('base64')) + ';',
+		"const notice = document.getElementById('readings-load');",
+		'try {',
+		'const solve = await createSolver(() => Uint8Array.from(atob(encoded), c => c.charCodeAt(0)));',
+		"const content = document.createElement('div');",
+		"mountReadings(content, solve, navigator.language.startsWith('hi') ? 'hi' : 'en');",
+		'notice.replaceWith(content);',
+		'} catch {',
+		"notice.textContent = 'Cannot verify the calculation. गणना की जाँच पूरी नहीं हुई।';",
+		'}',
+	].join('\n');
+	assert.doesNotMatch(script, /<\/script/i);
+	assert.doesNotMatch(css, /<\/style/i);
+	let html = template;
+	for (const [pattern, value] of [
+		[/@@STYLE_HASH@@/g, sha(css, 'base64')],
+		[/@@SCRIPT_HASH@@/g, sha(script, 'base64')],
+		[/\s*\/\* lesson styles \*\/\s*/g, css],
+		[/\s*\/\* lesson script \*\/\s*/g, script],
+	]) {
+		assert.equal(html.match(pattern)?.length, 1);
+		html = html.replace(pattern, () => value);
+	}
+	return Buffer.from(html);
+}
+
+export async function filesForDownload() {
+	const paths = [
+		'LICENSE',
+		'NOTICE',
+		lab + 'fit.zry',
+		lab + 'fraction.zry',
+		lab + wasm,
+		lab + 'solver.js',
+		'public/labs/equations/solve.mjs',
+		'tools/docs/readings/README.md',
+		'tools/docs/readings/request.schema.json',
+		'tools/docs/readings/requests.jsonl',
+		'tools/docs/readings/expected.jsonl',
+	];
+	const files = new Map(
+		await Promise.all(paths.map(async (path) => [path.split('/').at(-1), await read(path)])),
+	);
+	assert.equal(files.size, paths.length);
+	files.set('learn.html', await page(files));
+	files.set('package.json', Buffer.from('{"private":true,"type":"module"}\n'));
+	const sums = [...files.keys()]
+		.sort()
+		.map((name) => sha(files.get(name)) + '  ' + name + '\n')
+		.join('');
+	files.set('SHA256SUMS', Buffer.from(sums));
+	return files;
+}
+
+export async function pack() {
+	return archive(await filesForDownload(), 'Zryna-Readings');
+}
+
+if (import.meta.main) {
+	const bytes = await pack();
+	await writeFile(new URL('public/' + download, root), bytes);
+	console.log(sha(bytes) + '  ' + download);
+}

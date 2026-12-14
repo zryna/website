@@ -44,6 +44,12 @@ When updating the contents after publication, use a new versioned filename and u
 the guide links, expected digest, published-content check and tests together. Check the
 extracted `learn.html` offline before publishing.
 
+The [two-reading lesson](src/content/docs/guides/readings.mdx) has its own
+versioned ZIP. Run `node tools/docs/readings/pack.mjs` to pack the shared controls,
+verified module, two Zryna sources and example client. Check its digest and
+`SHA256SUMS`, then open `Zryna-Readings/learn.html` offline. Compare
+`node solve.mjs < requests.jsonl` with `expected.jsonl` before publishing.
+
 ## Production image
 
 ```sh
@@ -90,6 +96,9 @@ lab sources, browser scripts, offline examples and compiled modules with their e
 the cart starts at 2 cm/s and **Between steps** reports no exact hit.
 At `/guides/equations/`, confirm the two roots are 2 and 3. **Cart ride** should
 show 1 and 3 seconds. Copy the request and compare the result with the offline example.
+At `/guides/readings/` the initial velocity is 5/4 cm/s and the acceleration is
+1/2 cm/s². The prediction at 3 s is 6 cm. Switch to Hindi and confirm that the
+measurements persist. Check conflicting and insufficient readings separately.
 
 If deployment fails, keep the last working revision serving traffic. Inspect the build
 and health logs for the failed commit. If a bad revision is live, restore the last

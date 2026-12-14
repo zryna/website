@@ -20,6 +20,21 @@ const PREFIX = '/reference/compiler/next/reference/';
 const TUTORIAL_SOURCE_COMMIT = '841c8aee901782c9f7bf442bfe8eb2fe6b7f6446';
 const GUIDE_CONTENT = new Map([
 	[
+		'/guides/readings/',
+		[
+			'Find velocity and acceleration',
+			'Zryna-Readings/learn.html',
+			'2v + a = 3',
+			'हिंदी में हल',
+			'node solve.mjs',
+			'41c36fef',
+			'0eacf5a4d9c9b03882e93d320a97fdedb5ee2bd57e19132dd356a296aee68293',
+			'75bc99c96663f15a98e08dec3c9c4e534496831742cae4ae638fc38a469f72a0',
+			'04af0dbb8feab981ac73a5117957b867754d864979ab1a45294adb86e761e5ec',
+			'9132e2e0d5dcb0171d7120b83dd6ef22d60ca15ce687984103a4c5e04e7a3648',
+		],
+	],
+	[
 		'/guides/ganit/',
 		[
 			'Zryna में गणित और गति',
@@ -181,8 +196,9 @@ function visibleText(html) {
 }
 
 const mathDownload = 'labs/ganit/zryna-math-v1.zip';
+const readingsDownload = 'labs/readings/zryna-readings-v1.zip';
 
-function checkMathDownload(html) {
+function checkMathDownload(html, path) {
 	const links = [];
 	function visit(node) {
 		if (node.tagName === 'a' && node.attrs.some((a) => a.name === 'download')) {
@@ -191,11 +207,16 @@ function checkMathDownload(html) {
 		for (const child of node.childNodes ?? []) visit(child);
 	}
 	visit(parse(html));
-	assert.deepEqual(links, ['/' + mathDownload], 'expected one offline math download');
+	assert.deepEqual(links, ['/' + path], 'expected one offline math download');
 }
 
 function checkLabNotice(route, html) {
-	const id = route === '/guides/motion/' ? 'lab-status' : 'eq-load';
+	const id = {
+		'/guides/motion/': 'lab-status',
+		'/guides/equations/': 'eq-load',
+		'/guides/readings/': 'readings-load',
+	}[route];
+	assert(id, 'missing lab notice identifier');
 	const notices = [];
 	function visit(node) {
 		if (node.attrs?.some((a) => a.name === 'id' && a.value === id)) notices.push(node);
@@ -231,7 +252,8 @@ export function verifyContent(
 	for (const marker of GUIDE_CONTENT.get(route) ?? []) {
 		assert(text.includes(marker), `${route}: required content missing: ${marker}`);
 	}
-	if (route === '/guides/ganit/') checkMathDownload(html);
+	if (route === '/guides/readings/') checkMathDownload(html, readingsDownload);
+	if (route === '/guides/ganit/') checkMathDownload(html, mathDownload);
 	else if (GUIDE_CONTENT.has(route)) checkLabNotice(route, html);
 	for (const marker of CONTENT.get(route) ?? []) {
 		assert(text.includes(marker), `${route}: required content missing: ${marker}`);
@@ -281,9 +303,16 @@ async function verifyLabAssets(origin) {
 		'labs/equations/request.schema.json',
 		'labs/equations/requests.jsonl',
 		'labs/equations/expected.jsonl',
+		'labs/readings/fit.zry',
+		'labs/readings/fraction.zry',
+		'labs/readings/fit-04af0dbb.wasm',
+		'labs/readings/solver.js',
+		'labs/readings/controls.js',
+		'labs/readings/lab.js',
+		readingsDownload,
 		mathDownload,
 	]) {
-		const maxBytes = asset === mathDownload ? 128 * 1024 : 64 * 1024;
+		const maxBytes = asset.endsWith('.zip') ? 128 * 1024 : 64 * 1024;
 		const expected = await readBoundedRegular(path.join(ROOT, 'public', asset), maxBytes);
 		let bytes;
 		if (origin) {

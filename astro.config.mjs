@@ -19,6 +19,7 @@ export default defineConfig({
 				'./src/styles/custom.css',
 				'./src/styles/motion.css',
 				'./src/styles/equations.css',
+				'./src/styles/readings.css',
 			],
 			head: [
 				{
@@ -73,6 +74,7 @@ export default defineConfig({
 					items: [
 						{ label: 'Getting started', slug: 'guides/getting-started' },
 						{ label: 'Interactive math and motion', slug: 'guides/motion' },
+						{ label: 'Find velocity and acceleration', slug: 'guides/readings' },
 						{ label: 'Find every integer solution', slug: 'guides/equations' },
 						{ label: 'गणित और गति (हिंदी)', slug: 'guides/ganit' },
 						{

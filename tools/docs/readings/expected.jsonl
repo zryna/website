@@ -1,0 +1,11 @@
+{"ok":true,"op":"fit","status":"one","velocityCmPerSecond":{"n":5,"d":4},"accelerationCmPerSecond2":{"n":1,"d":2},"at":3,"positionCm":{"n":6,"d":1}}
+{"ok":true,"op":"fit","status":"one","velocityCmPerSecond":{"n":2,"d":1},"accelerationCmPerSecond2":{"n":1,"d":1},"at":5,"positionCm":{"n":45,"d":2}}
+{"ok":true,"op":"fit","status":"one","velocityCmPerSecond":{"n":-4,"d":1},"accelerationCmPerSecond2":{"n":2,"d":1},"at":2,"positionCm":{"n":-4,"d":1}}
+{"ok":true,"op":"fit","status":"none"}
+{"ok":true,"op":"fit","status":"many"}
+{"ok":true,"op":"fit","status":"none"}
+{"ok":true,"op":"fit","status":"one","velocityCmPerSecond":{"n":3750,"d":1},"accelerationCmPerSecond2":{"n":-4500,"d":1},"at":20,"positionCm":{"n":-825000,"d":1}}
+{"ok":true,"op":"fit","status":"one","velocityCmPerSecond":{"n":107,"d":84},"accelerationCmPerSecond2":{"n":-17,"d":42},"at":9,"positionCm":{"n":-69,"d":14}}
+{"ok":true,"op":"fit","status":"one","velocityCmPerSecond":{"n":107,"d":84},"accelerationCmPerSecond2":{"n":-17,"d":42},"at":9,"positionCm":{"n":-69,"d":14}}
+{"ok":true,"op":"fit","status":"one","velocityCmPerSecond":{"n":0,"d":1},"accelerationCmPerSecond2":{"n":0,"d":1},"at":0,"positionCm":{"n":0,"d":1}}
+{"ok":true,"op":"fit","status":"many"}
