@@ -20,6 +20,17 @@ const PREFIX = '/reference/compiler/next/reference/';
 const TUTORIAL_SOURCE_COMMIT = '841c8aee901782c9f7bf442bfe8eb2fe6b7f6446';
 const GUIDE_CONTENT = new Map([
 	[
+		'/guides/local-tools/',
+		[
+			'Local calculation tools',
+			'स्थानीय गणनाएँ',
+			'node serve.mjs',
+			'zryna_linear',
+			'zryna_fit',
+			'3c809976007fd4afabebc426643d815fcf126e5753c354873fbd9ccbc2e83245',
+		],
+	],
+	[
 		'/guides/compute/',
 		[
 			'Solve for an input',
@@ -211,6 +222,7 @@ function visibleText(html) {
 
 const mathDownload = 'labs/ganit/zryna-math-v1.zip';
 const readingsDownload = 'labs/readings/zryna-readings-v1.zip';
+const toolsDownload = 'labs/compute/zryna-tools-v1.zip';
 const computeDownload = 'labs/compute/zryna-compute-v1.zip';
 
 function checkMathDownload(html, path) {
@@ -271,6 +283,7 @@ export function verifyContent(
 	if (route === '/guides/readings/') checkMathDownload(html, readingsDownload);
 	if (route === '/guides/compute/') checkMathDownload(html, computeDownload);
 	if (route === '/guides/ganit/') checkMathDownload(html, mathDownload);
+	else if (route === '/guides/local-tools/') checkMathDownload(html, toolsDownload);
 	else if (GUIDE_CONTENT.has(route)) checkLabNotice(route, html);
 	for (const marker of CONTENT.get(route) ?? []) {
 		assert(text.includes(marker), `${route}: required content missing: ${marker}`);
@@ -332,6 +345,7 @@ async function verifyLabAssets(origin) {
 		'labs/compute/controls.js',
 		'labs/compute/lab.js',
 		computeDownload,
+		toolsDownload,
 		readingsDownload,
 		mathDownload,
 	]) {

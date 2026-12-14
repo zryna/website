@@ -56,6 +56,12 @@ Verify the printed digest against the guide and published-content check. Extract
 the ZIP, run `sha256sum -c SHA256SUMS` and compare the 32 command results
 with `expected.jsonl`. Check `Zryna-Compute/learn.html` without a network.
 
+The [local tools guide](src/content/docs/guides/local-tools.mdx) reuses those programs
+in an offline MCP stdio example. Run `node tools/docs/local-tools/pack.mjs` and check
+the new digest against both the guide and the content check. Run
+`node --test tests/docs/local-tools.test.mjs` and `pnpm verify`. Keep the two ZIPs
+separate. No service needs to run on the site.
+
 ## Production image
 
 ```sh
@@ -108,6 +114,10 @@ measurements persist. Check conflicting and insufficient readings separately.
 At `/guides/compute/` choose **A false match** and check that −1 fails. Replace
 it with 2147483647 and use the request button. Expect `matches: true`.
 Switch to Hindi, edit a field and confirm that the new answer replaces the old one.
+
+At `/guides/local-tools/` verify the ZIP digest. In the extracted folder run
+`node serve.mjs < requests.jsonl > received.jsonl` and `cmp expected.jsonl received.jsonl`
+in Bash. In `demo.jsonl` check for two guesses and a position of 6 cm.
 
 If deployment fails, keep the last working revision serving traffic. Inspect the build
 and health logs for the failed commit. If a bad revision is live, restore the last

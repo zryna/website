@@ -16,6 +16,9 @@ with a versioned starter workspace.
 For mixed batches, [get one offline client with all eight calculations](/guides/compute/).
 [पूर्णांक का सही उत्तर हिंदी में जाँचें](/guides/compute/#hindi)।
 
+To connect an MCP client, [try eight local tools](/guides/local-tools/).
+[गणना के लिए MCP का इस्तेमाल करें](/guides/local-tools/#hindi)।
+
 For installation, runnable examples, expected results, and common errors, follow
 [Run your first Zryna programs](/reference/compiler/next/reference/getting-started/).
 That compiler-owned walkthrough explains the exact toolchain, M1/M2 profile selection,

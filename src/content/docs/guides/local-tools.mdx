@@ -1,0 +1,172 @@
+---
+title: Local calculation tools
+description: Check a missing number and predict a cart's position with eight Zryna calculations. Try the examples in English or Hindi, then use them in a local MCP client.
+---
+
+What number makes **2 + x = 4**? Can you check a wrong guess without changing
+the answer? Try three records in a terminal. Then connect the same programs to
+a client that speaks the Model Context Protocol (MCP).
+
+<span lang="hi">
+  [स्थानीय गणनाएँ हिंदी में सीखें](#hindi) · [ब्राउज़र में हल करें](/guides/compute/#hindi)
+</span>
+
+<a class="math-download" href="/labs/compute/zryna-tools-v1.zip" download>
+  Download local tools · स्थानीय गणनाएँ डाउनलोड करें (ZIP)
+</a>
+
+You need Node.js 22.22.1 or 24.20.x. The ZIP includes the [eight calculations](/guides/compute/),
+their Zryna source, four compiled WebAssembly modules and a small program to pass
+questions and answers over standard streams. No installation, account or network
+connection is needed after you have Node and the ZIP.
+
+## Try three questions
+
+Verify the download before opening it. In Bash use `sha256sum zryna-tools-v1.zip`.
+In PowerShell use `Get-FileHash -Algorithm SHA256 .\zryna-tools-v1.zip`.
+The SHA-256 should match this value.
+
+```text
+3c809976007fd4afabebc426643d815fcf126e5753c354873fbd9ccbc2e83245
+```
+
+Extract the archive into a new folder. From **Zryna-Tools** run this in Bash.
+
+```sh
+sha256sum -c SHA256SUMS
+node serve.mjs < demo.jsonl
+```
+
+In PowerShell use `Get-Content -LiteralPath .\demo.jsonl | node .\serve.mjs`.
+Read `result.structuredContent` on each of the three lines.
+
+1. For `x + 2 = 4`, subtract 2 from 4. The first request supplies 2 as its guess.
+   The reply has `value: 2` and `matches: true`.
+2. For `3 × x + 2 = 8`, the guess is 1. That would give 5. The reply keeps the
+   correct `value: 2` and returns `matches: false`.
+3. A cart starts at the origin with constant acceleration. Its measured positions are
+   1.5 cm at one second and 3.5 cm at two seconds. Enter 3 and 7 **half-centimetres**.
+   The [two readings](/guides/readings/) give a starting velocity of 5/4 cm/s and
+   an acceleration of 1/2 cm/s². At three seconds, the position is **6 cm**.
+
+## Ask a client
+
+Choose a client with local **stdio** support. Set its command to the full path
+of your trusted Node executable. Add the full path to `serve.mjs` as its only
+argument. Keep all the files together. For example, if your client accepts a
+command and an argument list, replace both paths below with your own.
+
+```json
+{
+  "command": "/usr/bin/node",
+  "args": ["/home/reader/Zryna-Tools/serve.mjs"]
+}
+```
+
+Review the operations and inputs before allowing a call. Only the local process
+runs these calculations. Your client may separately share a conversation or
+tool results. Keep credentials and private files out of the examples.
+
+Use `tools/list` to read the input and output schemas. Pick **zryna_linear**.
+For `tools/call`, supply this object as the tool's `arguments`.
+
+```json
+{ "a": 1, "b": 2, "c": 4, "x": 2 }
+```
+
+Look first for a JSON-RPC `error`. Next check `result.isError`. If it is true,
+read the correction in `result.content`. Otherwise use `result.structuredContent`.
+
+```json
+{ "ok": true, "op": "linear", "status": "one", "value": 2, "matches": true }
+```
+
+Try `a = 3`, `b = 2` and `c = 9`. Seven cannot be divided equally among
+three whole-number inputs, so `status` is `none`. The request succeeded.
+Only `one` provides a linear value. With `all` every input works. With
+`outside` the exact answer lies beyond the signed range.
+
+For **zryna_fit** pass the following arguments. A fraction uses `n` for the numerator
+and `d` for the positive denominator. Look for `positionCm` with `n = 6` and `d = 1`.
+
+```json
+{ "t1": 1, "h1": 3, "t2": 2, "h2": 7, "at": 3 }
+```
+
+Change the second observation to `t2 = 1` and `h2 = 3`. The same measurement
+twice gives `many`. Change `h2` to 7 at that same time and the readings conflict,
+so you get `none`. Neither case supplies a prediction.
+
+<h2 id="hindi" lang="hi">
+  स्थानीय गणनाएँ
+</h2>
+
+<div lang="hi">
+
+**पहले उदाहरण चलाएँ।** ऊपर दिए गए ZIP का SHA-256 मिलाएँ और इसे नए फ़ोल्डर
+में निकालें। Node.js 22.22.1 या 24.20.x के साथ `Zryna-Tools` में Bash खोलें।
+इंटरनेट के बिना भी ये तीनों उदाहरण चलेंगे।
+
+```sh
+node serve.mjs < demo.jsonl
+```
+
+PowerShell में `Get-Content -LiteralPath .\demo.jsonl | node .\serve.mjs` चलाएँ।
+हर पंक्ति में `result.structuredContent` देखें।
+
+1. **खाली जगह भरें।** `2 + x = 4` में 4 से 2 घटाइए। `x = 2` मिला।
+   जाँचने पर `2 + 2 = 4`, इसलिए `matches` सही है।
+2. **गलत अनुमान पहचानें।** `3 × x + 2 = 8` में 1 रखने पर 5 आएगा।
+   `matches` का मान `false` है, पर सही उत्तर `value` में 2 ही है।
+3. **अगली स्थिति निकालें।** गाड़ी की शुरुआत शून्य से हुई और त्वरण एक समान है।
+   पहले सेकंड पर स्थिति 1.5 सेमी और दूसरे पर 3.5 सेमी है। आधे सेंटीमीटर की
+   इकाई में ये 3 और 7 हैं। `zryna_fit` में ऊपर वाले पाँच मान भेजें।
+   [दो मापों का हल](/guides/readings/#hindi) शुरुआती वेग 5/4 सेमी/सेकंड और
+   त्वरण 1/2 सेमी/सेकंड² देता है। तीसरे सेकंड पर स्थिति `6/1` यानी **6 सेमी** है।
+
+**अपना सवाल पूछें।** MCP क्लाइंट में `stdio` चुनें। कमांड में अपने Node का पूरा
+रास्ता डालें और अलग तर्क में `serve.mjs` का पूरा रास्ता दें। `tools/list` में
+`zryna_linear` चुनें। `a = 1`, `b = 2`, `c = 4` और अपना अनुमान `x` भेजें।
+गलती मिले तो पहले इनपुट ठीक करें। `none` का अर्थ कोई हल नहीं है और `many`
+का अर्थ है कि और माप चाहिए। निजी जानकारी भेजने से पहले क्लाइंट की सेटिंग देखें।
+
+</div>
+
+## Choose a calculation
+
+Use plain decimal integers. A signed input runs from −2147483648 to 2147483647.
+Read the schema for required fields. For polynomial inputs use −1000 through 1000
+except for the signed target. An interval includes both ends.
+
+| Tool             | Inputs                              | Result                                                                                              |
+| ---------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `zryna_linear`   | Signed a, b, c and optional guess x | Solve `a × x + b = c` exactly. Read `status` first.                                                 |
+| `zryna_addend`   | Signed known and total              | Read `values[0]` and `wrapped` for a signed 32-bit sum. Use linear with a = 1 for exact arithmetic. |
+| `zryna_evaluate` | a, b, c, x                          | `value` is the polynomial `a × x² + b × x + c`.                                                     |
+| `zryna_roots`    | a, b, c, target, low, high          | All matching inputs in the range, as `values` or an `interval`. Require low ≤ high.                 |
+| `zryna_position` | initial, acceleration, seconds      | Divide `value` by 2 to get centimetres.                                                             |
+| `zryna_velocity` | targetHalfCm, acceleration, seconds | Matching initial velocities in cm/s as `values` or an `interval`.                                   |
+| `zryna_time`     | initial, acceleration, targetHalfCm | Matching whole seconds as `values` or an `interval`.                                                |
+| `zryna_fit`      | t1, h1, t2, h2, at                  | Exact fractions for velocity, acceleration and position when `status` is `one`.                     |
+
+The motion examples start at zero with constant acceleration. Use initial velocity
+from −100 to 100 cm/s, acceleration from −10 to 10 cm/s² and 0 to 60 whole seconds.
+`targetHalfCm` is a signed input. For the fit use times from 0 to 20 seconds and
+readings from −3000 to 3000 half-centimetres.
+
+## Check all 32 answers
+
+From the extracted folder run these commands in Bash. A successful `cmp` prints nothing.
+
+```sh
+node serve.mjs < requests.jsonl > received.jsonl
+cmp expected.jsonl received.jsonl
+```
+
+The files contain complete JSON-RPC messages, one per UTF-8 line.
+[2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning)
+uses metadata on each request. The older
+[2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle)
+and [2025-06-18](https://modelcontextprotocol.io/specification/2025-06-18/basic/lifecycle)
+clients start with a handshake. See the bundled README for limits and recovery.
+The process only offers these eight calculations. It closes when its input ends.
