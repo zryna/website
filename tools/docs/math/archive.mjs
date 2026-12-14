@@ -4,7 +4,7 @@ import { crc32 } from 'node:zlib';
 // One small, reproducible ZIP32 download. Stored entries keep the bytes identical across hosts.
 // Only the reviewed, flat file names from pack.mjs may be placed under this directory.
 export function archive(files, folder = 'Zryna-Math') {
-	assert(['Zryna-Math', 'Zryna-Readings', 'Zryna-Compute'].includes(folder));
+	assert(['Zryna-Math', 'Zryna-Readings', 'Zryna-Compute', 'Zryna-Tools'].includes(folder));
 	assert(files.size > 0 && files.size <= 24);
 	const body = [],
 		index = [];
