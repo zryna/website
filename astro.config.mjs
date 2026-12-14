@@ -21,6 +21,7 @@ export default defineConfig({
 				'./src/styles/equations.css',
 				'./src/styles/readings.css',
 				'./src/styles/systems.css',
+				'./src/styles/projects.css',
 				'./src/styles/compute.css',
 			],
 			head: [
@@ -75,6 +76,7 @@ export default defineConfig({
 					label: 'Learn',
 					items: [
 						{ label: 'Getting started', slug: 'guides/getting-started' },
+						{ label: 'Write and run Zryna', slug: 'guides/projects' },
 						{ label: 'Interactive math and motion', slug: 'guides/motion' },
 						{ label: 'Solve for an input', slug: 'guides/compute' },
 						{ label: 'Solve two equations', slug: 'guides/systems' },

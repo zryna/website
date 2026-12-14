@@ -1,0 +1,33 @@
+// Both values are nonnegative and step is positive. Double only while the chunk fits.
+export function split(value: i32, step: i32, wantRemainder: bool): i32 {
+  if (step <= 0) {
+    return 0;
+  }
+  let left: i32 = value;
+  let groups: i32 = 0;
+  while (left >= step) {
+    let chunk: i32 = step;
+    let count: i32 = 1;
+    while (chunk <= left - chunk) {
+      chunk = chunk + chunk;
+      count = count + count;
+    }
+    left = left - chunk;
+    groups = groups + count;
+  }
+  if (wantRemainder) {
+    return left;
+  }
+  return groups;
+}
+
+export function gcd(a: i32, b: i32): i32 {
+  let x: i32 = a;
+  let y: i32 = b;
+  while (y > 0) {
+    const remainder: i32 = split(x, y, true);
+    x = y;
+    y = remainder;
+  }
+  return x;
+}

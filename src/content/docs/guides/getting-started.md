@@ -6,6 +6,10 @@ description: Understand what the current Zryna foundation can do and where the p
 Zryna is being built as a strict, JavaScript-friendly language with three direct output paths:
 JavaScript, WebAssembly, and native code. It is not ready for production use yet.
 
+[Write your first program with the 0.2.3 Developer Preview](/guides/projects/).
+Export a small project or use two ready-to-run examples with 70 checked cases.
+[अपना कोड लिखें और कंप्यूटर पर चलाएँ](/guides/projects/#hindi)।
+
 [Try a calculation in your browser](/guides/motion/). Find a missing number, then
 work out the starting velocity that gets a cart to its destination. This runs a
 fixed program compiled from Zryna. You can also [follow eight lessons](/tutorial/)

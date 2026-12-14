@@ -1,0 +1,28 @@
+function valid(n: i32): bool {
+  if (n < -32767) {
+    return false;
+  }
+  return n <= 32767;
+}
+
+export function validRow(a: i32, b: i32, c: i32): bool {
+  if (valid(a) === false) {
+    return false;
+  }
+  if (valid(b) === false) {
+    return false;
+  }
+  return valid(c);
+}
+
+export function constantRow(a: i32, b: i32): bool {
+  if (a !== 0) {
+    return false;
+  }
+  return b === 0;
+}
+
+// Keep the products and their difference inside i32 by checking both rows first.
+export function determinant(a: i32, b: i32, d: i32, e: i32): i32 {
+  return a * e - b * d;
+}

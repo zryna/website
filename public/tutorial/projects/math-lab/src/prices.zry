@@ -1,0 +1,18 @@
+// Prices are 20 per notebook and 10 per pen. Use counts from 0 to 100.
+export function total(notebooks: i32, pens: i32): i32 {
+  if (notebooks < 0) {
+    return -1;
+  }
+  if (notebooks > 100) {
+    return -1;
+  }
+  if (pens < 0) {
+    return -1;
+  }
+  if (pens > 100) {
+    return -1;
+  }
+  const paper: i32 = 20 * notebooks;
+  const ink: i32 = 10 * pens;
+  return paper + ink;
+}

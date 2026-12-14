@@ -1,0 +1,34 @@
+:root {
+	color-scheme: light dark;
+}
+body {
+	margin: 0;
+	background: light-dark(#eef4f7, #09121b);
+	color: light-dark(#183343, #e2f1f9);
+	font:
+		1rem/1.55 system-ui,
+		sans-serif;
+}
+main {
+	max-width: 44rem;
+	margin: 0 auto;
+	padding: clamp(0.45rem, 2vw, 1.35rem);
+}
+header {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 0.85rem;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.4rem 0.25rem 1rem;
+	font-size: 0.92rem;
+}
+header span:first-child {
+	font-size: 1.4rem;
+	font-weight: 750;
+	letter-spacing: -0.04em;
+}
+footer {
+	margin: 1rem 0.25rem;
+	font-size: 0.92rem;
+}

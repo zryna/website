@@ -1,0 +1,31 @@
+import { answer, difference } from "./difference.zry";
+import { grouped } from "./grouped.zry";
+
+export function solve(a: i32, b: i32, c: i32, wantStatus: bool): i32 {
+  if (a === 0) {
+    if (b === c) {
+      return answer(2, 0, wantStatus);
+    }
+    return 0;
+  }
+  if (a === 1) {
+    return difference(c, b, wantStatus);
+  }
+  if (a === -1) {
+    return difference(b, c, wantStatus);
+  }
+
+  let low: i32 = b;
+  let high: i32 = c;
+  if (c < b) {
+    low = c;
+    high = b;
+  }
+  let step: i32 = a;
+  if (a > 0) {
+    step = -a;
+  }
+  const falling: bool = c < b;
+  const negative: bool = a < 0;
+  return grouped(low, high, step, falling !== negative, wantStatus);
+}

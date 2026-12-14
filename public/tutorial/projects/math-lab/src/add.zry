@@ -1,0 +1,8 @@
+// With i32 wrapping. For an exact integer solution see linear.zry.
+export function missingAddend(known: i32, total: i32): i32 {
+  return total - known;
+}
+
+export function sumMatches(known: i32, candidate: i32, total: i32): bool {
+  return known + candidate === total;
+}

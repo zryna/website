@@ -1,0 +1,27 @@
+import { fitStatus } from "./reading.zry";
+import { reducedPart } from "./fraction.zry";
+
+export function scale(t1: i32, t2: i32): i32 {
+  const gap: i32 = t2 - t1;
+  return 2 * t1 * t2 * gap;
+}
+
+export function scaledVelocity(t1: i32, h1: i32, t2: i32, h2: i32): i32 {
+  return h1 * t2 * t2 - h2 * t1 * t1;
+}
+
+export function scaledAcceleration(t1: i32, h1: i32, t2: i32, h2: i32): i32 {
+  const change: i32 = t1 * h2 - t2 * h1;
+  return 2 * change;
+}
+
+export function coefficient(t1: i32, h1: i32, t2: i32, h2: i32, velocity: bool, top: bool): i32 {
+  if (fitStatus(t1, h1, t2, h2) !== 1) {
+    return 0;
+  }
+  const d: i32 = scale(t1, t2);
+  if (velocity) {
+    return reducedPart(scaledVelocity(t1, h1, t2, h2), d, top);
+  }
+  return reducedPart(scaledAcceleration(t1, h1, t2, h2), d, top);
+}

@@ -1,0 +1,38 @@
+export function validModel(acceleration: i32, seconds: i32): bool {
+  if (acceleration < -10) {
+    return false;
+  }
+  if (acceleration > 10) {
+    return false;
+  }
+  if (seconds < 0) {
+    return false;
+  }
+  return seconds <= 60;
+}
+
+function integrate(initial: i32, acceleration: i32, seconds: i32): i32 {
+  let velocity: i32 = initial;
+  let twicePosition: i32 = 0;
+  let elapsed: i32 = 0;
+  while (elapsed < seconds) {
+    twicePosition = twicePosition + 2 * velocity + acceleration;
+    velocity = velocity + acceleration;
+    elapsed = elapsed + 1;
+  }
+  return twicePosition;
+}
+
+// Positions count half-centimetres. 48001 means bad input.
+export function halfCentimeters(initial: i32, acceleration: i32, seconds: i32): i32 {
+  if (initial < -100) {
+    return 48001;
+  }
+  if (initial > 100) {
+    return 48001;
+  }
+  if (validModel(acceleration, seconds)) {
+    return integrate(initial, acceleration, seconds);
+  }
+  return 48001;
+}

@@ -1,0 +1,22 @@
+export function answer(code: i32, value: i32, wantStatus: bool): i32 {
+  if (wantStatus) {
+    return code;
+  }
+  return value;
+}
+
+// Check for signed overflow before subtracting, including the case a = -1.
+export function difference(left: i32, right: i32, wantStatus: bool): i32 {
+  if (right > 0) {
+    const minimum: i32 = -2147483647 - 1;
+    if (left < minimum + right) {
+      return answer(3, 0, wantStatus);
+    }
+  }
+  if (right < 0) {
+    if (left > 2147483647 + right) {
+      return answer(3, 0, wantStatus);
+    }
+  }
+  return answer(1, left - right, wantStatus);
+}

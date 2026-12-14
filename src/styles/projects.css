@@ -1,0 +1,192 @@
+.project-lab {
+	--zp-ink: var(--sl-color-white, light-dark(#101f2d, #f1f9ff));
+	--zp-muted: var(--sl-color-gray-2, light-dark(#45586b, #bdcede));
+	--zp-back: var(--sl-color-black, light-dark(#fff, #0e1620));
+	--zp-border: var(--sl-color-gray-5, light-dark(#d6dee4, #334453));
+	--zp-help: var(--sl-color-gray-6, light-dark(#f2f6f9, #152330));
+	--zp-accent: light-dark(#006b56, #70f4ce);
+	container-type: inline-size;
+	color: var(--zp-ink);
+	background: var(--zp-back);
+	border: 1px solid var(--zp-border);
+	border-radius: 1.1rem;
+	padding: clamp(0.65rem, 3vw, 1.4rem);
+	line-height: 1.55;
+}
+.project-lab * {
+	box-sizing: border-box;
+	margin: 0;
+	min-width: 0;
+}
+.project-lab [hidden] {
+	display: none !important;
+}
+.project-lab :is(.zp-title, .zp-actions, .zp-meta) {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 0.55rem;
+}
+.project-lab .zp-title strong {
+	font-size: 1.19rem;
+	line-height: 1.3;
+	flex: 1 1 11rem;
+	letter-spacing: -0.015em;
+}
+.project-lab .zp-hint {
+	margin-top: 0.6rem;
+}
+.project-lab :is(button, .zp-download) {
+	cursor: pointer;
+	background: transparent;
+	color: var(--zp-ink);
+	font: inherit;
+	font-size: 0.94rem;
+	font-weight: 600;
+	line-height: 1.4;
+	padding: 0.61rem 0.85rem;
+	border: 1px solid var(--zp-muted);
+	border-radius: 0.6rem;
+	text-decoration: none;
+	text-align: center;
+}
+.project-lab button:hover:not(:disabled) {
+	background: var(--zp-help);
+	border-color: var(--zp-accent);
+}
+.project-lab .zp-file {
+	overflow: hidden;
+	margin-block: 1rem;
+	border-radius: 0.75rem;
+	background: #102236;
+	color: #eaf6fd;
+	border: 1px solid #465b70;
+}
+.project-lab .zp-file .zp-meta {
+	background: #1a344d;
+	padding: 0.7rem 1rem;
+	font-variant-numeric: tabular-nums;
+	font-size: 0.91rem;
+}
+.project-lab .zp-file label {
+	color: #93f3d9;
+	font-weight: 600;
+}
+.project-lab textarea {
+	display: block;
+	resize: vertical;
+	width: 100%;
+	min-height: 9rem;
+	padding: 0.85rem 1rem;
+	background: transparent;
+	color: inherit;
+	caret-color: #9effde;
+	border: none;
+	font:
+		1rem/1.56 ui-monospace,
+		Consolas,
+		monospace;
+	overflow-wrap: anywhere;
+	tab-size: 2;
+}
+.project-lab .zp-actions {
+	justify-content: flex-start;
+}
+.project-lab .zp-download {
+	background: var(--zp-accent);
+	border-color: var(--zp-accent);
+	color: var(--zp-back);
+}
+.project-lab .zp-download[href]:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.17rem;
+}
+.project-lab :is(button:disabled, [aria-disabled='true']) {
+	cursor: default;
+	color: var(--zp-muted);
+	background: var(--zp-help);
+	border-color: var(--zp-border);
+}
+.project-lab :is(button, a, summary):focus-visible {
+	outline: 3px solid var(--zp-accent);
+	outline-offset: 3px;
+}
+.project-lab textarea:focus {
+	outline: 2px solid #93f3d9;
+	outline-offset: -3px;
+}
+.project-lab .zp-status:not(:empty) {
+	font-weight: 600;
+	color: light-dark(#a32310, #ffab95);
+	margin-top: 0.6rem;
+}
+.project-lab .zp-quiet,
+.project-lab .zp-fingerprint {
+	margin-top: 0.7rem;
+	font-size: 0.925rem;
+	color: var(--zp-muted);
+}
+.project-lab .zp-fingerprint {
+	padding: 0;
+	border: 0;
+}
+.project-lab summary {
+	cursor: pointer;
+	color: var(--zp-accent);
+	font-size: 0.94rem;
+}
+.project-lab .zp-run {
+	display: block;
+	margin-top: 1rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--zp-border);
+	font-size: 1.12rem;
+}
+.project-lab .zp-step {
+	padding: 0.65rem 0.9rem 0.95rem;
+	margin-top: 0.85rem;
+	background: var(--zp-help);
+	border: 1px solid var(--zp-border);
+	border-radius: 0.75rem;
+}
+.project-lab .zp-step .zp-meta {
+	color: var(--zp-muted);
+	font-size: 0.94rem;
+	font-weight: 600;
+}
+.project-lab .zp-step button {
+	padding: 0.45rem 0.8rem;
+}
+.project-lab code {
+	display: block;
+	margin-top: 0.5rem;
+	color: var(--zp-ink);
+	font:
+		0.92rem/1.55 ui-monospace,
+		Consolas,
+		monospace;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	background: transparent;
+	padding: 0;
+	border: 0;
+}
+.project-lab .zp-step code span {
+	white-space: nowrap;
+}
+@container (max-width: 25rem) {
+	.project-lab :is(.zp-actions button, .zp-download) {
+		width: 100%;
+	}
+	.project-lab .zp-file .zp-meta {
+		font-size: 0.85rem;
+		padding-inline: 0.6rem;
+	}
+	.project-lab textarea {
+		padding-inline: 0.6rem;
+	}
+	.project-lab .zp-step {
+		padding-inline: 0.65rem;
+	}
+}

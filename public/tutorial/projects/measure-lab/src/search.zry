@@ -1,0 +1,27 @@
+import { validModel, halfCentimeters } from "./ride.zry";
+
+// 101 unreachable, 102 invalid input, 103 any allowed velocity.
+export function initialVelocity(targetHalfCm: i32, acceleration: i32, seconds: i32): i32 {
+  if (validModel(acceleration, seconds) === false) {
+    return 102;
+  }
+  if (seconds === 0) {
+    if (targetHalfCm === 0) {
+      return 103;
+    }
+    return 101;
+  }
+
+  let candidate: i32 = -100;
+  while (candidate <= 100) {
+    const position: i32 = halfCentimeters(candidate, acceleration, seconds);
+    if (position === targetHalfCm) {
+      return candidate;
+    }
+    if (position > targetHalfCm) {
+      return 101;
+    }
+    candidate = candidate + 1;
+  }
+  return 101;
+}

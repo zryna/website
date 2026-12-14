@@ -1,0 +1,30 @@
+import { fitStatus, validTime } from "./reading.zry";
+import { reducedPart } from "./fraction.zry";
+import { scale, scaledVelocity, scaledAcceleration } from "./scale.zry";
+
+function prediction(t1: i32, h1: i32, t2: i32, h2: i32, seconds: i32, top: bool): i32 {
+  if (fitStatus(t1, h1, t2, h2) !== 1) {
+    return 0;
+  }
+  if (validTime(seconds) === false) {
+    return 0;
+  }
+  let v: i32 = scaledVelocity(t1, h1, t2, h2);
+  const a: i32 = scaledAcceleration(t1, h1, t2, h2);
+  let position: i32 = 0;
+  let elapsed: i32 = 0;
+  while (elapsed < seconds) {
+    position = position + 2 * v + a;
+    v = v + a;
+    elapsed = elapsed + 1;
+  }
+  return reducedPart(position, 2 * scale(t1, t2), top);
+}
+
+export function positionNumerator(t1: i32, h1: i32, t2: i32, h2: i32, seconds: i32): i32 {
+  return prediction(t1, h1, t2, h2, seconds, true);
+}
+
+export function positionDenominator(t1: i32, h1: i32, t2: i32, h2: i32, seconds: i32): i32 {
+  return prediction(t1, h1, t2, h2, seconds, false);
+}

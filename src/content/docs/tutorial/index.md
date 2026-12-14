@@ -7,6 +7,9 @@ This tutorial is a guided path through the published [Zryna 0.2.1 prerelease](ht
 
 > **Release anchor:** Zryna `0.2.1`, source commit [`841c8aee901782c9f7bf442bfe8eb2fe6b7f6446`](https://github.com/zryna/zryna/tree/841c8aee901782c9f7bf442bfe8eb2fe6b7f6446). This is a Developer Preview, not a production-ready or stable release.
 
+Already using **0.2.3**? [Write a program and run two complete projects](/guides/projects/).
+[हिंदी में सीखें](/guides/projects/#hindi)। Keep that download separate from the 0.2.1 workspace below.
+
 ## What you will build
 
 Work through the lessons in order:
