@@ -1,0 +1,154 @@
+---
+title: Solve for an input
+description: Work backwards from a target, check a guess using exact integers and run eight Zryna calculations from one offline download. Includes Hindi.
+---
+
+Two counters are on the table. The rest are in a box. There are **four** in all.
+How many are in the box? Enter a guess for **x**. Then try **Three equal bags**.
+
+<span lang="hi" id="hindi">
+  नीचे **हिंदी** चुनें या [हिंदी में हल पढ़ें](#हल)।
+</span>
+
+<section class="compute-lab">
+  <div id="compute-load" role="status">
+    The controls need JavaScript and WebAssembly. The worked examples below also explain the
+    answers.
+    <span lang="hi">नीचे हिंदी में हल भी दिया है।</span>
+  </div>
+</section>
+<script type="module" src="/labs/compute/lab.js"></script>
+
+<a class="math-download" href="/labs/compute/zryna-compute-v1.zip" download>
+  Get all eight calculations · आठों अभ्यास डाउनलोड करें (ZIP)
+</a>
+
+Extract the folder and open **Zryna-Compute/learn.html**. The page works offline.
+The ZIP also includes a command, a request schema and all five Zryna source files.
+
+## Work backwards, then check
+
+With one box, `x + 2 = 4`. Subtract 2 from both sides. Now `x = 2`.
+Replace x in the original sum to check that **2 + 2 = 4**.
+
+Now take eight counters. Leave two on the table and split the rest equally among three bags.
+If `x` is the number in each bag, `3 × x + 2 = 8`.
+
+1. Undo the addition. The bags hold `8 − 2 = 6` counters in all.
+2. Divide by the number of bags. Each holds `6 ÷ 3 = 2`.
+3. Put your answer back. `3 × 2 + 2 = 8`. Try `x = 1` instead. You get 5.
+
+Change the target to 9. Seven counters cannot be split into three equal
+bags without a remainder. The program reports `none`. Rounding would give
+an answer that fails the original equation.
+
+## What the result means
+
+The fixed equation is `a × x + b = c`. Each input must be an integer from
+−2147483648 to 2147483647. You can leave out x. If supplied, `matches` says
+whether that specific x makes the equality true.
+
+| Status    | Example              | Meaning                                         |
+| --------- | -------------------- | ----------------------------------------------- |
+| `one`     | `3 × x + 2 = 8`      | Read `value`. Here it is 2.                     |
+| `none`    | `0 × x + 4 = 8`      | No integer can work.                            |
+| `all`     | `0 × x + 4 = 4`      | Every allowed input works.                      |
+| `outside` | `x − 1 = 2147483647` | The integer 2147483648 exceeds the input range. |
+
+Select **A false match**. The target is 2147483646 and the equation is
+`2 × x − 2147483648 = 2147483646`. Putting in −1 gives −2147483650.
+The gap is exactly 4294967296, so both numbers have the same low 32 bits.
+The check rejects −1. Undoing the subtraction gives `2 × x = 4294967294`,
+so **x = 2147483647**. Enter that number to confirm the match.
+
+The [Zryna source](/labs/compute/linear.zry) splits a large difference into
+two parts, divides in groups and combines the remainders. That keeps
+intermediate values in range. The [client](/labs/compute/engine.js) checks
+the returned answer using independent integer arithmetic.
+
+<h2 id="हल" lang="hi">हिंदी में हल</h2>
+<div lang="hi">
+
+**मेज़ पर दो गोटियाँ हैं। बाकी डिब्बे में हैं। कुल चार हैं। डिब्बे में कितनी हैं?**
+कुल चार में से दो घटाएँ। अब `x = 4 − 2 = 2`। जाँचने के लिए दोनों संख्याएँ जोड़ें।
+`2 + 2 = 4` सही है।
+
+**तीन बराबर थैले** चुनें। कुल आठ गोटियाँ हैं। दो मेज़ पर हैं और बाकी तीन थैलों में
+बराबर बँटी हैं। हर थैले में कितनी हैं?
+
+1. आठ में से दो घटाएँ। थैलों में कुल छह गोटियाँ हैं।
+2. छह को तीन से भाग दें। हर थैले में **दो** गोटियाँ हैं।
+3. x में `२` लिखें। `3 × 2 + 2 = 8` मिलता है। अब `१` लिखें। परिणाम 5 आता है।
+
+लक्ष्य 9 कर दें। सात गोटियाँ तीन थैलों में बराबर नहीं बँटतीं। इसलिए कोई पूर्णांक हल
+नहीं है। **भ्रामक उत्तर** में −1 डालने पर लक्ष्य से 4294967296 कम मिलता है।
+केवल आखिरी 32 बिट देखने पर यह गलती छिप जाती है। अब `2147483647` डालकर जाँचें।
+
+पहले चार खानों में देवनागरी अंक लिख सकते हैं। **इन्हीं संख्याओं से JSON बनाएँ**
+दबाने पर एक पंक्ति का अनुरोध बनेगा। उसमें 0 से 9 वाले अंक ही लिखें।
+**दो माप** चुनें तो 1 और 2 सेकंड की स्थिति से 3 सेकंड पर गाड़ी की स्थिति मिलेगी।
+[गाड़ी का पूरा हल देखें](/guides/readings/#hindi)।
+
+</div>
+
+## Send a request
+
+The JSON panel follows the four fields until you edit its request or select another
+operation. To return to the equation, choose **Use these numbers in JSON**.
+Use the second menu to load an example. Edit its line and choose **Run request**.
+The command in the ZIP accepts the same records. In the extracted directory,
+use Node.js 22.22.1 or 24.20.x with Bash.
+
+```sh
+echo '{"op":"linear","a":3,"b":2,"c":8,"x":1}' | node solve.mjs
+```
+
+```json
+{ "ok": true, "op": "linear", "status": "one", "value": 2, "matches": false }
+```
+
+The equation has one solution, but your guess was wrong. A malformed request
+returns `ok: false`. Keep those cases separate when handling a batch.
+
+| Operation  | Question                                                                        |
+| ---------- | ------------------------------------------------------------------------------- |
+| `linear`   | What exact signed input produces the target?                                    |
+| `addend`   | Which signed term completes [a wrapping sum](/guides/motion/)? Check `wrapped`. |
+| `evaluate` | What does a quadratic give at this x?                                           |
+| `roots`    | Which integers in the interval [reach the target](/guides/equations/)?          |
+| `position` | Where is the cart after this many seconds, in half-centimetres?                 |
+| `velocity` | Which starting velocities reach this position at the given time?                |
+| `time`     | At which whole seconds is the cart here?                                        |
+| `fit`      | Which starting velocity and acceleration fit [two readings](/guides/readings/)? |
+
+For motion the cart starts at zero and accelerates at a constant rate.
+In `fit` use half-centimetres for measurements, so 1.5 cm becomes 3.
+Read the output fractions as `n / d`. The predicted position is in centimetres.
+
+```sh
+sha256sum -c SHA256SUMS
+node solve.mjs < requests.jsonl > actual.jsonl
+cmp expected.jsonl actual.jsonl
+```
+
+A successful comparison prints nothing. The 32 examples use one object per
+line, up to 512 ASCII bytes each. Keep keys unique, omit escapes and use plain
+decimal integers. See `README.md` for limits and exit codes.
+
+## Reproduce the calculation
+
+The ZIP includes rebuild commands for compiler revision
+[41c36fef](https://github.com/zryna/zryna/tree/41c36fef08d2b31b828905ea39cecc9861f720e3).
+Compare the [compiled module](/labs/compute/linear-f36c003f.wasm) and the
+download against these SHA-256 digests.
+
+<details>
+  <summary>Verify the source, module and download</summary>
+
+```text
+1521b520ccf1e4fc8ca54854f530e2939064f607ba41b1f895cf3feb38f151c4  linear.zry
+f36c003f990fb4b54e2f08f64a0e8b27a39557a23a96aaf0212dc09ad8ae5e9c  linear-f36c003f.wasm
+9288be38ed1e190bb208edec3c22609385392c25c2c03bf5b9903c8ddd21f039  zryna-compute-v1.zip
+```
+
+</details>

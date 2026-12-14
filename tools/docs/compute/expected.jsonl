@@ -1,0 +1,8 @@
+{"ok":true,"op":"linear","status":"one","value":2,"matches":true}
+{"ok":true,"op":"linear","status":"one","value":2,"matches":false}
+{"ok":true,"op":"linear","status":"none"}
+{"ok":true,"op":"linear","status":"all","matches":true}
+{"ok":true,"op":"linear","status":"none","matches":false}
+{"ok":true,"op":"linear","status":"one","value":2147483647,"matches":false}
+{"ok":true,"op":"linear","status":"outside","matches":false}
+{"ok":true,"op":"linear","status":"one","value":-1}

@@ -1,0 +1,174 @@
+.compute-lab {
+	--paper: var(--sl-color-black, light-dark(#fff, #0b1815));
+	--ink: var(--sl-color-white, light-dark(#10251f, #f8fffc));
+	--edge: var(--sl-color-gray-5, light-dark(#d4e2dd, #263e37));
+	--rim: var(--sl-color-gray-3, light-dark(#5d7d72, #7f9c91));
+	--muted: var(--sl-color-gray-2, light-dark(#365b4e, #b7cec5));
+	--accent: var(--sl-color-accent, light-dark(#087a58, #36d399));
+	--panel: var(--sl-color-gray-6, light-dark(#edf5f2, #152a24));
+	--warn: light-dark(#923f10, #ffb58f);
+	--mono: var(--sl-font-mono, ui-monospace, Consolas, monospace);
+	background: var(--paper);
+	color: var(--ink);
+	container-type: inline-size;
+	font-variant-numeric: tabular-nums;
+	border: 1px solid var(--edge);
+	border-radius: 1.1rem;
+	padding: clamp(0.8rem, 3vw, 1.5rem);
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+.compute-lab * {
+	margin: 0;
+	min-width: 0;
+	box-sizing: border-box;
+}
+.compute-lab > div,
+.compute-lab .c-editor {
+	display: grid;
+	gap: 1rem;
+}
+.compute-lab .c-row,
+.compute-lab .c-picker {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.6rem;
+}
+.compute-lab .c-row strong {
+	font-size: 1.16rem;
+}
+.compute-lab label {
+	display: grid;
+	gap: 0.25rem;
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: var(--muted);
+}
+.compute-lab fieldset {
+	border: 0;
+	padding: 0;
+}
+.compute-lab legend {
+	font: 600 clamp(1.25rem, 5cqi, 1.6rem) / 1.4 var(--mono);
+	margin-block-end: 0.65rem;
+	padding: 0;
+}
+.compute-lab .c-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.65rem;
+}
+.compute-lab .c-grid label {
+	grid-template-rows: 1fr auto;
+	align-items: end;
+}
+.compute-lab :is(button, select, input, textarea) {
+	color: var(--ink);
+	background: var(--paper);
+	font: inherit;
+	font-weight: 450;
+	font-size: 1rem;
+	line-height: 1.5;
+	padding: 0.55rem 0.65rem;
+	border-radius: 0.55rem;
+	border: 1px solid var(--rim);
+	min-height: 2.8rem;
+}
+.compute-lab :is(input, textarea) {
+	width: 100%;
+}
+.compute-lab :is(button, select) {
+	cursor: pointer;
+}
+.compute-lab select {
+	flex: 1 1 14rem;
+	max-width: 100%;
+}
+.compute-lab button {
+	padding-inline: 1rem;
+	font-weight: 620;
+	color: var(--accent);
+	border-color: currentColor;
+}
+.compute-lab button:hover {
+	background: var(--panel);
+}
+.compute-lab button.c-run {
+	color: var(--paper);
+	background: var(--accent);
+	border: 1px solid var(--accent);
+}
+.compute-lab button:disabled {
+	color: var(--muted);
+	cursor: default;
+}
+.compute-lab :focus-visible {
+	outline: 3px solid var(--accent);
+	outline-offset: 3px;
+}
+.compute-lab [aria-invalid='true'] {
+	border-color: var(--warn);
+	box-shadow: 0 0 0 1px var(--warn);
+}
+.compute-lab .c-note {
+	color: var(--muted);
+	font-size: 0.88rem;
+}
+.compute-lab .c-answer {
+	display: grid;
+	gap: 0.5rem;
+	white-space: pre-wrap;
+	border-left: 4px solid var(--accent);
+	border-radius: 0.3rem 0.7rem 0.7rem 0.3rem;
+	background: var(--panel);
+	padding: 0.85rem 1rem;
+	line-height: 1.65;
+}
+.compute-lab .c-answer strong {
+	font-size: 1.22rem;
+}
+.compute-lab .c-check {
+	font-weight: 600;
+	color: var(--accent);
+}
+.compute-lab :is(.c-check, .c-note):empty {
+	display: none;
+}
+.compute-lab .c-miss,
+.compute-lab [data-state='error'] {
+	color: var(--warn);
+	border-color: currentColor;
+}
+.compute-lab .c-editor {
+	padding-top: 1.15rem;
+	border-top: 1px solid var(--edge);
+}
+.compute-lab textarea,
+.compute-lab .c-json pre {
+	font: 1rem/1.55 var(--mono);
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+.compute-lab textarea {
+	resize: vertical;
+}
+.compute-lab .c-json pre {
+	background: var(--panel);
+	color: var(--ink);
+	padding: 0.8rem;
+	border-radius: 0.6rem;
+	margin-top: 0.35rem;
+	min-height: 3.2rem;
+}
+@container (min-width: 38rem) {
+	.compute-lab .c-grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+@container (max-width: 20rem) {
+	.compute-lab .c-grid {
+		grid-template-columns: 1fr;
+	}
+}

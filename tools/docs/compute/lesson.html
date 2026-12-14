@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<meta
+			http-equiv="Content-Security-Policy"
+			content="default-src 'none'; script-src 'sha256-@@SCRIPT_HASH@@' 'wasm-unsafe-eval'; style-src 'sha256-@@STYLE_HASH@@'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'"
+		/>
+		<title>Zryna · Solve for an input · अज्ञात मान निकालें</title>
+		<style>
+			/* lesson styles */
+		</style>
+	</head>
+	<body>
+		<main>
+			<header>Zryna <span>/</span> Numbers &amp; motion · गणित और गति</header>
+			<h1>What goes in the box?</h1>
+			<p>
+				Two counters are on the table. An unopened box holds the rest. There are four in all. How
+				many are in the box?
+			</p>
+			<p lang="hi">
+				मेज़ पर दो गोटियाँ हैं। बाकी डिब्बे में हैं। कुल चार हैं। डिब्बे में कितनी गोटियाँ हैं?
+			</p>
+			<section class="compute-lab">
+				<div id="compute-load" role="status">
+					The controls need JavaScript and WebAssembly.
+					<span lang="hi">गणना के लिए JavaScript और WebAssembly चाहिए।</span>
+				</div>
+			</section>
+			<h2>From one box to three bags</h2>
+			<p>
+				Subtract the two counters you can see. That leaves <b>4 − 2 = 2</b> in the box. Now choose
+				<b>Three equal bags</b>. Eight counters in all, two on the table, three equal bags. Each bag
+				holds <b>(8 − 2) ÷ 3 = 2</b>. Test it. <b>3 × 2 + 2 = 8</b>.
+			</p>
+			<p>
+				Choose <b>A false match</b>. The proposed −1 gives −2147483650, which differs from the
+				target by 4294967296. Keeping just the low 32 bits would hide that difference. Enter
+				2147483647 to get an exact match.
+			</p>
+			<p>
+				Try <b>fit</b> in the JSON examples. The cart is at 1.5 cm at one second and 3.5 cm at two
+				seconds. Use 3 and 7 half-centimetres. Its position at three seconds is 6 cm under constant
+				acceleration. See README.md for all eight operations.
+			</p>
+			<section lang="hi">
+				<h2>पहले एक डिब्बा, फिर तीन थैले</h2>
+				<p>
+					जो दो गोटियाँ दिख रही हैं उन्हें घटाएँ। डिब्बे में <b>4 − 2 = 2</b> बचीं। अब
+					<b>तीन बराबर थैले</b> चुनें। आठ में से दो गोटियाँ मेज़ पर हैं। बाकी छह तीन थैलों में बराबर
+					बँटी हैं। हर थैले में <b>(8 − 2) ÷ 3 = 2</b> गोटियाँ हैं। जाँचें कि
+					<b>3 × 2 + 2 = 8</b> है।
+				</p>
+				<p>
+					<b>भ्रामक उत्तर</b> चुनें। −1 रखने पर −2147483650 मिलता है। यह लक्ष्य से 4294967296 कम है।
+					सिर्फ़ आखिरी 32 बिट देखने पर गलती छिप जाती है। अब x में 2147483647 डालकर जाँचें।
+				</p>
+				<p>
+					JSON के उदाहरण में <b>fit</b> चुनें। गाड़ी 1 सेकंड पर 1.5 cm और 2 सेकंड पर 3.5 cm पर है।
+					आधे सेंटीमीटर गिनकर 3 और 7 लिखते हैं। त्वरण स्थिर हो तो 3 सेकंड पर स्थिति 6 cm होगी। आठों
+					उदाहरण README.md में हैं।
+				</p>
+			</section>
+			<footer>
+				Calculations run on this device. <span lang="hi">सारी गणना इसी डिवाइस पर होती है।</span>
+			</footer>
+		</main>
+		<script type="module">
+			/* lesson script */
+		</script>
+	</body>
+</html>
