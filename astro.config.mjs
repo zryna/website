@@ -20,6 +20,7 @@ export default defineConfig({
 				'./src/styles/motion.css',
 				'./src/styles/equations.css',
 				'./src/styles/readings.css',
+				'./src/styles/systems.css',
 				'./src/styles/compute.css',
 			],
 			head: [
@@ -76,6 +77,7 @@ export default defineConfig({
 						{ label: 'Getting started', slug: 'guides/getting-started' },
 						{ label: 'Interactive math and motion', slug: 'guides/motion' },
 						{ label: 'Solve for an input', slug: 'guides/compute' },
+						{ label: 'Solve two equations', slug: 'guides/systems' },
 						{ label: 'Local calculation tools', slug: 'guides/local-tools' },
 						{ label: 'Find velocity and acceleration', slug: 'guides/readings' },
 						{ label: 'Find every integer solution', slug: 'guides/equations' },

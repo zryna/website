@@ -1,0 +1,92 @@
+import { reducedPart } from "./fraction.zry";
+
+// a*x + b*y = c and d*x + e*y = f. Each product fits in 30 magnitude bits.
+// The largest possible absolute difference is 2 * 32767 * 32767.
+function valid(n: i32): bool {
+  if (n < -32767) {
+    return false;
+  }
+  return n <= 32767;
+}
+
+function validRow(a: i32, b: i32, c: i32): bool {
+  if (valid(a) === false) {
+    return false;
+  }
+  if (valid(b) === false) {
+    return false;
+  }
+  return valid(c);
+}
+
+function constantRow(a: i32, b: i32): bool {
+  if (a !== 0) {
+    return false;
+  }
+  return b === 0;
+}
+
+function determinant(a: i32, b: i32, d: i32, e: i32): i32 {
+  return a * e - b * d;
+}
+
+// -1 invalid, 0 no pair, 1 one pair, 2 a line of solutions, 3 every pair.
+export function systemStatus(a: i32, b: i32, c: i32, d: i32, e: i32, f: i32): i32 {
+  if (validRow(a, b, c) === false) {
+    return -1;
+  }
+  if (validRow(d, e, f) === false) {
+    return -1;
+  }
+  if (constantRow(a, b)) {
+    if (c !== 0) {
+      return 0;
+    }
+    if (constantRow(d, e)) {
+      if (f !== 0) {
+        return 0;
+      }
+      return 3;
+    }
+    return 2;
+  }
+  if (determinant(a, b, d, e) !== 0) {
+    return 1;
+  }
+  // A nonzero first row fixes a line. Both elimination checks are needed
+  // because either coefficient may be zero.
+  if (determinant(c, b, f, e) !== 0) {
+    return 0;
+  }
+  if (determinant(a, c, d, f) !== 0) {
+    return 0;
+  }
+  return 2;
+}
+
+function part(a: i32, b: i32, c: i32, d: i32, e: i32, f: i32, x: bool, top: bool): i32 {
+  if (systemStatus(a, b, c, d, e, f) !== 1) {
+    return 0;
+  }
+  const scale: i32 = determinant(a, b, d, e);
+  if (x) {
+    return reducedPart(determinant(c, b, f, e), scale, top);
+  }
+  return reducedPart(determinant(a, c, d, f), scale, top);
+}
+
+export function xNumerator(a: i32, b: i32, c: i32, d: i32, e: i32, f: i32): i32 {
+  return part(a, b, c, d, e, f, true, true);
+}
+
+export function xDenominator(a: i32, b: i32, c: i32, d: i32, e: i32, f: i32): i32 {
+  return part(a, b, c, d, e, f, true, false);
+}
+
+export function yNumerator(a: i32, b: i32, c: i32, d: i32, e: i32, f: i32): i32 {
+  return part(a, b, c, d, e, f, false, true);
+}
+
+export function yDenominator(a: i32, b: i32, c: i32, d: i32, e: i32, f: i32): i32 {
+  return part(a, b, c, d, e, f, false, false);
+}
