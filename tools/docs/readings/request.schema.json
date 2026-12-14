@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Two readings at constant acceleration",
+  "description": "Time in seconds. Each input position counts half-centimetres. One line of at most 512 ASCII bytes with unique keys and canonical integer literals.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["op", "t1", "h1", "t2", "h2", "at"],
+  "properties": {
+    "op": {
+      "const": "fit"
+    },
+    "t1": {
+      "$ref": "#/definitions/time"
+    },
+    "h1": {
+      "$ref": "#/definitions/reading"
+    },
+    "t2": {
+      "$ref": "#/definitions/time"
+    },
+    "h2": {
+      "$ref": "#/definitions/reading"
+    },
+    "at": {
+      "$ref": "#/definitions/time"
+    }
+  },
+  "definitions": {
+    "time": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+    },
+    "reading": {
+      "type": "integer",
+      "minimum": -3000,
+      "maximum": 3000
+    }
+  }
+}
