@@ -20,6 +20,18 @@ const PREFIX = '/reference/compiler/next/reference/';
 const TUTORIAL_SOURCE_COMMIT = '841c8aee901782c9f7bf442bfe8eb2fe6b7f6446';
 const GUIDE_CONTENT = new Map([
 	[
+		'/guides/practice/',
+		[
+			'Practice with 70 examples',
+			'0.2.3 Developer Preview',
+			'Zryna-Practice/practice.html',
+			'practice-j-01-1',
+			'ZRYNA-C1009',
+			'पहला सवाल',
+			'ba5961581516d058e82ff5761401668b3ef2f83782db9cf097b6e671a543cd16',
+		],
+	],
+	[
 		'/guides/projects/',
 		[
 			'Write and run Zryna',
@@ -250,6 +262,7 @@ function visibleText(html) {
 	return extractText(parse(html)).replace(/\s+/g, ' ');
 }
 
+const practiceDownload = 'labs/practice/zryna-practice-0.2.3.zip';
 const projectsDownload = 'labs/projects/zryna-projects-0.2.3.zip';
 const mathDownload = 'labs/ganit/zryna-math-v1.zip';
 const readingsDownload = 'labs/readings/zryna-readings-v1.zip';
@@ -276,6 +289,7 @@ function checkLabNotice(route, html) {
 		'/guides/readings/': 'readings-load',
 		'/guides/systems/': 'systems-load',
 		'/guides/projects/': 'project-load',
+		'/guides/practice/': 'practice-load',
 		'/guides/compute/': 'compute-load',
 	}[route];
 	assert(id, 'missing lab notice identifier');
@@ -288,7 +302,11 @@ function checkLabNotice(route, html) {
 	assert.equal(notices.length, 1, route + ' requires one loading notice');
 	assert.match(
 		extractText(notices[0]),
-		route === '/guides/projects/' ? /editor needs JavaScript/ : /JavaScript and WebAssembly/,
+		route === '/guides/practice/'
+			? /exercise book needs JavaScript/
+			: route === '/guides/projects/'
+				? /editor needs JavaScript/
+				: /JavaScript and WebAssembly/,
 		route + ' has a detached fallback',
 	);
 }
@@ -315,6 +333,7 @@ export function verifyContent(
 		assert(text.includes(marker), `${route}: required content missing: ${marker}`);
 	}
 	if (route === '/guides/readings/') checkMathDownload(html, readingsDownload);
+	if (route === '/guides/practice/') checkMathDownload(html, practiceDownload);
 	if (route === '/guides/projects/') checkMathDownload(html, projectsDownload);
 	if (route === '/guides/systems/') checkMathDownload(html, systemsDownload);
 	if (route === '/guides/compute/') checkMathDownload(html, computeDownload);
@@ -392,6 +411,13 @@ async function verifyLabAssets(origin) {
 		'labs/projects/controls.js',
 		'labs/projects/zip.js',
 		projectsDownload,
+		'labs/practice/book.js',
+		'labs/practice/labels.js',
+		'labs/practice/questions.js',
+		'labs/practice/results.js',
+		'labs/practice/controls.js',
+		'labs/practice/lab.js',
+		practiceDownload,
 		computeDownload,
 		toolsDownload,
 		readingsDownload,

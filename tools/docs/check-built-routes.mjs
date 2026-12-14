@@ -16,6 +16,7 @@ const AUTHORED_ROUTES = [
 	'/guides/roadmap/',
 	'/guides/compute/',
 	'/guides/projects/',
+	'/guides/practice/',
 	'/guides/systems/',
 	'/guides/local-tools/',
 	'/guides/motion/',
