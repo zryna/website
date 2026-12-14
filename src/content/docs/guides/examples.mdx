@@ -20,6 +20,10 @@ example in the selected language. The link leaves out your search.
 </section>
 <script type="module" src="/labs/examples/lab.js"></script>
 
+[Run one or all 70 examples locally](#check-one-or-all).
+
+<span lang="hi">[अपने कंप्यूटर पर जाँचें](#check-one-or-all)।</span>
+
 ## Choose a topic
 
 The [plain-text index](/llms.txt) links to the guides. For a program, start with
@@ -108,6 +112,73 @@ These tutorial records have no compiler release signature.
 The example finder searches the included data on your device. It never
 runs programs or sends search text to a server. For calculations with your own
 inputs, try the [local calculation tools](/guides/local-tools/).
+
+## Check one or all
+
+Use this optional download to **run the compiler locally** for one example
+or all 70. For example, 01 solves **2 + x = 4**, 02 verifies the solution
+and 03 checks an incorrect guess. No command runs on this page.
+
+<a class="math-download" href="/labs/examples/zryna-check-0.2.3.zip" download>
+  Download the local checker · अपने कंप्यूटर पर जाँचें (ZIP)
+</a>
+
+SHA-256 for `zryna-check-0.2.3.zip`
+
+```text
+b043b9b8a11c5d41e5cbb5dd5ed13fc862f19c0f0fb75e60da1ad83f0c3bb673
+```
+
+1. [Verify the 0.2.3 preview separately](/guides/projects/#get-ready).
+   Use its complete folder on x86-64 Linux or Windows. You'll also need
+   Node.js 22.22.1 or 24.20.x to start the script.
+2. Check the ZIP with `sha256sum zryna-check-0.2.3.zip` in Bash or
+   `Get-FileHash -Algorithm SHA256 -LiteralPath .\zryna-check-0.2.3.zip` in
+   PowerShell. Compare the entire hash. This teaching download is unsigned.
+3. Extract into a new folder outside the installation. In `Zryna-Check`, read
+   `README.md` and `check.mjs`. Check `SHA256SUMS`. Run `node check.mjs --check`
+   to verify the fixed inputs. Expect `"ran":false` at this step.
+4. Replace the path below with your installation folder containing `bin`.
+   Use `01` to `70` or `all`. Both systems support `webassembly` (default)
+   and `javascript`. A full run can take several minutes.
+
+In Bash
+
+```sh
+node check.mjs 01 "/opt/zryna-0.2.3-x86_64-unknown-linux-gnu"
+node check.mjs 02 "/opt/zryna-0.2.3-x86_64-unknown-linux-gnu"
+```
+
+In PowerShell
+
+```powershell
+node check.mjs 46 "C:\Zryna\zryna-0.2.3-x86_64-pc-windows-msvc" javascript
+node check.mjs all "C:\Zryna\zryna-0.2.3-x86_64-pc-windows-msvc"
+```
+
+Expect exit code 0 and a single `zryna.example-check.v1` report. Check that
+`ok` and `ran` are true, then read `target`, `checked` and `results[0].actual`.
+For 01, look for `{"type":"i32","value":2}`. For 02, look for
+`{"type":"bool","value":true}`. For 03, a correct check returns `false`.
+
+The script verifies the distribution, checks the locks and runs temporary
+copies of the fixed projects. It compares the typed answer, the run manifest
+and the emitted bytes. Successful runs clean up their own files. A failure
+returns a nonzero exit code. Read `stage`, `example` and `temporaryFolder`
+when present. See `README.md` before trying again.
+
+<div lang="hi">
+  **एक या सभी सवाल चलाएँ**। [कंपाइलर की जाँच करें](/guides/projects/#get-ready)।
+  इसके अलावा Node.js भी चाहिए। ऊपर वाली ZIP का पूरा SHA-256 मिलाएँ।
+  इसे एक नए फ़ोल्डर में खोलें और `Zryna-Check` में `README.md` पढ़ें।
+
+ऊपर के कमांड में अपने कंपाइलर के फ़ोल्डर का पूरा पता दें। `०१` से `७०` में
+कोई भी सवाल चुनें। `all` से सभी 70 सवाल चलते हैं। अंत में एक JSON रिपोर्ट मिलेगी।
+एग्ज़िट कोड 0 और `ok` व `ran` दोनों `true` हों तो `checked` में गिनती और
+`results[0].actual` में जवाब देखें। `०१` में `i32` का मान 2 है। `०२` में `bool`
+का मान `true` है। गलती पर `stage` बताएगा कि जाँच कहाँ रुकी।
+
+</div>
 
 ## उदाहरण कैसे पढ़ें
 

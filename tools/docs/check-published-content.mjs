@@ -25,6 +25,10 @@ const GUIDE_CONTENT = new Map([
 			'Find a Zryna example',
 			'0.2.3 Developer Preview',
 			'zryna.example-index.v1',
+			'Check one or all',
+			'zryna.example-check.v1',
+			'node check.mjs --check',
+			'एक या सभी सवाल चलाएँ',
 			'zryna.examples.v1',
 			'missingAddend i32 2',
 			'sumMatches true',
@@ -275,6 +279,7 @@ function visibleText(html) {
 	return extractText(parse(html)).replace(/\s+/g, ' ');
 }
 
+const checkDownload = 'labs/examples/zryna-check-0.2.3.zip';
 const practiceDownload = 'labs/practice/zryna-practice-0.2.3.zip';
 const projectsDownload = 'labs/projects/zryna-projects-0.2.3.zip';
 const mathDownload = 'labs/ganit/zryna-math-v1.zip';
@@ -349,6 +354,7 @@ export function verifyContent(
 		assert(text.includes(marker), `${route}: required content missing: ${marker}`);
 	}
 	if (route === '/guides/readings/') checkMathDownload(html, readingsDownload);
+	if (route === '/guides/examples/') checkMathDownload(html, checkDownload);
 	if (route === '/guides/practice/') checkMathDownload(html, practiceDownload);
 	if (route === '/guides/projects/') checkMathDownload(html, projectsDownload);
 	if (route === '/guides/systems/') checkMathDownload(html, systemsDownload);
@@ -448,6 +454,7 @@ async function verifyLabAssets(origin) {
 			'readings',
 			'systems',
 		].map((key) => 'labs/examples/0.2.3/' + key + '.json'),
+		checkDownload,
 		practiceDownload,
 		computeDownload,
 		toolsDownload,
