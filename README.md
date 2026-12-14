@@ -62,6 +62,13 @@ the new digest against both the guide and the content check. Run
 `node --test tests/docs/local-tools.test.mjs` and `pnpm verify`. Keep the two ZIPs
 separate. No service needs to run on the site.
 
+The [simultaneous equations lesson](src/content/docs/guides/systems.mdx) uses a
+separate Zryna module and the existing fraction source. Follow the guide to check
+all five outputs. For the module build use `build` with `--profile control-flow-v1`,
+`--target webassembly` and a fresh `--name`. Verify the bytes in the guide and solver.
+Use `node tools/docs/systems/pack.mjs` to regenerate the separate ZIP. Match its digest
+against the guide and the published-content check, then run `pnpm verify`.
+
 ## Production image
 
 ```sh
@@ -118,6 +125,10 @@ Switch to Hindi, edit a field and confirm that the new answer replaces the old o
 At `/guides/local-tools/` verify the ZIP digest. In the extracted folder run
 `node serve.mjs < requests.jsonl > received.jsonl` and `cmp expected.jsonl received.jsonl`
 in Bash. In `demo.jsonl` check for two guesses and a position of 6 cm.
+
+At `/guides/systems/` verify the prices 20 and 10. Select **A moving cart** for
+5/4 and 1/2. Check a repeated line and conflicting totals in both languages. In
+the extracted ZIP, open `learn.html` offline and compare all 20 command responses.
 
 If deployment fails, keep the last working revision serving traffic. Inspect the build
 and health logs for the failed commit. If a bad revision is live, restore the last

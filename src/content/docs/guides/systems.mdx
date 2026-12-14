@@ -1,0 +1,193 @@
+---
+title: Solve two equations
+description: Learn how a Zryna program finds two unknowns, checks both equations and keeps exact fractions. Try prices and motion in English or Hindi.
+---
+
+Two notebooks and a pen cost **₹50**. A notebook and two pens cost **₹40**.
+How much does each item cost? Let x be the price of a notebook and y the price
+of a pen. Both receipts must agree on the same pair of prices.
+
+<span lang="hi" id="hindi">
+  **हिंदी** चुनें या [दोनों रसीदों का हल पढ़ें](#रसीदें)।
+</span>
+
+<section class="systems-lab">
+  <div id="systems-load" role="status">
+    The interactive example needs JavaScript and WebAssembly. Follow the steps below to solve it on
+    paper.
+    <span lang="hi">नीचे हिंदी में हल दिया है।</span>
+  </div>
+</section>
+<script type="module" src="/labs/systems/lab.js"></script>
+
+The solid line represents the first row. The dashed line represents the second.
+Their intersection gives the pair that works for both. A drawing can round
+coordinates. Read the exact values above the plot.
+
+<a class="math-download" href="/labs/systems/zryna-systems-v1.zip" download>
+  Download the example · पाठ डाउनलोड करें (ZIP)
+</a>
+
+Compare the ZIP's SHA-256 with the [checksums below](#verify-the-download).
+Extract it into a new folder and open **Zryna-Systems/learn.html** in a recent
+browser. It works offline.
+
+## Cancel the pens
+
+1. Write the receipts as `2x + y = 50` and `x + 2y = 40`.
+2. Double the first receipt. Now `4x + 2y = 100`. Both have two pens.
+3. Subtract the second receipt. The pens cancel, leaving `3x = 60`.
+4. One notebook costs **₹20**. Two cost ₹40. The remaining ₹10 on the first
+   receipt buys the pen. Check the second receipt too. `20 + 2 × 10 = 40`.
+
+Change the second total from 40 to 41. The exact prices are now `59/3` and
+`32/3` rupees. A third of a rupee cannot be paid exactly in whole paise.
+The equations still have a rational solution. If prices must be whole paise,
+that is another condition to check.
+
+## When the answer is a line
+
+Choose **One repeated line**. The second receipt says twice the same thing.
+Both `(1, 3)` and `(2, 2)` work. Change the second total from 8 to 10.
+The two lines are parallel. No pair works.
+
+| Status | What you know                                                                  |
+| ------ | ------------------------------------------------------------------------------ |
+| `one`  | One pair works. Read both reduced fractions.                                   |
+| `line` | A line of pairs works. Read `constraint` for the remaining equation.           |
+| `all`  | Both rows say `0 = 0`. Every pair works.                                       |
+| `none` | The rows contradict each other, or one says something impossible like `0 = 1`. |
+
+Try **Fractions**. Can you check `1/3` for both x and y without rounding?
+Multiply both equations by 3 before substituting.
+
+## From prices to motion
+
+Choose **A moving cart**. Here x is the initial velocity in cm/s and y is the
+constant acceleration in cm/s². The cart starts at the origin. Its positions
+after 1 and 2 seconds are 1.5 cm and 3.5 cm. Double the position formula
+to work with half-centimetres.
+
+| Time | Equation      |
+| ---- | ------------- |
+| 1 s  | `2x + y = 3`  |
+| 2 s  | `4x + 4y = 7` |
+
+Subtract twice the first row from the second. Now `2y = 1`. Put `y = 1/2`
+in the first row to obtain `x = 5/4`. Try those [two readings](/guides/readings/)
+and check the predicted position at three seconds.
+
+## रसीदें
+
+<div lang="hi">
+
+**दो समीकरण, दो दाम।** एक कॉपी की कीमत x और एक पेन की कीमत y मानें।
+पहली रसीद में दो कॉपियाँ और एक पेन हैं। दूसरी में एक कॉपी और दो पेन हैं।
+
+1. पहली रसीद को दुगुना करें। अब चार कॉपियाँ और दो पेन के ₹100 हैं।
+2. इसमें से दूसरी रसीद घटाएँ। दोनों पेन हट गए। तीन कॉपियों के ₹60 बचे।
+3. एक कॉपी ₹20 की है। दो कॉपियों के ₹40 घटाने पर एक पेन के ₹10 बचे।
+4. दूसरी रसीद में दोनों दाम रखें। `20 + 2 × 10 = 40` भी सही है।
+
+ऊपर अंतिम खाने में `४१` लिखें। अब दाम `59/3` और `32/3` हैं। इन्हें निकटतम पैसे
+तक लिखने पर मूल हिसाब बिगड़ जाएगा। **फिर से** दबाकर पुराने मान वापस लाएँ।
+
+**एक ही रेखा** चुनें। पहली पंक्ति में `x + y = 4` है और दूसरी पंक्ति उसी की दुगुनी
+है। कई जोड़ियाँ सही हैं। दूसरी पंक्ति में कुल 10 कर दें। दोनों रेखाएँ अलग हो जाती हैं।
+अब कोई जोड़ी दोनों पंक्तियों पर सही नहीं है। अगर हर जगह 0 है, तो हर जोड़ी सही है।
+
+**चलती गाड़ी** चुनें। पहले सेकंड पर गाड़ी की स्थिति 1.5 सेमी और दूसरे पर 3.5 सेमी है।
+`2x + y = 3` का दुगुना `4x + 4y = 7` से घटाने पर `2y = 1` मिला।
+त्वरण `1/2` सेमी/सेकंड² और शुरुआती वेग `5/4` सेमी/सेकंड है।
+[तीसरे सेकंड की स्थिति देखें](/guides/readings/#hindi)।
+
+**ऑफ़लाइन चलाएँ।** ZIP का SHA-256 मिलाएँ। नए फ़ोल्डर में निकालकर **learn.html**
+खोलें। JSON में सवाल लिखने के लिए 0 से 9 के अंक इस्तेमाल करें। पहले `ok` और
+फिर `status` पढ़ें। `one` पर ही x और y के अंश और हर मिलते हैं।
+
+</div>
+
+## Follow the program
+
+The [Zryna program](/labs/systems/system.zry) takes six integers. The rows are
+`ax + by = c` and `dx + ey = f`. It uses this small function in the
+unique case to form a common scale and two scaled coordinates.
+
+```ts
+function determinant(a: i32, b: i32, d: i32, e: i32): i32 {
+  return a * e - b * d;
+}
+```
+
+- The common scale is `a × e − b × d`.
+- Multiplying the first row by e and subtracting the second times b leaves
+  `scale × x = c × e − b × f`.
+- Multiplying the second row by a and subtracting the first times d leaves
+  `scale × y = a × f − c × d`.
+
+If the scale is zero, the program checks constant rows and consistency before
+classifying the remaining possibilities. Otherwise it [reduces both fractions](/labs/readings/fraction.zry)
+and puts the sign in the numerator.
+
+Each input must be between −32767 and 32767. A difference of two products
+has magnitude at most `2 × 32767 × 32767 = 2147352578`. This fits a signed
+32-bit integer. The [client](/labs/systems/solver.js) independently substitutes
+the fractions in both equations with wider integers before showing the result.
+
+## Run the Zryna source
+
+In a [prepared compiler checkout](/guides/getting-started/), create a fresh
+`examples/systems` directory and copy **system.zry** and **fraction.zry** from
+the ZIP into it. In Bash at the checkout root, use Node.js 22.22.1.
+
+```bash
+NODE="$(node -p 'process.execPath')"
+for field in systemStatus xNumerator xDenominator yNumerator yDenominator; do
+  cargo run --locked -p zryna -- run examples/systems/system.zry \
+    --profile control-flow-v1 --target webassembly --node "$NODE" \
+    --name "pair-$field-$$" --export "$field" \
+    --arg=i32:2 --arg=i32:1 --arg=i32:50 --arg=i32:1 --arg=i32:2 --arg=i32:40
+done
+```
+
+The five results are 1, 20, 1, 10 and 1. Read the four fraction parts **only**
+when `systemStatus` returns 1. Codes −1, 0, 2 and 3 mean invalid input, no pair,
+one line and all pairs. Choose fresh output names for another run.
+
+## Use JSON or a local tool
+
+In the extracted **Zryna-Systems** folder use Node.js 22.22.1 or 24.20.x.
+
+```sh
+node solve.mjs < requests.jsonl > received.jsonl
+cmp expected.jsonl received.jsonl
+```
+
+The first input and its exact answer look like this.
+
+```json
+{ "op": "system", "a": 2, "b": 1, "c": 50, "d": 1, "e": 2, "f": 40 }
+```
+
+```json
+{ "ok": true, "op": "system", "status": "one", "x": { "n": 20, "d": 1 }, "y": { "n": 10, "d": 1 } }
+```
+
+For an MCP client, add a separate [local stdio entry](/guides/local-tools/)
+using this folder's `serve.mjs`. Choose **zryna_system**. Pass just the six
+integer arguments without `op`. Read the bundled README for the limits and
+error handling. The eight earlier tools use their own download.
+
+## Verify the download
+
+This lesson uses [compiler source 985bb1fb](https://github.com/zryna/zryna/commit/985bb1fb283f8bbad48155780ce72da12afbaaca)
+and the [compiled module](/labs/systems/system-cfc65029.wasm). To check the
+ZIP, use `sha256sum zryna-systems-v1.zip` in Bash or
+`Get-FileHash -Algorithm SHA256 .\zryna-systems-v1.zip` in PowerShell.
+After extraction use `sha256sum -c SHA256SUMS` in the new directory.
+
+```text
+03d8e44676a346eaa2b5b35a6cba539cf410be31cb301db11f3f9b6c6bb10266  zryna-systems-v1.zip
+6a58480c138acd91ea44648f76356087b6a62d323540894c3128f0c7726d2862  system.zry
+cfc65029b0d479a6d7d28d639718bb5cf503f3e6208be3006802b10595322030  system-cfc65029.wasm
+```

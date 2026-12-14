@@ -20,6 +20,21 @@ const PREFIX = '/reference/compiler/next/reference/';
 const TUTORIAL_SOURCE_COMMIT = '841c8aee901782c9f7bf442bfe8eb2fe6b7f6446';
 const GUIDE_CONTENT = new Map([
 	[
+		'/guides/systems/',
+		[
+			'Solve two equations',
+			'Zryna-Systems/learn.html',
+			'दो समीकरण, दो दाम',
+			'2x + y = 50',
+			'systemStatus',
+			'zryna_system',
+			'985bb1fb',
+			'03d8e44676a346eaa2b5b35a6cba539cf410be31cb301db11f3f9b6c6bb10266',
+			'6a58480c138acd91ea44648f76356087b6a62d323540894c3128f0c7726d2862',
+			'cfc65029b0d479a6d7d28d639718bb5cf503f3e6208be3006802b10595322030',
+		],
+	],
+	[
 		'/guides/local-tools/',
 		[
 			'Local calculation tools',
@@ -222,6 +237,7 @@ function visibleText(html) {
 
 const mathDownload = 'labs/ganit/zryna-math-v1.zip';
 const readingsDownload = 'labs/readings/zryna-readings-v1.zip';
+const systemsDownload = 'labs/systems/zryna-systems-v1.zip';
 const toolsDownload = 'labs/compute/zryna-tools-v1.zip';
 const computeDownload = 'labs/compute/zryna-compute-v1.zip';
 
@@ -242,6 +258,7 @@ function checkLabNotice(route, html) {
 		'/guides/motion/': 'lab-status',
 		'/guides/equations/': 'eq-load',
 		'/guides/readings/': 'readings-load',
+		'/guides/systems/': 'systems-load',
 		'/guides/compute/': 'compute-load',
 	}[route];
 	assert(id, 'missing lab notice identifier');
@@ -281,6 +298,7 @@ export function verifyContent(
 		assert(text.includes(marker), `${route}: required content missing: ${marker}`);
 	}
 	if (route === '/guides/readings/') checkMathDownload(html, readingsDownload);
+	if (route === '/guides/systems/') checkMathDownload(html, systemsDownload);
 	if (route === '/guides/compute/') checkMathDownload(html, computeDownload);
 	if (route === '/guides/ganit/') checkMathDownload(html, mathDownload);
 	else if (route === '/guides/local-tools/') checkMathDownload(html, toolsDownload);
@@ -344,6 +362,13 @@ async function verifyLabAssets(origin) {
 		'labs/compute/engine.js',
 		'labs/compute/controls.js',
 		'labs/compute/lab.js',
+		'labs/systems/system.zry',
+		'labs/systems/system-cfc65029.wasm',
+		'labs/systems/solver.js',
+		'labs/systems/controls.js',
+		'labs/systems/plot.js',
+		'labs/systems/lab.js',
+		systemsDownload,
 		computeDownload,
 		toolsDownload,
 		readingsDownload,
