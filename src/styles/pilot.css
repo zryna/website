@@ -1,0 +1,229 @@
+.pilot {
+	--ink: light-dark(#153733, #eefaf7);
+	--muted: light-dark(#465f5c, #b6d0c7);
+	--line: light-dark(#c8d9d2, #3a5651);
+	--paper: light-dark(#fff, #121f21);
+	--soft: light-dark(#f2f8f5, #182b2a);
+	--accent: light-dark(#006447, #81ebc0);
+	--alert: light-dark(#9d3416, #ffb091);
+	color: var(--ink);
+	border: 1px solid var(--line);
+	border-radius: 1rem;
+	overflow-wrap: anywhere;
+	background: var(--paper);
+	container-type: inline-size;
+	line-height: 1.55;
+	font-size: 1rem;
+}
+.pilot * {
+	box-sizing: border-box;
+	min-width: 0;
+	margin: 0;
+	letter-spacing: normal;
+}
+.pilot [hidden] {
+	display: none !important;
+}
+.pilot :is(.pilot-top, .pilot-actions, .pilot-values, summary) {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	flex-wrap: wrap;
+}
+.pilot :is(.pilot-top, .pilot-actions, .pilot-checks, details) {
+	padding: 1rem clamp(0.9rem, 4cqi, 1.65rem);
+}
+.pilot :is(.pilot-top, .pilot-actions) {
+	background: var(--soft);
+}
+.pilot .pilot-top {
+	border-radius: 1rem 1rem 0 0;
+}
+.pilot .pilot-actions {
+	border-radius: 0 0 1rem 1rem;
+}
+.pilot :is(.pilot-top strong, summary small) {
+	margin-inline-end: auto;
+}
+.pilot .pilot-top span {
+	color: var(--accent);
+	font-size: 0.87rem;
+	font-weight: 650;
+}
+.pilot .pilot-top span::before {
+	content: '●';
+	margin-right: 0.35rem;
+	font-size: 0.76rem;
+}
+.pilot h3 {
+	font-size: 1.22rem;
+	color: var(--ink);
+}
+.pilot p,
+.pilot .pilot-row span,
+.pilot summary small {
+	font-size: 0.94rem;
+	color: var(--muted);
+}
+.pilot .pilot-checks > p,
+.pilot details p {
+	margin-block: 0.4rem 0.9rem;
+}
+.pilot fieldset {
+	border: 1px solid var(--line);
+	border-radius: 0.78rem;
+	padding: 0 0.9rem 0.8rem;
+}
+.pilot fieldset + fieldset {
+	margin-top: 1rem;
+}
+.pilot legend {
+	padding: 0.25rem 0.4rem;
+	font-weight: 650;
+}
+.pilot label {
+	display: grid;
+	gap: 0.3rem;
+	margin-block: 0.75rem 0.5rem;
+	font-size: 0.94rem;
+}
+.pilot code {
+	display: block;
+	background: var(--soft);
+	color: var(--ink);
+	font-size: 0.83rem;
+	line-height: 1.6;
+	white-space: normal;
+	word-break: break-all;
+	padding: 0.45rem 0.65rem;
+	border-radius: 0.35rem;
+}
+.pilot :is(input, select, button) {
+	color: var(--ink);
+	background: var(--paper);
+	border: 1px solid var(--line);
+	font: inherit;
+	font-size: 1rem;
+	border-radius: 0.55rem;
+	min-height: 2.8rem;
+	padding: 0.45rem 0.65rem;
+	max-width: 100%;
+}
+.pilot fieldset input {
+	width: 100%;
+}
+.pilot :is(button, select, input[type='file']) {
+	cursor: pointer;
+}
+.pilot input[type='file'] {
+	padding: 0.35rem 0;
+	border: none;
+	text-overflow: ellipsis;
+}
+.pilot input::file-selector-button {
+	font: inherit;
+	font-weight: 600;
+	border: 0;
+	background: var(--soft);
+	color: var(--accent);
+	border-radius: 0.4rem;
+	padding: 0.38rem 0.67rem;
+	margin-inline-end: 0.6rem;
+	cursor: pointer;
+}
+.pilot :is(input, select, button):disabled {
+	opacity: 0.62;
+	cursor: default;
+}
+.pilot input[aria-invalid='true'] {
+	border-color: var(--alert);
+}
+.pilot :is(button, select, input, summary):focus-visible {
+	outline: 3px solid var(--accent);
+	outline-offset: 3px;
+}
+.pilot :is(details, .pilot-row, .pilot-actions) {
+	border-top: 1px solid var(--line);
+}
+.pilot details {
+	border-bottom: none;
+}
+.pilot summary {
+	font-weight: 650;
+	cursor: pointer;
+	min-height: 2rem;
+}
+.pilot summary::before {
+	content: '+';
+	color: var(--accent);
+	font-size: 1.25rem;
+}
+.pilot details[open] summary::before {
+	content: '−';
+}
+.pilot summary small {
+	margin-inline-start: auto;
+	margin-inline-end: 0;
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+}
+.pilot .pilot-row {
+	padding: 0.8rem 0;
+	display: grid;
+	gap: 0.5rem;
+}
+.pilot .pilot-row:first-child {
+	margin-top: 0.8rem;
+}
+.pilot .pilot-row span {
+	display: block;
+}
+.pilot .pilot-values input {
+	width: 7.5rem;
+}
+.pilot .pilot-values [role='status'] {
+	font-weight: 600;
+}
+.pilot :is([data-result='match'], [data-result='pass'] [role='status']) {
+	color: var(--accent);
+}
+.pilot
+	:is(
+		[data-result='mismatch'],
+		[data-result='fail'] [role='status'],
+		[data-result='incomplete'] [role='status']
+	) {
+	color: var(--alert);
+}
+.pilot .pilot-actions p {
+	width: 100%;
+}
+.pilot button {
+	font-weight: 650;
+	padding-inline: 1rem;
+}
+.pilot button.pilot-save {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--paper);
+}
+.pilot button:hover:enabled {
+	box-shadow: 0 0 0 2px var(--accent);
+}
+@container (max-width:27rem) {
+	.pilot .pilot-top strong {
+		width: 100%;
+	}
+	.pilot .pilot-top {
+		justify-content: space-between;
+	}
+	.pilot .pilot-actions button {
+		width: 100%;
+	}
+	.pilot summary small {
+		margin-inline-start: 1.15rem;
+	}
+	.pilot fieldset {
+		padding-inline: 0.65rem;
+	}
+}

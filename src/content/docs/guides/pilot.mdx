@@ -1,0 +1,54 @@
+---
+title: Setup pilot worksheet
+description: Compare two SHA-256 digests and keep a private record of CLI, editor and checkout results on Linux or Windows. अपनी जाँच का रिकॉर्ड रखें।
+---
+
+Use this worksheet only if a reviewer gave you **setup 0.1.0-candidate.3** and two
+independent SHA-256 digests. This is an internal exercise. The public compiler
+download alone cannot be used here. [New to Zryna? Start with a project.](/guides/projects/)
+
+<section class="pilot" id="hindi">
+  <div id="pilot-load" role="status">
+    The worksheet needs JavaScript. You can also use the [blank
+    report](https://github.com/zryna/zryna/blob/b7abfac4a9c67841a5061c6fa8b7b1da3db253ff/docs/BETA_PILOT_REPORT.md).
+    <span lang="hi">फ़ॉर्म के लिए JavaScript चालू करें।</span>
+  </div>
+</section>
+<script type="module" src="/labs/pilot/worksheet.js"></script>
+
+## Check the handoff
+
+1. Start with a fresh report for each host and archive. Use the SHA-256 from the
+   reviewer and choose the unopened archive. **Stop on a mismatch.** Never extract
+   or run an unverified copy.
+2. After the archive matches, follow the [setup guide](https://github.com/zryna/zryna/blob/b7abfac4a9c67841a5061c6fa8b7b1da3db253ff/docs/PORTABLE_SETUP.md).
+   Extract into a new directory, then compare `setup.json` with the second digest
+   before installation. Matching bytes alone cannot establish who sent the archive.
+3. Follow the [fixed commands](https://github.com/zryna/zryna/blob/b7abfac4a9c67841a5061c6fa8b7b1da3db253ff/docs/BETA_PILOT_KIT.md#fixed-candidate-exercise)
+   and [editor exercise](https://github.com/zryna/zryna/blob/b7abfac4a9c67841a5061c6fa8b7b1da3db253ff/docs/PORTABLE_SETUP.md#editor-exercise)
+   with an isolated profile. Record only what you observe. Scalar and M2 support Run.
+   Check M3 formatting and diagnostics separately.
+
+## Save a private draft
+
+Save before you leave. Reloading the page clears the worksheet. The file checks and
+draft stay on your device. Fill in versions, exit codes, timing methods and other
+observations in the downloaded Markdown file. Use the
+[checkout comparison](https://github.com/zryna/zryna/blob/b7abfac4a9c67841a5061c6fa8b7b1da3db253ff/docs/BETA_PILOT_KIT.md#repository-local-cli-comparison)
+only with a separate compiler checkout. These results never count toward setup tests.
+
+Keep source code, private paths, names, tokens and logs out of the report.
+Review it before sharing. Use the [private security channel](https://github.com/zryna/zryna/blob/b7abfac4a9c67841a5061c6fa8b7b1da3db253ff/SECURITY.md)
+for suspected vulnerabilities. This worksheet cannot publish a beta or complete
+[the external pilot](https://github.com/zryna/zryna/issues/424).
+
+<h2 id="steps-hi" lang="hi">
+  हिंदी में जाँच कैसे करें
+</h2>
+
+<div lang="hi">
+  हर मशीन के लिए नई रिपोर्ट बनाएँ। पहले समीक्षक से मिली SHA-256 वैल्यू से बंद पैकेज का मिलान करें।
+  मेल न खाए तो रुक जाएँ। मेल खाने पर नई डायरेक्टरी में पैकेज खोलें और इंस्टॉल करने से पहले
+  `setup.json` की अलग जाँच करें। केवल वही परिणाम भरें जो आपने देखे हैं। सोर्स कोड से किए गए
+  परीक्षणों को अलग रखें। पेज बंद करने से पहले रिपोर्ट सहेजें। निजी जानकारी, पासवर्ड या लॉग न जोड़ें।
+</div>

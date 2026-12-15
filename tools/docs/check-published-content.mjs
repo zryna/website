@@ -20,6 +20,16 @@ const PREFIX = '/reference/compiler/next/reference/';
 const TUTORIAL_SOURCE_COMMIT = '841c8aee901782c9f7bf442bfe8eb2fe6b7f6446';
 const GUIDE_CONTENT = new Map([
 	[
+		'/guides/pilot/',
+		[
+			'Setup pilot worksheet',
+			'0.1.0-candidate.3',
+			'Stop on a mismatch',
+			'Save a private draft',
+			'हिंदी में जाँच कैसे करें',
+		],
+	],
+	[
 		'/guides/balance/',
 		[
 			'Type an equation',
@@ -321,6 +331,7 @@ function checkLabNotice(route, html) {
 		'/guides/motion/': 'lab-status',
 		'/guides/equations/': 'eq-load',
 		'/guides/balance/': 'balance-load',
+		'/guides/pilot/': 'pilot-load',
 		'/guides/readings/': 'readings-load',
 		'/guides/systems/': 'systems-load',
 		'/guides/projects/': 'project-load',
@@ -340,11 +351,13 @@ function checkLabNotice(route, html) {
 		extractText(notices[0]),
 		route === '/guides/examples/'
 			? /Search needs JavaScript/
-			: route === '/guides/practice/'
-				? /exercise book needs JavaScript/
-				: route === '/guides/projects/'
-					? /editor needs JavaScript/
-					: /JavaScript and WebAssembly/,
+			: route === '/guides/pilot/'
+				? /worksheet needs JavaScript/
+				: route === '/guides/practice/'
+					? /exercise book needs JavaScript/
+					: route === '/guides/projects/'
+						? /editor needs JavaScript/
+						: /JavaScript and WebAssembly/,
 		route + ' has a detached fallback',
 	);
 }
@@ -426,6 +439,8 @@ async function verifyLabAssets(origin) {
 		'labs/equations/solver.js',
 		'labs/equations/solve.mjs',
 		'labs/balance/reader.js',
+		'labs/pilot/worksheet.js',
+		'labs/pilot/record.js',
 		'labs/balance/controls.js',
 		'labs/balance/lab.js',
 		balanceDownload,
