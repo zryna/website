@@ -134,6 +134,8 @@ are complete for those archives. The [external pilot](https://github.com/zryna/z
 still needs representative workflows, blocker review and publication of the exact
 tested artifacts. The [pilot kit](https://github.com/zryna/zryna/blob/main/docs/BETA_PILOT_KIT.md)
 explains how to record results without sending personal files or credentials.
+If a reviewer supplied your setup archive, use the [local pilot worksheet](/guides/pilot/)
+to compare the two digests and record each result separately.
 
 ## 10. Stable 1.0
 

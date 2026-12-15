@@ -20,6 +20,7 @@ export default defineConfig({
 				'./src/styles/motion.css',
 				'./src/styles/equations.css',
 				'./src/styles/balance.css',
+				'./src/styles/pilot.css',
 				'./src/styles/readings.css',
 				'./src/styles/systems.css',
 				'./src/styles/projects.css',
@@ -103,6 +104,7 @@ export default defineConfig({
 							slug: 'reference/compiler/next/reference/m4-support',
 						},
 						{ label: 'Roadmap', slug: 'guides/roadmap' },
+						{ label: 'Setup pilot worksheet', slug: 'guides/pilot' },
 					],
 				},
 				{
