@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { createHash } from 'node:crypto';
+import { unpack } from './zip-entries.mjs';
+import { download, pack } from '../../tools/docs/pilot/pack.mjs';
 import { readFile } from 'node:fs/promises';
 import {
 	archive,
@@ -215,6 +218,34 @@ test('Private drafts retain missing results and wrong numbers without copying fr
 	assert.doesNotMatch(output, /private input|Optional Linux/);
 	assert.doesNotMatch(report('linux', [[sha, 'private input'], ok[1]], items), /private input/);
 });
+test('The pilot download matches the two guides and blank reports byte for byte', async () => {
+	const bytes = await readFile('public/' + download);
+	assert.deepEqual(bytes, await pack());
+	const files = unpack(bytes);
+	const names = ['README.md', 'README-hi.md', 'linux-receipt.md', 'windows-receipt.md'];
+	assert.deepEqual([...files.keys()].sort(), [...names, 'SHA256SUMS'].sort());
+	const checksums = [];
+	for (const name of names) {
+		const contents = files.get(name);
+		assert.deepEqual(contents, await readFile('tools/docs/pilot/' + name));
+		checksums.push(createHash('sha256').update(contents).digest('hex') + '  ' + name + '\n');
+	}
+	assert.equal(files.get('SHA256SUMS').toString(), checksums.join(''));
+	assert.match(files.get('linux-receipt.md').toString(), /x86_64-unknown-linux-gnu/);
+	assert.match(files.get('windows-receipt.md').toString(), /x86_64-pc-windows-msvc/);
+});
+
+test('The pilot gives volunteers the public sign-up link before asking for a setup', async () => {
+	const page = await readFile('src/content/docs/guides/pilot.mdx', 'utf8');
+	const intro = page.split('<section class="pilot"')[0];
+	const signup = 'https://github.com/zryna/zryna/issues/424#issuecomment-8114147304';
+	assert.equal(intro.split(signup).length - 1, 2);
+	assert.match(intro, /Linux x86-64/);
+	assert.match(intro, /Windows x86-64/);
+	assert.match(intro, /wait for a reviewed handoff/i);
+	assert.match(intro, /इंस्टॉल न करें/);
+});
+
 test('The public worksheet keeps the fallback, pinned guidance and local-only controls', async () => {
 	const [page, ui, logic] = await Promise.all(
 		[
@@ -236,9 +267,11 @@ test('The public worksheet keeps the fallback, pinned guidance and local-only co
 	);
 	const route = '/guides/pilot/';
 	const html =
+		`<a href="/${download}" download>Download the pilot kit</a>` +
 		'<p>Setup pilot worksheet 0.1.0-candidate.3 Stop on a mismatch Save a private draft हिंदी में जाँच कैसे करें</p><div id="pilot-load">The worksheet needs JavaScript</div>';
 	verifyContent(route, html);
 	for (const part of [
+		download,
 		'pilot-load',
 		'Stop on a mismatch',
 		'0.1.0-candidate.3',
