@@ -101,6 +101,9 @@ function localTarget(raw, sourceRoute) {
 	} catch {
 		throw new Error('URL is malformed');
 	}
+	if (url.protocol === 'javascript:' || url.protocol === 'vbscript:') {
+		throw new Error('script URL schemes are forbidden');
+	}
 	if (url.origin !== SITE) return null;
 	if (url.username || url.password) throw new Error('credentials are forbidden in local URLs');
 	let pathname;

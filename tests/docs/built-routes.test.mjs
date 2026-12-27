@@ -50,6 +50,30 @@ test('accepts the exact route inventory and resolves local targets and fragments
 	assert.deepEqual(await checkBuiltRoutes({ distRoot: root, ...options }), []);
 });
 
+test('rejects script URL schemes after normalization and accepts other links', async (context) => {
+	const root = await fixture();
+	context.after(() => rm(root, { recursive: true, force: true }));
+	const scriptHref = ' \tJaVa\nScRiPt:';
+	const scriptSrc = 'VbScRiPt: ';
+	await write(
+		root,
+		'guide/index.html',
+		[
+			'<h1 id="section">Guide</h1>',
+			'<a href="../#top">Home</a>',
+			'<a href="https://example.invalid/guide/">External guide</a>',
+			'<a href="mailto:docs@example.invalid">Email</a>',
+			'<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">',
+			`<a href="${scriptHref}">Unsafe link</a>`,
+			`<img src="${scriptSrc}">`,
+		].join(''),
+	);
+	assert.deepEqual(await checkBuiltRoutes({ distRoot: root, ...options }), [
+		`guide/index.html: unsafe href ${JSON.stringify(scriptHref)} (script URL schemes are forbidden)`,
+		`guide/index.html: unsafe src ${JSON.stringify(scriptSrc)} (script URL schemes are forbidden)`,
+	]);
+});
+
 test('reports missing, extra, broken, and fragment failures deterministically', async (context) => {
 	const root = await fixture();
 	context.after(() => rm(root, { recursive: true, force: true }));
