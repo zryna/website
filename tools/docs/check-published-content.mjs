@@ -306,6 +306,7 @@ function visibleText(html) {
 
 const balanceDownload = 'labs/balance/zryna-balance-v1.zip';
 const checkDownload = 'labs/examples/zryna-check-0.2.3.zip';
+const pilotDownload = 'labs/pilot/zryna-pilot-v1.zip';
 const practiceDownload = 'labs/practice/zryna-practice-0.2.3.zip';
 const projectsDownload = 'labs/projects/zryna-projects-0.2.3.zip';
 const mathDownload = 'labs/ganit/zryna-math-v1.zip';
@@ -385,6 +386,7 @@ export function verifyContent(
 	}
 	if (route === '/guides/readings/') checkMathDownload(html, readingsDownload);
 	if (route === '/guides/examples/') checkMathDownload(html, checkDownload);
+	if (route === '/guides/pilot/') checkMathDownload(html, pilotDownload);
 	if (route === '/guides/practice/') checkMathDownload(html, practiceDownload);
 	if (route === '/guides/projects/') checkMathDownload(html, projectsDownload);
 	if (route === '/guides/balance/') checkMathDownload(html, balanceDownload);
@@ -441,6 +443,7 @@ async function verifyLabAssets(origin) {
 		'labs/balance/reader.js',
 		'labs/pilot/worksheet.js',
 		'labs/pilot/record.js',
+		pilotDownload,
 		'labs/balance/controls.js',
 		'labs/balance/lab.js',
 		balanceDownload,
