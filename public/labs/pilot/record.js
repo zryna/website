@@ -1,11 +1,16 @@
 const targets = {
-	linux: 'x86_64-unknown-linux-gnu.tar.gz',
-	windows: 'x86_64-pc-windows-msvc.zip',
+	linux: 'x86_64-unknown-linux-gnu',
+	windows: 'x86_64-pc-windows-msvc',
 };
-export function archive(host) {
+export function target(host) {
 	if (typeof host !== 'string' || !Object.hasOwn(targets, host))
 		throw new Error('Select a supported host');
-	return 'zryna-setup-0.1.0-candidate.3-' + targets[host];
+	return targets[host];
+}
+
+const candidate = '0.1.0-candidate.3';
+export function archive(host) {
+	return 'zryna-setup-' + candidate + '-' + target(host) + (host === 'linux' ? '.tar.gz' : '.zip');
 }
 
 export function digest(value) {
@@ -14,18 +19,81 @@ export function digest(value) {
 		: '';
 }
 
-export async function hashFile(file, name) {
-	const max = name === 'setup.json' ? 1024 ** 2 : 192 * 1024 ** 2;
+async function readFile(file, name) {
+	const max = name === 'setup.json' ? 256 * 1024 : 192 * 1024 ** 2;
 	if (file.name !== name || file.size < 1 || file.size > max) throw new Error('file');
 	const bytes = await file.arrayBuffer();
 	if (bytes.byteLength !== file.size) throw new Error('length');
 	const hash = await crypto.subtle.digest('SHA-256', bytes);
-	return Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, '0')).join('');
+	return {
+		bytes,
+		digest: Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, '0')).join(''),
+	};
+}
+
+export async function hashFile(file, name) {
+	return (await readFile(file, name)).digest;
 }
 
 export function match(expected, observed) {
 	if (!digest(expected) || !digest(observed)) return 'missing';
 	return digest(expected) === digest(observed) ? 'match' : 'mismatch';
+}
+
+export async function readManifest(file, supplied) {
+	const { bytes, digest } = await readFile(file, 'setup.json');
+	if (match(supplied, digest) !== 'match') return { digest };
+	try {
+		const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
+		const setup = JSON.parse(text);
+		// The fixed setup writer uses this exact layout. Reject ambiguous duplicate keys.
+		if (
+			setup &&
+			typeof setup === 'object' &&
+			!Array.isArray(setup) &&
+			text === JSON.stringify(setup, null, 2) + '\n'
+		)
+			return { digest, setup };
+	} catch {
+		// Keep the digest for a blocked report without copying untrusted text.
+	}
+	return { digest };
+}
+
+const revision = (value) => typeof value === 'string' && /^[a-f0-9]{40}$/.test(value);
+const identity = {
+	format: 'zryna.portable-setup.v1',
+	candidate,
+	status: 'review-candidate',
+	productionAdmission: 'forbidden',
+};
+
+export function reviewProblem(host, checks, source = {}) {
+	if (source.target !== target(host)) return 'target';
+	if (!revision(source.sourceCommit)) return 'sourceCommit';
+	if (!revision(source.sourceTree)) return 'sourceTree';
+	if (!digest(checks[0]?.[0])) return 'archive SHA-256';
+	if (!digest(checks[1]?.[0])) return 'setup.json SHA-256';
+	return '';
+}
+
+export function handoffProblem(host, checks, source = {}) {
+	const missing = reviewProblem(host, checks, source);
+	if (missing) return missing;
+	if (match(...checks[0]) !== 'match') return 'archive SHA-256';
+	if (
+		checks.length !== 2 ||
+		match(...checks[1]) !== 'match' ||
+		source.manifest?.digest !== digest(checks[1][1])
+	)
+		return 'setup.json SHA-256';
+	const setup = source.manifest.setup;
+	if (!setup) return 'setup.json';
+	for (const [field, value] of Object.entries(identity)) if (setup[field] !== value) return field;
+	for (const field of ['target', 'sourceCommit', 'sourceTree'])
+		if (setup[field] !== source[field]) return field;
+	if (!revision(setup.compilerSource)) return 'compilerSource';
+	return '';
 }
 
 // Keep each lane in the order of the compiler pilot report.
@@ -69,11 +137,8 @@ export function outcome(expected, entry) {
 	return Number(value) === expected ? 'pass' : 'fail';
 }
 
-export function results(host, checks, entries) {
-	archive(host);
-	const ready =
-		checks.length === 2 &&
-		[0, 1].every((i) => Array.isArray(checks[i]) && match(...checks[i]) === 'match');
+export function results(host, checks, entries, source) {
+	const ready = !handoffProblem(host, checks, source);
 	return exercises.flatMap(([lane, name, , expected], index) => {
 		if (lane === 'linux' && host !== 'linux') return [];
 		const entry = entries[index];
@@ -95,12 +160,16 @@ export function results(host, checks, entries) {
 	});
 }
 
-export function report(host, checks, entries) {
-	const rows = results(host, checks, entries);
+export function report(host, checks, entries, source = {}) {
+	const rows = results(host, checks, entries, source);
+	const field = handoffProblem(host, checks, source);
+	const setup = source.manifest?.setup;
+	const id = (value) => (revision(value) ? value : 'missing');
+	const triple = (value) => (Object.values(targets).includes(value) ? value : 'missing');
 	const output = [
 		'# Private setup pilot draft',
 		'',
-		'[Fixed exercise](https://github.com/zryna/zryna/blob/b7abfac4a9c67841a5061c6fa8b7b1da3db253ff/docs/BETA_PILOT_KIT.md)',
+		'[Fixed exercise](https://github.com/zryna/zryna/blob/f9c4ecb07d4254ebb1bb4bbc11bf418667fd76af/docs/BETA_PILOT_KIT.md)',
 		'',
 		'Review before sharing. Omit secrets, source, logs and private paths.',
 		'Enter missing details offline. Self-reported comparisons do not authorize publication.',
@@ -110,6 +179,18 @@ export function report(host, checks, entries) {
 		'UTC draft date | ' + new Date().toISOString().slice(0, 10),
 		'Host | ' + host + ' x86-64',
 		'Candidate | ' + archive(host),
+		'Handoff check | ' + (field ? 'blocked · ' + field : 'match'),
+		'Reviewed target | ' + triple(source.target),
+		'Reviewed sourceCommit / sourceTree | ' +
+			id(source.sourceCommit) +
+			' / ' +
+			id(source.sourceTree),
+		'Setup target | ' + triple(setup?.target),
+		'Outer setup sourceCommit / sourceTree | ' +
+			id(setup?.sourceCommit) +
+			' / ' +
+			id(setup?.sourceTree),
+		'Bundled compilerSource | ' + id(setup?.compilerSource),
 		'OS release and clean image or existing machine | ',
 		'Reported compiler, server and extension versions | ',
 		'Editor version and isolated profile used | ',

@@ -1,4 +1,16 @@
-import { archive, digest, exercises, hashFile, match, report, results } from './record.js';
+import {
+	archive,
+	digest,
+	exercises,
+	handoffProblem,
+	hashFile,
+	match,
+	readManifest,
+	report,
+	results,
+	reviewProblem,
+	target,
+} from './record.js';
 
 const root = document.createElement('div');
 const hi =
@@ -38,7 +50,7 @@ make(top, 'strong', tr('Local worksheet', 'स्थानीय रिपोर
 make(top, 'span', tr('No upload', 'कोई अपलोड नहीं'));
 const language = button(top, hi ? 'English' : 'हिंदी', () => {
 	if (
-		(checks.some((c) => c.some(Boolean)) || entries.some((e) => e.status !== 'not run')) &&
+		(hasInput() || entries.some((e) => e.status !== 'not run')) &&
 		!window.confirm(
 			tr(
 				'Switching language clears this draft. Continue?',
@@ -56,25 +68,60 @@ const checks = [
 	['', ''],
 	['', ''],
 ];
+const source = { target: '', sourceCommit: '', sourceTree: '' };
+const hasInput = () => checks.some((c) => c.some(Boolean)) || Object.values(source).some(Boolean);
 const entries = exercises.map(() => ({ status: 'not run', value: '' }));
 const checkViews = [];
 const cards = [];
 let pending = false;
 const handoff = make(root, 'div', '', 'pilot-checks');
-make(handoff, 'h3', tr('1. Match both files', '1. दोनों फ़ाइलें मिलाएँ'));
+make(handoff, 'h3', tr('1. Check this build', '1. इस बिल्ड की जाँच करें'));
 make(
 	handoff,
 	'p',
 	tr(
-		'Use only files from the reviewed handoff. Your browser calculates SHA-256 locally.',
-		'सिर्फ़ समीक्षक से मिली फ़ाइलें चुनें। ब्राउज़र यहीं SHA-256 निकालेगा।',
+		'Copy all five values from the reviewer before choosing files. Use the outer setup revision, separate from the compiler and your checkout.',
+		'फ़ाइलें चुनने से पहले समीक्षक की पाँचों वैल्यू भरें। सेटअप के कमिट और ट्री को कंपाइलर या अपने चेकआउट से अलग रखें।',
 	),
 );
 
-function clearManifest() {
-	checks[1].fill('');
-	checkViews[1].field.value = '';
-	checkViews[1].file.value = '';
+const review = make(handoff, 'fieldset');
+make(review, 'legend', tr('Reviewed setup details', 'समीक्षक से मिली जानकारी'));
+const reviewNote = make(review, 'p');
+reviewNote.id = 'pilot-review-note';
+reviewNote.setAttribute('role', 'status');
+function reviewedInput(label, placeholder, onInput) {
+	const supplied = make(review, 'label', label);
+	const field = make(supplied, 'input');
+	field.type = 'text';
+	field.placeholder = placeholder;
+	field.spellcheck = false;
+	field.autocomplete = 'off';
+	field.maxLength = 128;
+	field.setAttribute('aria-describedby', reviewNote.id);
+	field.oninput = () => {
+		clearFiles();
+		onInput(field.value.trim());
+		update();
+	};
+	return field;
+}
+const details = {};
+for (const key of Object.keys(source)) {
+	details[key] = reviewedInput(
+		key,
+		key === 'target' ? target(host.value) : tr('40 lowercase hex digits', '40 अक्षर (0–9 और a–f)'),
+		(value) => {
+			source[key] = value;
+		},
+	);
+}
+function clearFiles() {
+	delete source.manifest;
+	for (const [i, v] of checkViews.entries()) {
+		checks[i][1] = '';
+		v.file.value = '';
+	}
 }
 function createCheck(index) {
 	const block = make(handoff, 'fieldset');
@@ -84,35 +131,29 @@ function createCheck(index) {
 		index ? tr('Setup manifest', 'सेटअप की जानकारी') : tr('Unopened archive', 'बंद पैकेज'),
 	);
 	const name = make(block, 'code');
-	const supplied = make(
-		block,
-		'label',
-		tr('SHA-256 from reviewer', 'समीक्षक से मिली SHA-256 वैल्यू'),
+	const field = reviewedInput(
+		index ? 'setup.json SHA-256' : tr('Archive SHA-256', 'पैकेज SHA-256'),
+		tr('64 hexadecimal characters', '64 हेक्स अंक'),
+		(value) => {
+			checks[index][0] = value;
+		},
 	);
-	const field = make(supplied, 'input');
-	field.type = 'text';
-	field.placeholder = tr('64 hexadecimal characters', '64 हेक्स अंक');
-	field.spellcheck = false;
-	field.autocomplete = 'off';
-	field.maxLength = 128;
 	const file = make(block, 'input');
 	file.type = 'file';
 	file.setAttribute('aria-label', tr('Choose ', 'चुनें · ') + label.textContent);
 	const id = 'pilot-note-' + index;
-	field.setAttribute('aria-describedby', id);
 	file.setAttribute('aria-describedby', id);
 	const note = make(block, 'p');
 	note.id = id;
 	note.setAttribute('role', 'status');
 	const computed = make(block, 'code');
-	field.oninput = () => {
-		if (index === 0) clearManifest();
-		checks[index][0] = field.value;
-		update();
-	};
 	file.onchange = async () => {
-		if (index === 0) clearManifest();
 		const chosen = file.files[0];
+		delete source.manifest;
+		if (index === 0) {
+			checks[1][1] = '';
+			checkViews[1].file.value = '';
+		}
 		checks[index][1] = '';
 		if (!chosen) {
 			update();
@@ -123,7 +164,11 @@ function createCheck(index) {
 		note.textContent = tr('Reading locally…', 'फ़ाइल पढ़ रहे हैं…');
 		let problem = false;
 		try {
-			checks[index][1] = await hashFile(chosen, index ? 'setup.json' : archive(host.value));
+			if (index === 0) checks[0][1] = await hashFile(chosen, archive(host.value));
+			else {
+				source.manifest = await readManifest(chosen, checks[1][0]);
+				checks[1][1] = source.manifest.digest;
+			}
 		} catch {
 			problem = true;
 		} finally {
@@ -132,8 +177,8 @@ function createCheck(index) {
 		}
 		if (problem)
 			note.textContent = tr(
-				'Check the exact name. Use a file up to 192 MiB (1 MiB for setup.json) and a browser with Web Crypto.',
-				'फ़ाइल का नाम जाँचें। पैकेज 192 MiB और setup.json 1 MiB तक हो। Web Crypto वाला ब्राउज़र इस्तेमाल करें।',
+				'Check the exact name. Use a file up to 192 MiB (256 KiB for setup.json) and a browser with Web Crypto.',
+				'फ़ाइल का नाम जाँचें। पैकेज 192 MiB और setup.json 256 KiB तक हो। Web Crypto वाला ब्राउज़र इस्तेमाल करें।',
 			);
 	};
 	return { block, field, file, name, note, computed };
@@ -159,8 +204,8 @@ for (const [key, title] of [
 					'अलग सोर्स चेकआउट इस्तेमाल करें। ये नतीजे सेटअप में नहीं गिने जाएँगे।',
 				)
 			: tr(
-					'Match both files to record setup results.',
-					'सेटअप के नतीजे दर्ज करने से पहले दोनों फ़ाइलें मिलाएँ।',
+					'Confirm the setup identity and both file digests to record results.',
+					'नतीजे दर्ज करने से पहले सेटअप की पहचान और दोनों फ़ाइलों की जाँच करें।',
 				),
 	);
 	const fields = make(panel, 'div');
@@ -208,7 +253,7 @@ const save = button(
 	foot,
 	tr('Save private draft', 'रिपोर्ट सहेजें'),
 	() => {
-		const blob = new Blob([report(host.value, checks, entries)], {
+		const blob = new Blob([report(host.value, checks, entries, source)], {
 			type: 'text/markdown;charset=utf-8',
 		});
 		const link = document.createElement('a');
@@ -226,10 +271,9 @@ const reset = button(foot, tr('Start over', 'फिर से शुरू क�
 		)
 	)
 		return;
-	for (const v of checkViews) {
-		v.field.value = '';
-		v.file.value = '';
-	}
+	clearFiles();
+	for (const [key, field] of Object.entries(details)) source[key] = field.value = '';
+	for (const v of checkViews) v.field.value = '';
 	for (const pair of checks) pair.fill('');
 	for (const [i, card] of cards.entries()) {
 		entries[i] = { status: 'not run', value: '' };
@@ -240,38 +284,54 @@ const reset = button(foot, tr('Start over', 'फिर से शुरू क�
 	update();
 	host.focus();
 });
-function hint(index, states, expected) {
+function hint(index, states, problem, missing) {
+	if (missing) return tr('Complete the reviewed details first.', 'पहले समीक्षक की जानकारी भरें।');
 	if (states[index] === 'mismatch')
 		return tr('Stop. The digests differ.', 'रुकें। दोनों वैल्यू अलग हैं।');
 	if (states[index] === 'match')
 		return index
-			? tr('Both match. Follow the setup guide.', 'दोनों मेल खाते हैं। सेटअप गाइड देखें।')
+			? problem
+				? tr('Stop. Check ', 'रुकें। जाँचें · ') + problem
+				: tr(
+						'Setup details and both digests match. Follow the guide.',
+						'सेटअप की जानकारी और दोनों वैल्यू मेल खाती हैं। गाइड देखें।',
+					)
 			: tr('Archive matches. Extract to a new folder.', 'पैकेज मेल खाता है। नए फ़ोल्डर में खोलें।');
 	if (index && states[0] !== 'match') return tr('Match the archive first.', 'पहले पैकेज मिलाएँ।');
-	if (!expected) return tr('Waiting for a digest.', 'SHA-256 वैल्यू भरें।');
-	if (!digest(expected))
-		return tr('Enter exactly 64 hexadecimal characters.', 'ठीक 64 हेक्स अंक दर्ज करें।');
 	return tr('Choose the named file.', 'ऊपर दी गई फ़ाइल चुनें।');
 }
 function update() {
 	const changed = entries.some((e) => e.status !== 'not run');
 	const hasSetup = entries.some((e, i) => e.status !== 'not run' && exercises[i][0] !== 'checkout');
 	const states = checks.map((c) => match(...c));
-	const ok = states.every((s) => s === 'match');
-	host.disabled = pending || changed || checks.some((c) => c.some(Boolean));
+	const missing = reviewProblem(host.value, checks, source);
+	const problem = handoffProblem(host.value, checks, source);
+	const ok = !problem;
+	host.disabled = pending || changed || hasInput();
+	review.disabled = pending || hasSetup;
+	details.target.placeholder = target(host.value);
+	reviewNote.textContent = missing
+		? tr('Enter or correct ', 'यह जानकारी भरें या ठीक करें · ') + missing
+		: tr(
+				'Both hashes are calculated in this browser. Your files stay on this device.',
+				'ब्राउज़र दोनों हैश यहीं निकालेगा। आपकी फ़ाइलें इसी डिवाइस पर रहेंगी।',
+			);
+	for (const [key, field] of Object.entries(details))
+		field.setAttribute('aria-invalid', String(Boolean(field.value && missing === key)));
 	language.disabled = save.disabled = reset.disabled = pending;
 	for (const [i, v] of checkViews.entries()) {
 		const [expected, actual] = checks[i];
-		v.block.disabled = pending || hasSetup || (i === 1 && states[0] !== 'match');
+		v.block.disabled =
+			pending || hasSetup || Boolean(missing) || (i === 1 && states[0] !== 'match');
 		v.name.textContent = i ? 'setup.json' : archive(host.value);
 		v.field.setAttribute('aria-invalid', String(Boolean(expected && !digest(expected))));
 		v.file.disabled = !digest(expected);
 		v.computed.textContent = actual;
 		v.computed.hidden = !actual;
-		v.note.dataset.result = states[i];
-		v.note.textContent = hint(i, states, expected);
+		v.note.dataset.result = i === 1 && states[i] === 'match' && problem ? 'mismatch' : states[i];
+		v.note.textContent = hint(i, states, problem, missing);
 	}
-	const rows = results(host.value, checks, entries);
+	const rows = results(host.value, checks, entries, source);
 	for (const [key, { panel, count }] of Object.entries(panels)) {
 		const group = rows.filter((row) => row.lane === key);
 		panel.hidden = !group.length;
@@ -292,8 +352,8 @@ function update() {
 	const failed = rows.filter((r) => r.status === 'fail').length;
 	feedback.textContent =
 		(ok
-			? tr('File digests match.', 'दोनों फ़ाइलें मेल खाती हैं।')
-			: tr('Setup blocked until both digests match.', 'दोनों वैल्यू मिलने तक सेटअप रुका है।')) +
+			? tr('Setup identity and files match.', 'सेटअप की पहचान और फ़ाइलें मेल खाती हैं।')
+			: tr('Setup blocked. Check ', 'सेटअप रुका है। जाँचें · ') + problem + '.') +
 		' ' +
 		(failed ? labels.fail + ' · ' + failed + '. ' : '') +
 		tr('Save before changing host or files.', 'सिस्टम या फ़ाइल बदलने से पहले सहेजें।');
