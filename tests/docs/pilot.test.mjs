@@ -6,6 +6,7 @@ import {
 	digest,
 	exercises,
 	hashFile,
+	readManifest,
 	match,
 	outcome,
 	report,
@@ -18,6 +19,24 @@ const ok = [
 	[sha, sha],
 	['b'.repeat(64), 'B'.repeat(64)],
 ];
+const sourceCommit = 'c'.repeat(40);
+const sourceTree = 'd'.repeat(40);
+const compilerSource = 'e'.repeat(40);
+const linuxTarget = 'x86_64-unknown-linux-gnu';
+const windowsTarget = 'x86_64-pc-windows-msvc';
+function handoff(target) {
+	const source = { target, sourceCommit, sourceTree };
+	const setup = {
+		format: 'zryna.portable-setup.v1',
+		candidate: '0.1.0-candidate.3',
+		status: 'review-candidate',
+		productionAdmission: 'forbidden',
+		...source,
+		compilerSource,
+	};
+	return { ...source, manifest: { digest: ok[1][0], setup } };
+}
+
 const entries = () => exercises.map(([, , , n]) => ({ status: 'observed', value: String(n) }));
 
 test('Only the exact candidate filenames and bounded bytes are hashed', async () => {
@@ -34,7 +53,7 @@ test('Only the exact candidate filenames and bounded bytes are hashed', async ()
 	await assert.rejects(hashFile(manifest, archive('windows')), /file/);
 	await assert.rejects(hashFile(new File([], 'setup.json'), 'setup.json'), /file/);
 	for (const [name, size] of [
-		['setup.json', 1024 ** 2 + 1],
+		['setup.json', 256 * 1024 + 1],
 		[archive('windows'), 192 * 1024 ** 2 + 1],
 	]) {
 		await assert.rejects(hashFile({ name, size }, name), /file/);
@@ -43,6 +62,30 @@ test('Only the exact candidate filenames and bounded bytes are hashed', async ()
 		hashFile({ name: 'setup.json', size: 1, arrayBuffer: () => new ArrayBuffer(3) }, 'setup.json'),
 		/length/,
 	);
+});
+test('Only the exact reviewed manifest bytes supply the setup revision', async () => {
+	const input = handoff(linuxTarget);
+	const setup = input.manifest.setup;
+	const text = JSON.stringify(setup, null, 2) + '\n';
+	const file = new File([text], 'setup.json');
+	const digest = await hashFile(file, 'setup.json');
+	assert.deepEqual(await readManifest(file, digest.toUpperCase()), { digest, setup });
+	assert.deepEqual(await readManifest(file, sha), { digest });
+	for (const invalid of [
+		'{',
+		'null',
+		'[]',
+		new Uint8Array([0xff]),
+		text.replace('{', '{\n  "sourceTree": "another",'),
+	]) {
+		const bad = new File([invalid], 'setup.json');
+		const value = await hashFile(bad, 'setup.json');
+		const manifest = await readManifest(bad, value);
+		assert.deepEqual(manifest, { digest: value });
+		const draft = report('linux', [ok[0], [value, value]], entries(), { ...input, manifest });
+		assert(draft.includes('Handoff check | blocked · setup.json'));
+		assert.doesNotMatch(draft, /another/);
+	}
 });
 test('Missing, partial and wrong handoff data cannot admit candidate observations', () => {
 	assert.equal(digest(' ' + sha.toUpperCase() + ' '), sha);
@@ -60,6 +103,76 @@ test('Missing, partial and wrong handoff data cannot admit candidate observation
 		assert(rows.filter((r) => r.lane !== 'checkout').every((r) => r.actual === ''));
 	}
 });
+test('Matching file hashes alone cannot admit another build or host', () => {
+	for (const [host, target] of [
+		['linux', linuxTarget],
+		['windows', windowsTarget],
+	]) {
+		const block = (identity, field) => {
+			const lines = results(host, ok, entries(), identity);
+			assert(
+				lines
+					.filter((r) => r.lane !== 'checkout')
+					.every((r) => r.status === 'blocked' && r.actual === ''),
+			);
+			assert(lines.filter((r) => r.lane === 'checkout').every((r) => r.status === 'pass'));
+			const draft = report(host, ok, entries(), identity);
+			assert(draft.includes('Handoff check | blocked · ' + field));
+			assert.doesNotMatch(draft, /private input/);
+		};
+		block(undefined, 'target');
+		block(handoff(target === linuxTarget ? windowsTarget : linuxTarget), 'target');
+		for (const field of ['target', 'sourceCommit', 'sourceTree']) {
+			const identity = handoff(target);
+			identity[field] = 'private input';
+			block(identity, field);
+		}
+		for (const field of [
+			'format',
+			'candidate',
+			'status',
+			'productionAdmission',
+			'target',
+			'sourceCommit',
+			'sourceTree',
+			'compilerSource',
+		]) {
+			const identity = handoff(target);
+			delete identity.manifest.setup[field];
+			block(identity, field);
+			identity.manifest.setup[field] = 'private input';
+			block(identity, field);
+		}
+		const rebuilt = handoff(target);
+		rebuilt.manifest.setup.sourceCommit = compilerSource;
+		rebuilt.manifest.setup.sourceTree = sourceCommit;
+		block(rebuilt, 'sourceCommit');
+		rebuilt.manifest.setup.sourceCommit = sourceCommit;
+		block(rebuilt, 'sourceTree');
+		rebuilt.manifest.digest = sha;
+		block(rebuilt, 'setup.json SHA-256');
+	}
+});
+test('The private report separates setup, compiler and comparison revisions', () => {
+	const input = handoff(linuxTarget);
+	const draft = report('linux', ok, entries(), input);
+	assert(draft.includes('Setup target | ' + linuxTarget));
+	assert(
+		draft.includes('Outer setup sourceCommit / sourceTree | ' + sourceCommit + ' / ' + sourceTree),
+	);
+	assert(draft.includes('Bundled compilerSource | ' + compilerSource));
+	assert(draft.includes('Checkout revision for comparison only | '));
+	assert(draft.includes('Handoff check | match'));
+	for (const [checks, field] of [
+		[[[sha, ''], ok[1]], 'archive SHA-256'],
+		[[[sha, ok[1][0]], ok[1]], 'archive SHA-256'],
+		[[ok[0], [sha, ok[1][0]]], 'setup.json SHA-256'],
+	]) {
+		assert(
+			report('linux', checks, entries(), input).includes('Handoff check | blocked · ' + field),
+		);
+	}
+});
 test('A valid scalar must equal the expected signed i32', () => {
 	const actual = (value) => outcome(-6, { status: 'observed', value });
 	assert.equal(actual('-6'), 'pass');
@@ -71,8 +184,8 @@ test('A valid scalar must equal the expected signed i32', () => {
 	assert.throws(() => outcome(-6, { status: 'pass' }));
 });
 test('Eight candidate rows stay separate from editor M3, checkout and optional Linux', () => {
-	const linux = results('linux', ok, entries());
-	const win = results('windows', ok, entries());
+	const linux = results('linux', ok, entries(), handoff(linuxTarget));
+	const win = results('windows', ok, entries(), handoff(windowsTarget));
 	assert.equal(linux.length, 14);
 	assert.deepEqual(win, linux.slice(0, -1));
 	assert.deepEqual(
@@ -93,7 +206,7 @@ test('Private drafts retain missing results and wrong numbers without copying fr
 	items[3].value = 'private input';
 	items[4].status = 'not run';
 	items[8].status = 'blocked';
-	const output = report('windows', ok, items);
+	const output = report('windows', ok, items, handoff(windowsTarget));
 	assert.match(output, /i32 42 \| fail \| i32 41/);
 	assert.match(output, /i32 9 \| incomplete/);
 	assert.match(output, /i32 26 \| not run/);
@@ -113,6 +226,10 @@ test('The public worksheet keeps the fallback, pinned guidance and local-only co
 	assert.match(page, /docs\/BETA_PILOT_REPORT.md/);
 	assert.match(page, /docs\/PORTABLE_SETUP.md/);
 	assert.match(page, /SECURITY.md/);
+	for (const key of ['target', 'sourceCommit', 'sourceTree', 'compilerSource']) {
+		const [en, hi] = page.split('<h2 id="steps-hi"');
+		assert(en.includes(key) && hi.includes(key));
+	}
 	assert.doesNotMatch(
 		ui + logic,
 		/\b(?:fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|indexedDB|innerHTML|WebSocket|FormData)\b/,
