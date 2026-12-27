@@ -9,8 +9,8 @@ fetchRetries: 5
 fetchRetryMintimeout: 10000
 fetchRetryMaxtimeout: 60000
 
-# Both consumers still request 7.x. The site builds with Node 24, which can load
-# the ESM parser. Remove these pins once upstream requires the corrected release.
+# SVGO 4 still requests css-select 6 and css-what 7. Node 24 can load their ESM
+# replacements. Remove these pins once SVGO updates both dependencies.
 overrides:
-  'css-select@6.0.0>css-what': 8.1.0
+  'svgo@4.1.0>css-select': 7.0.0
   'svgo@4.1.0>css-what': 8.1.0
