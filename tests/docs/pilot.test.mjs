@@ -240,6 +240,15 @@ test('The pilot gives volunteers the public sign-up link before asking for a set
 	const intro = page.split('<section class="pilot"')[0];
 	const signup = 'https://github.com/zryna/zryna/issues/424#issuecomment-8114147304';
 	assert.equal(intro.split(signup).length - 1, 2);
+	const discussion = 'https://github.com/zryna/zryna/discussions/639';
+	const [english, hindi] = intro.split('<div lang="hi">');
+	for (const section of [english, hindi]) {
+		assert.equal(section.split(signup).length - 1, 1);
+		assert.equal(section.split(discussion).length - 1, 1);
+		for (const detail of ['Ubuntu 24.04 x64', 'Windows Server 2022 x64', 'setup.json', 'not run']) {
+			assert.ok(section.replace(/\s+/gu, ' ').includes(detail), detail);
+		}
+	}
 	assert.match(intro, /Linux x86-64/);
 	assert.match(intro, /Windows x86-64/);
 	assert.match(intro, /wait for a reviewed handoff/i);
@@ -268,7 +277,8 @@ test('The public worksheet keeps the fallback, pinned guidance and local-only co
 	const route = '/guides/pilot/';
 	const html =
 		`<a href="/${download}" download>Download the pilot kit</a>` +
-		'<p>Setup pilot worksheet 0.1.0-candidate.3 Stop on a mismatch Save a private draft हिंदी में जाँच कैसे करें</p><div id="pilot-load">The worksheet needs JavaScript</div>';
+		'<p>Setup pilot worksheet 0.1.0-candidate.3 Stop on a mismatch Save a private draft हिंदी में जाँच कैसे करें</p>' +
+		'<p>Never attach it to a public reply. रिपोर्ट सार्वजनिक जवाब में न लगाएँ।</p><div id="pilot-load">The worksheet needs JavaScript</div>';
 	verifyContent(route, html);
 	for (const part of [
 		download,
@@ -276,6 +286,8 @@ test('The public worksheet keeps the fallback, pinned guidance and local-only co
 		'Stop on a mismatch',
 		'0.1.0-candidate.3',
 		'worksheet needs JavaScript',
+		'Never attach it to a public reply.',
+		'रिपोर्ट सार्वजनिक जवाब में न लगाएँ।',
 	]) {
 		assert.throws(() => verifyContent(route, html.replace(part, '')));
 	}
