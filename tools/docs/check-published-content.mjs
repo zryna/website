@@ -26,6 +26,8 @@ const GUIDE_CONTENT = new Map([
 			'0.1.0-candidate.3',
 			'Stop on a mismatch',
 			'Save a private draft',
+			'Never attach it to a public reply.',
+			'रिपोर्ट सार्वजनिक जवाब में न लगाएँ।',
 			'हिंदी में जाँच कैसे करें',
 		],
 	],
