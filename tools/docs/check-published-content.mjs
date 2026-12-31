@@ -260,7 +260,13 @@ export const M4_CONTENT = new Map([
 	[M4_SUPPORT_ROUTE, ['static contract', 'not-evaluated', 'Runnable examples', 'M0–M3']],
 	[
 		M4_CONFORMANCE_ROUTE,
-		['twelve primary rows', 'Exact-limit', 'live publication', 'not-evaluated'],
+		[
+			'12 rows covering six modes on Linux x86-64 and Windows x64',
+			'Exact-limit',
+			'live publication',
+			'not-evaluated',
+			'Each new revision needs fresh review and live verification.',
+		],
 	],
 	[
 		`${PREFIX}browser-component-v1/`,

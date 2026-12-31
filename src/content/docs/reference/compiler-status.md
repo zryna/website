@@ -4,10 +4,10 @@ description: The authenticated current compiler status imported from the compile
 ---
 
 The website pins and validates the compiler-owned `next` bundle from commit
-[`01c81f4087982b2f1c99c85f9a7c0360dbeb0e28`](https://github.com/zryna/zryna/commit/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28).
+[`b1f298fbd37b616ff491e1a80f5222bc82268d31`](https://github.com/zryna/zryna/commit/b1f298fbd37b616ff491e1a80f5222bc82268d31).
 Its manifest, source commit/ref, document inventory, sizes, and hashes are checked before the site
 builds. The reviewed manifest SHA-256 is
-`f1c4e2a1baaef84ecfe472a7d9b830ad49d5b1eb535e99fca6143a0e636abf30`.
+`2dcdc78eb34cd7c2442019daf38c8417daad575124872b8f156378f8176dbcab`.
 
 The official [documentation publication receipts](/reference/documentation-bundles/) authenticate
 this import. Full M6 runtime acceptance retains its separate published-compiler and exact-source
@@ -64,23 +64,20 @@ Zryna remains experimental and not production-ready. Final milestone closure is 
 
 ## Bounded M4 components and capabilities
 
-Read the [fixed M4 support matrix](/reference/compiler/next/reference/m4-support/) and
-[conformance boundary](/reference/compiler/next/reference/m4-conformance/) before selecting a mode.
-The static matrix defines twelve rows and records `not-evaluated`; it does not itself
-authenticate execution, installation, signed release, deployment or milestone closure.
+The [support matrix](/reference/compiler/next/reference/m4-support/) lists six modes on Linux
+x86-64 and Windows x64. Check the baseline for your row. The eight command and server rows
+identify Wasmtime 48.0.12 as the consumer. The static value `not-evaluated` describes the
+matrix itself. See the [publication records](/reference/documentation-bundles/) for the tests
+run on this revision.
 
-- [Browser scalar component](/reference/compiler/next/reference/browser-component-v1/): checkout build, pinned Chrome
-  fixture, no guest imports; synchronous deadlines are post-hoc.
-- [Command walkthrough](/reference/compiler/next/reference/wasi-command-getting-started/): checkout or a fresh
-  content-verified installation, pure/error results and one caller-private literal environment key.
-- [Finite status service](/reference/compiler/next/reference/wasi-server-status-v1/) and
-  [separately approved clock/status](/reference/compiler/next/reference/wasi-server-clock-status-v1/): checkout-only
-  loopback listeners; listener approval never grants guest clock permission.
+- Default components are build-only. The [browser fixture](/reference/compiler/next/reference/browser-component-v1/)
+  uses pinned Chrome without guest imports. Synchronous calls cannot be preempted.
+- The [command profile](/reference/compiler/next/reference/wasi-command-getting-started/) runs
+  from a checkout or a fresh, content-verified installation. Existing beta archives are excluded.
+- The [status service](/reference/compiler/next/reference/wasi-server-status-v1/) and
+  [clock variant](/reference/compiler/next/reference/wasi-server-clock-status-v1/) require a checkout.
+  Both use finite loopback listeners. Guest clock access requires a separate approval.
 
-Use the [command sources](/reference/compiler/next/examples/wasi-command/),
-[status example](/reference/compiler/next/examples/wasi-server-status/) and
-[denied/granted clock example](/reference/compiler/next/examples/wasi-server-clock/).
-Installed components/browser/server, existing immutable beta H1, other browsers/platforms,
-general WASI authority, signed release authentication and production admission remain excluded.
-M0–M3 keep their existing profiles, bounds and manifests. The publication gate and milestone closure
-remain recorded in [Issue #402](https://github.com/zryna/zryna/issues/402).
+Installed component, browser and server modes remain unavailable. The
+[conformance boundary](/reference/compiler/next/reference/m4-conformance/) keeps content
+verification separate from signed releases and production approval.

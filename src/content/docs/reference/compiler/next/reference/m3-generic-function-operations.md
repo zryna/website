@@ -1,9 +1,9 @@
 ---
 title: "M3 private generic function operations"
-description: "Compiler-owned next documentation imported from 01c81f408798."
+description: "Compiler-owned next documentation imported from b1f298fbd37b."
 ---
 
-> Verified compiler source: [docs/M3_GENERIC_FUNCTION_OPERATIONS.md](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/docs/M3_GENERIC_FUNCTION_OPERATIONS.md) at commit `01c81f4087982b2f1c99c85f9a7c0360dbeb0e28`.
+> Verified compiler source: [docs/M3_GENERIC_FUNCTION_OPERATIONS.md](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/M3_GENERIC_FUNCTION_OPERATIONS.md) at commit `b1f298fbd37b616ff491e1a80f5222bc82268d31`.
 
 # Private generic function operations
 
@@ -52,7 +52,7 @@ multi-hop import, exact import/call-cycle diagnostics, and genuine cross-module 
 Imported owned-call preparation reuses the same exact/first-extra value and cleanup reservations;
 hostile IR mutations independently cover signature, result, ownership, cleanup, static-depth and
 deterministic-recovery boundaries rather than trusting the source resolver alone.
-The checked [owned-call closure matrix](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/docs/M3_OWNED_CALL_CLOSURE_MATRIX.md) binds these source claims
+The checked [owned-call closure matrix](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/M3_OWNED_CALL_CLOSURE_MATRIX.md) binds these source claims
 to independently constructed cross-module IR, hostile mutations and exact resource evidence.
 Borrow arguments require
 matching live aliases with exact referent/access and cannot escape the call; unsupported graph
@@ -128,7 +128,7 @@ the same checked transient begin/end and final owner drop. Checked descendants c
 FixedArray and Vec referents, using sealed fixed lengths or the selected Vec's runtime length
 without creating independent element owners or allocating intermediate clones.
 
-The [indexed-source adapter](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/docs/M3_INDEXED_SOURCE_OPERATIONS.md) also admits lexical nested
+The [indexed-source adapter](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/M3_INDEXED_SOURCE_OPERATIONS.md) also admits lexical nested
 borrowing from named complete containers. It builds a checked transient chain, then
 `BindIndexedBorrow` transfers the exact referent/access/region into a fresh persistent alias
 while clearing transient projectability. This infallible transfer has no owner, cleanup plan

@@ -20,7 +20,33 @@ The dedicated compiler documentation workflow exports the exact final-main bundl
 independently authenticating the complete foundation/M4 CI run and all six retained M4 evidence
 artifacts.
 
-### Current native frontend import
+### Current compiler reference
+
+Compiler revision [`b1f298fbd37b616ff491e1a80f5222bc82268d31`](https://github.com/zryna/zryna/commit/b1f298fbd37b616ff491e1a80f5222bc82268d31)
+supplies all 61 documents in `next`. The import keeps all 61 routes and updates 15 documents,
+including the [native source checks](/reference/compiler/next/reference/native-provider-migration/)
+and [component support matrix](/reference/compiler/next/reference/m4-support/).
+The immutable preview and tutorial keep their own versions.
+
+[Full compiler verification](https://github.com/zryna/zryna/actions/runs/52918944291/attempts/1)
+passed all 45 jobs, including six M4 jobs.
+[Documentation export](https://github.com/zryna/zryna/actions/runs/52930371971/attempts/1)
+authenticated that run and the six original archives before publishing the bundle.
+Both runs used attempt 1. All 63 files match the independently checked source export.
+
+| Record                              | Identifier or SHA-256                                              |
+| ----------------------------------- | ------------------------------------------------------------------ |
+| Compiler tree                       | `dbca24bc906a501252146a654b62d0e52bac4923`                         |
+| Manifest                            | `2dcdc78eb34cd7c2442019daf38c8417daad575124872b8f156378f8176dbcab` |
+| Gate archive `18314767910`          | `14a4ab58801ff1a7229842df7336f66c35abf77a8ee059ac76762434bc78f694` |
+| Documentation archive `18315695816` | `db4e574fe358e7d99c4d44920e233587cbaadf609c5e96dde8d65c7fa8a35c99` |
+| M4 registry                         | `5196c694a114e88abfd4785a9643d0f8028b5ac039cb50ff66e95de4f6d7148b` |
+| Canonical support JSON              | `529ac5dc0881ef5d48a07d06d18c96cb7553c36fef5714b9e8cc7ee8f31f2e0d` |
+
+The records identify the documentation for this source revision. Signed compiler releases and
+installed runtime support have separate verification requirements.
+
+### Previous native frontend import
 
 The authenticated 61-document import selects compiler commit `01c81f4087982b2f1c99c85f9a7c0360dbeb0e28`,
 tree `d5544b2df1fd19fd23bb65887a5f3cbec1b033d7`, and manifest SHA-256

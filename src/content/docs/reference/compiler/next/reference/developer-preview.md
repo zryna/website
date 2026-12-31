@@ -1,22 +1,22 @@
 ---
 title: "v0.1.0 Developer Preview policy"
-description: "Compiler-owned next documentation imported from 01c81f408798."
+description: "Compiler-owned next documentation imported from b1f298fbd37b."
 ---
 
-> Verified compiler source: [docs/DEVELOPER_PREVIEW.md](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/docs/DEVELOPER_PREVIEW.md) at commit `01c81f4087982b2f1c99c85f9a7c0360dbeb0e28`.
+> Verified compiler source: [docs/DEVELOPER_PREVIEW.md](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/DEVELOPER_PREVIEW.md) at commit `b1f298fbd37b616ff491e1a80f5222bc82268d31`.
 
 # v0.1.0 Developer Preview policy
 
 Zryna v0.1.0 is an experimental, source-based Developer Preview. It is not
 production-ready. It provides the documented repository-local M1–M3 workflows; it does not
 include standalone binaries, package installation, or stable compatibility guarantees.
-The `v0.1.0` tag and pre-release are not yet published.
+The [`v0.1.0` source preview](https://github.com/zryna/zryna/releases/tag/v0.1.0) shipped on 12 September 2026.
 
-This document defines the support and release contract for the proposed `v0.1.0` pre-release.
+This document preserves the support and release contract for the `v0.1.0` pre-release.
 It does not publish a release, authorize a tag, or make work planned for M4 and later public.
-The release exists only after the exact-revision checklist below is completed and Issue
-[#421](https://github.com/zryna/zryna/issues/421) publishes the immutable tag and GitHub
-pre-release.
+The [#421 publication record](https://github.com/zryna/zryna/issues/421) covers the immutable
+source preview. Later [`v0.2.3` downloads](https://github.com/zryna/zryna/releases/tag/v0.2.3)
+have their own installation and distribution evidence.
 
 ## Preview support matrix
 
@@ -90,6 +90,9 @@ support for in-progress M4–M7 work. The [current status](/reference/compiler/n
 contracts list further language and resource exclusions.
 
 ## Exact-revision release checklist
+
+This is the original pre-publication checklist for the recorded `v0.1.0` snapshot.
+The tag already exists. Do not rerun tag creation against the current checkout.
 
 The release owner records every result against one 40-character lowercase `main` commit. A result
 from an ancestor, a different operating system, a test listing, or a run with zero selected tests

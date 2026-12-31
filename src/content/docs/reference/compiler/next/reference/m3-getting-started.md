@@ -1,16 +1,18 @@
 ---
 title: "Your first M3 programs"
-description: "Compiler-owned next documentation imported from 01c81f408798."
+description: "Compiler-owned next documentation imported from b1f298fbd37b."
 ---
 
-> Verified compiler source: [docs/M3_GETTING_STARTED.md](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/docs/M3_GETTING_STARTED.md) at commit `01c81f4087982b2f1c99c85f9a7c0360dbeb0e28`.
+> Verified compiler source: [docs/M3_GETTING_STARTED.md](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/M3_GETTING_STARTED.md) at commit `b1f298fbd37b616ff491e1a80f5222bc82268d31`.
 
 # Your first M3 programs
 
 Zryna v0.1.0 is an experimental, source-based Developer Preview. It is not
 production-ready. It provides the documented repository-local M1–M3 workflows; it does not
-include standalone binaries, package installation, or stable compatibility guarantees. The
-`v0.1.0` tag and pre-release are not yet published. This guide uses exact public
+include standalone binaries, package installation, or stable compatibility guarantees.
+The [`v0.1.0` source preview](https://github.com/zryna/zryna/releases/tag/v0.1.0) shipped on 12 September 2026.
+
+This guide uses exact public
 `--profile data-ownership-v1` and scalar observations. Owned values remain inside Zryna; a String
 example does not print a string. Run commands from the compiler repository root. See
 [public boundaries](/reference/compiler/next/reference/m3-public-profile/) and the

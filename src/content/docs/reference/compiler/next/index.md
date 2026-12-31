@@ -3,7 +3,7 @@ title: Compiler reference (next)
 description: Authenticated compiler documentation imported from the next channel.
 ---
 
-This reference was imported from compiler commit [`01c81f4087982b2f1c99c85f9a7c0360dbeb0e28`](https://github.com/zryna/zryna/commit/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28).
+This reference was imported from compiler commit [`b1f298fbd37b616ff491e1a80f5222bc82268d31`](https://github.com/zryna/zryna/commit/b1f298fbd37b616ff491e1a80f5222bc82268d31).
 
 - [Bounded H1 command examples](/reference/compiler/next/examples/wasi-command/)
 - [Denied and granted clock status example](/reference/compiler/next/examples/wasi-server-clock/)

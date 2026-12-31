@@ -1,9 +1,9 @@
 ---
 title: "Frontend providers"
-description: "Compiler-owned next documentation imported from 01c81f408798."
+description: "Compiler-owned next documentation imported from b1f298fbd37b."
 ---
 
-> Verified compiler source: [docs/FRONTENDS.md](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/docs/FRONTENDS.md) at commit `01c81f4087982b2f1c99c85f9a7c0360dbeb0e28`.
+> Verified compiler source: [docs/FRONTENDS.md](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/FRONTENDS.md) at commit `b1f298fbd37b616ff491e1a80f5222bc82268d31`.
 
 # Replaceable frontend providers
 
@@ -45,7 +45,16 @@ normalized data. Zryna semantics remain authoritative.
 
 ## TypeScript 7 readiness
 
-TypeScript 7.0 does not ship a supported programmatic compiler API. Its CLI can run as a shadow compatibility check, but it is not a frontend provider. A TypeScript 7 adapter will be added only after an upstream API exposes the capabilities required by the provider conformance suite.
+[TypeScript 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)
+ships a native compiler. The [7.0.2 package](https://registry.npmjs.org/typescript/7.0.2)
+exposes its scanner and syntax interfaces under `typescript/unstable/`.
+The [7.1 release candidate](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/)
+introduces new API paths. Neither release replaces the pinned bootstrap provider in this checkout.
+
+Before adopting another provider, verify the supported API on a stable release and
+compare token boundaries, syntax trees, rejection categories and UTF-8 source spans
+across the profile fixtures. Measure end-to-end Zryna builds separately from upstream
+command-line timings. The default frontend already runs inside the native toolchain.
 
 Provider selection is capability-based:
 
@@ -63,6 +72,31 @@ conformance property: the provider-neutral DTO verifier does not independently r
 source subtree. Native/bootstrap differential qualification exercises that boundary without
 weakening either syntax verifier.
 
+## Reading a module rejection
+
+For `control-flow-v1`, `data-ownership-v1` and `bounded-generics-v1`, read the
+message and guidance alongside `ZRYNA-F1103`. A rejected request and a malformed
+protocol response share this code.
+
+For a rejected request, first check the selected profile's syntax. Use named
+imports such as `import { step } from "./math.zry";` when importing a function.
+A bare import such as `import "./math.zry";` is unsupported. The same rejection
+can also occur in a function body. For example,
+`return (input + 1);` uses a grouping expression. A typed local names the
+intermediate value in all three profiles.
+
+```ts
+export function value(input: i32): i32 {
+  const result: i32 = input + 1;
+  return result;
+}
+```
+
+If the input is supported, check which frontend was selected. A native build can
+reject syntax on a machine without Node.js. For an invalid protocol response,
+check the provider installation and protocol version. A global diagnostic has
+no verified source location. Keep its code and message together when reporting it.
+
 ## Source-coordinate contract
 
 Protocol v2 `span.start` and `span.end` are zero-based, half-open UTF-8 byte offsets. The
@@ -78,7 +112,7 @@ UTF-8 ranges before constructing `ProjectSyntaxSnapshot`. Provider transport byt
 before JSON decoding. Protocol v2 extends the original declaration boundary with executable
 syntax without changing the meaning of `start` and `end`. Its raw DTOs and verified types
 live in `zryna-syntax`, below all provider implementations. See
-[Syntax protocol v2](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/docs/SYNTAX_PROTOCOL_V2.md).
+[Syntax protocol v2](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/SYNTAX_PROTOCOL_V2.md).
 
 ## Protocol migration state
 

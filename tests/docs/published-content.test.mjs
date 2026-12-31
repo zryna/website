@@ -24,6 +24,24 @@ test('rendered M4 walkthroughs reject missing commands, results and capability b
 	}
 });
 
+test('the M4 conformance page ties all twelve rows to their hosts and revision', () => {
+	const route = '/reference/compiler/next/reference/m4-conformance/';
+	const commit = 'a'.repeat(40);
+	const check = (html) => verifyContent(route, html, commit, 'b'.repeat(64));
+	const html = `<main>${commit}
+		The registry has 12 rows covering six modes on Linux x86-64 and Windows x64.
+		Exact-limit tests, live publication and the static not-evaluated status.
+		Each new revision needs fresh review and live verification.</main>`;
+	check(html);
+	for (const [before, after] of [
+		['12 rows covering six modes', 'twelve primary rows'],
+		['Windows x64', 'Windows ARM64'],
+		['Each new revision needs fresh review and live verification.', ''],
+	]) {
+		assert.throws(() => check(html.replace(before, after)), /required M4 content missing/);
+	}
+});
+
 test('rendered public content rejects stale provenance and missing M3 or M6 contracts', () => {
 	const commit = 'a'.repeat(40);
 	const digest = 'b'.repeat(64);

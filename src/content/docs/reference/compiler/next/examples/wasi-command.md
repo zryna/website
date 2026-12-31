@@ -1,9 +1,9 @@
 ---
 title: "Bounded H1 command examples"
-description: "Compiler-owned next documentation imported from 01c81f408798."
+description: "Compiler-owned next documentation imported from b1f298fbd37b."
 ---
 
-> Verified compiler source: [examples/wasi-command/README.md](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/examples/wasi-command/README.md) at commit `01c81f4087982b2f1c99c85f9a7c0360dbeb0e28`.
+> Verified compiler source: [examples/wasi-command/README.md](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/examples/wasi-command/README.md) at commit `b1f298fbd37b616ff491e1a80f5222bc82268d31`.
 
 # Bounded H1 command examples
 

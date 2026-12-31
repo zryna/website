@@ -69,26 +69,18 @@ WASI/Components, a public owned ABI, FFI, threads or broader native platforms.
 
 ## 4. Bounded M4 components and capabilities
 
-Read the [fixed M4 support matrix](/reference/compiler/next/reference/m4-support/) and
-[conformance boundary](/reference/compiler/next/reference/m4-conformance/) before selecting a mode.
-The static matrix defines twelve rows and records `not-evaluated`; it does not itself
-authenticate execution, installation, signed release, deployment or milestone closure.
+[Issue #402](https://github.com/zryna/zryna/issues/402#issuecomment-6112068572) closed for a
+specific compiler and website revision. The [conformance guide](/reference/compiler/next/reference/m4-conformance/)
+explains which checks must run again when either changes.
 
-- [Browser scalar component](/reference/compiler/next/reference/browser-component-v1/): checkout build, pinned Chrome
-  fixture, no guest imports; synchronous deadlines are post-hoc.
-- [Command walkthrough](/reference/compiler/next/reference/wasi-command-getting-started/): checkout or a fresh
-  content-verified installation, pure/error results and one caller-private literal environment key.
-- [Finite status service](/reference/compiler/next/reference/wasi-server-status-v1/) and
-  [separately approved clock/status](/reference/compiler/next/reference/wasi-server-clock-status-v1/): checkout-only
-  loopback listeners; listener approval never grants guest clock permission.
+The [12 support rows](/reference/compiler/next/reference/m4-support/) cover six modes on Linux
+x86-64 and Windows x64. They distinguish component builds, the pinned browser exercise,
+checkout and installed commands, and two finite loopback services. Only the command mode has
+a fresh, content-verified installation path. Existing beta archives retain their original limits.
 
-Use the [command sources](/reference/compiler/next/examples/wasi-command/),
-[status example](/reference/compiler/next/examples/wasi-server-status/) and
-[denied/granted clock example](/reference/compiler/next/examples/wasi-server-clock/).
-Installed components/browser/server, existing immutable beta H1, other browsers/platforms,
-general WASI authority, signed release authentication and production admission remain excluded.
-M0–M3 keep their existing profiles, bounds and manifests. The publication gate and milestone closure
-remain recorded in [Issue #402](https://github.com/zryna/zryna/issues/402).
+For the current source and evidence, see [compiler status](/reference/compiler-status/) and
+[documentation bundles](/reference/documentation-bundles/). Stable performance thresholds and the
+[external setup pilot](/guides/pilot/) remain separate milestones.
 
 ## 5. Packages and reproducible releases
 
