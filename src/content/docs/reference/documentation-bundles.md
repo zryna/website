@@ -108,21 +108,25 @@ jobs, and all six retained M4 lanes before export. Its gate artifact is `1215424
 archive SHA-256 `bc09480ed767a57bb72ec452ab03716304196198b5e7b7199501c18cb0ebe34f`.
 The documentation artifact is `12155045498`, with archive SHA-256
 `719a922321514119245ce33e4d395ad02f28341c284999f0bb143feaf0056655`.
-Every vendored bundle file matches that independently authenticated archive.
+All 60 documents in that import matched the authenticated archive.
 
-The import adds the [M6 support matrix](/reference/compiler/next/reference/m6-tooling/),
-[conformance contract](/reference/compiler/next/reference/m6-conformance/), and
-[reviewed-source route](/reference/compiler/next/reference/m6-reviewed-source-v2/).
+[Issue #410](https://github.com/zryna/zryna/issues/410) closed M6 for this revision after a
+separate review of the [published playground compiler](https://github.com/zryna/zryna/releases/tag/v0.1.0-playground-compiler.3)
+and the [final acceptance record](https://github.com/zryna/zryna/releases/download/m6-source-evidence-71fd69d99a39c22bdf262d1655a032aa76221f3e-1/m6-source-evidence.json).
+To check the record, compare its SHA-256 with
+`5fb4686d2a681bb43096197a682ace01e4ae436d22d0d5c94c203941a8356972`
+and its integration commit and tree with the values above.
+
+That review covers only the selected source. It does not approve later revisions, the
+standalone toolkit v1 or publication of the portable installer. For the current scope, see the
+[M6 support matrix](/reference/compiler/next/reference/m6-tooling/),
+[conformance contract](/reference/compiler/next/reference/m6-conformance/) and
+[reviewed-source requirements](/reference/compiler/next/reference/m6-reviewed-source-v2/).
+
 The imported M4 matrix pins registry SHA-256
 `2f2ed6bb851d1dc665db0abe98ca5dff912bf9b7b4b03b4f7d5b58044b762361`
 and canonical support JSON SHA-256
 `a78558f1489c62f2d4a96b2befa2e2689a1473d5460bd05a79aca361cddd6517`.
-
-Documentation authentication does not establish complete M6 runtime acceptance. Treat the
-integration as under verification until the published compiler and the matching immutable
-[exact-source M6 acceptance record](https://github.com/zryna/zryna/releases/download/m6-source-evidence-71fd69d99a39c22bdf262d1655a032aa76221f3e-1/m6-source-evidence.json)
-are available and independently verified against their selected identities. The compiler-owned
-support matrix preserves the applicable profiles, limits, exclusions and separate approval gates.
 
 ### Previous M4 publication
 
