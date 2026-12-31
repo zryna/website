@@ -57,23 +57,22 @@ for future profiles. Read the [authenticated status](/reference/compiler-status/
 
 ## Bounded M4 components and capabilities
 
-Read the [fixed M4 support matrix](/reference/compiler/next/reference/m4-support/) and
-[conformance boundary](/reference/compiler/next/reference/m4-conformance/) before selecting a mode.
-The static matrix defines twelve rows and records `not-evaluated`; it does not itself
-authenticate execution, installation, signed release, deployment or milestone closure.
+Start with the [command walkthrough](/reference/compiler/next/reference/wasi-command-getting-started/).
+Choose your checkout or a fresh, content-verified installation and follow the steps for your host.
+The [three small programs](/reference/compiler/next/examples/wasi-command/) let you check one
+boundary at a time.
 
-- [Browser scalar component](/reference/compiler/next/reference/browser-component-v1/): checkout build, pinned Chrome
-  fixture, no guest imports; synchronous deadlines are post-hoc.
-- [Command walkthrough](/reference/compiler/next/reference/wasi-command-getting-started/): checkout or a fresh
-  content-verified installation, pure/error results and one caller-private literal environment key.
-- [Finite status service](/reference/compiler/next/reference/wasi-server-status-v1/) and
-  [separately approved clock/status](/reference/compiler/next/reference/wasi-server-clock-status-v1/): checkout-only
-  loopback listeners; listener approval never grants guest clock permission.
+1. Run `pure.zry` without a grant file. Expect `ok(())`.
+2. Run `error.zry`. Expect the declared result `err(())`.
+3. For `lookup.zry`, supply the private request for the single literal key `MODE`.
+   Setting a variable in your shell does not grant access.
 
-Use the [command sources](/reference/compiler/next/examples/wasi-command/),
-[status example](/reference/compiler/next/examples/wasi-server-status/) and
-[denied/granted clock example](/reference/compiler/next/examples/wasi-server-clock/).
-Installed components/browser/server, existing immutable beta H1, other browsers/platforms,
-general WASI authority, signed release authentication and production admission remain excluded.
-M0–M3 keep their existing profiles, bounds and manifests. The publication gate and milestone closure
-remain recorded in [Issue #402](https://github.com/zryna/zryna/issues/402).
+For a checkout-only exercise, try the [finite status service](/reference/compiler/next/examples/wasi-server-status/)
+and the [denied and granted clock example](/reference/compiler/next/examples/wasi-server-clock/).
+Approving a loopback listener leaves clock access denied until you approve the separate guest request.
+The [browser exercise](/reference/compiler/next/reference/browser-component-v1/) uses a pinned Chrome
+fixture and accepts no guest imports.
+
+Check your mode and host in the [M4 support matrix](/reference/compiler/next/reference/m4-support/).
+Existing beta archives do not qualify for the installed command exercise. Installed browser,
+component and server modes remain unavailable.

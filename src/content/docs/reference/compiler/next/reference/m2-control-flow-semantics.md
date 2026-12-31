@@ -1,9 +1,9 @@
 ---
 title: "M2 control-flow semantics"
-description: "Compiler-owned next documentation imported from 01c81f408798."
+description: "Compiler-owned next documentation imported from b1f298fbd37b."
 ---
 
-> Verified compiler source: [docs/M2_CONTROL_FLOW_SEMANTICS.md](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/docs/M2_CONTROL_FLOW_SEMANTICS.md) at commit `01c81f4087982b2f1c99c85f9a7c0360dbeb0e28`.
+> Verified compiler source: [docs/M2_CONTROL_FLOW_SEMANTICS.md](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/M2_CONTROL_FLOW_SEMANTICS.md) at commit `b1f298fbd37b616ff491e1a80f5222bc82268d31`.
 
 # M2 control-flow semantics
 

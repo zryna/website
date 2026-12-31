@@ -1,5 +1,12 @@
 # Compiler status
 
+Current source checkouts support `--profile bounded-generics-v1` with syntax protocol v5
+and `zryna-generic-manifest-v1.json`. See the [M7 guide](M7_GETTING_STARTED.md),
+[public reference](M7_PUBLIC_PROFILE.md) and [host matrix](M7_SUPPORT.md).
+The [#416 completion record](https://github.com/zryna/zryna/issues/416#issuecomment-6412967762)
+identifies the qualified Linux and Windows checkout. This profile remains outside
+installed distributions and Windows native execution.
+
 Current public M3 selection is `--profile data-ownership-v1`, using protocol v4 and manifest v3.
 See [the public M3 surface](M3_PUBLIC_PROFILE.md) and [the beginner guide](M3_GETTING_STARTED.md).
 The component checkpoints below retain their historical implementation boundaries; they do not
@@ -9,15 +16,17 @@ Status channel: `next`
 
 Zryna v0.1.0 is an experimental, source-based Developer Preview. It is not
 production-ready. It provides the documented repository-local M1–M3 workflows; it does not
-include standalone binaries, package installation, or stable compatibility guarantees. The
-`v0.1.0` tag and pre-release are not yet published. The [preview policy](DEVELOPER_PREVIEW.md)
-freezes the proposed support matrix without publishing a release; the current executable profiles
-remain intentionally narrow.
+include standalone binaries, package installation, or stable compatibility guarantees.
+The [`v0.1.0` source preview](https://github.com/zryna/zryna/releases/tag/v0.1.0) shipped on 12 September 2026. The
+[preview policy](DEVELOPER_PREVIEW.md) preserves its original scope. The later
+[`v0.2.3` downloads](https://github.com/zryna/zryna/releases/tag/v0.2.3) are experimental.
+See the [roadmap](ROADMAP.md) for the remaining stabilization and pilot work.
 
 ## Implemented M1 slice
 
-- One workspace-relative `.zry` entrypoint is read through the pinned TypeScript 6 syntax provider,
-  checked by Zryna semantics, and admitted through one verified Universal IR authority.
+- The [native frontend](FRONTENDS.md) reads a workspace-relative `.zry` entrypoint by
+  default. Explicit bootstrap and comparison modes retain the pinned TypeScript 6 reader.
+  Zryna semantics and the verified Universal IR remain authoritative.
 - The executable `I32V1` profile supports exported functions with explicit `i32` parameters and
   results, in-range decimal literals, parameter references, and signed wrapping `i32` addition.
 - `zryna build` emits direct ECMAScript modules, import-free core WebAssembly modules, and audited
@@ -346,7 +355,8 @@ When integrated, this change activates the [command profile](WASI_COMMAND_GETTIN
 for one source file and sole `main(): bool`, empty grants or one owner-private literal-key
 environment request, and a distinct create-only execution record. It accepts the checkout
 route and a newly content-verified complete installation with fixed Node 22.22.1, Wasmtime
-48.0.1 and pinned WASI 0.2.12. The envelope remains 100,000 fuel, five seconds and one fixed
+48.0.12 and pinned WASI 0.2.12. The earlier H1 qualification used Wasmtime 48.0.1;
+fresh security-patch qualification is tracked in issue #418. The envelope remains 100,000 fuel, five seconds and one fixed
 16 MiB memory; the exhaustive grant table denies other host capabilities.
 
 Evidence covers supervised Linux x86-64 and hosted Ubuntu 24.04 x86-64 / Windows Server

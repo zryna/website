@@ -1,9 +1,9 @@
 ---
 title: "M2 Linux x86-64 native backend"
-description: "Compiler-owned next documentation imported from 01c81f408798."
+description: "Compiler-owned next documentation imported from b1f298fbd37b."
 ---
 
-> Verified compiler source: [docs/M2_NATIVE_BACKEND.md](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/docs/M2_NATIVE_BACKEND.md) at commit `01c81f4087982b2f1c99c85f9a7c0360dbeb0e28`.
+> Verified compiler source: [docs/M2_NATIVE_BACKEND.md](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/M2_NATIVE_BACKEND.md) at commit `b1f298fbd37b616ff491e1a80f5222bc82268d31`.
 
 # M2 Linux x86-64 native backend
 
@@ -25,7 +25,7 @@ through that artifact, so an object cannot be paired with a different program or
 
 ## Deterministic lowering
 
-Pinned Cranelift `0.135.1` emits baseline non-PIC ELF64 relocatable code with optimization disabled,
+Pinned Cranelift `0.135.12` emits baseline non-PIC ELF64 relocatable code with optimization disabled,
 unwind information disabled, and one shared `.text` section. All bodies are declared before any
 definition, so forward and cross-module direct calls use only sealed function identities.
 

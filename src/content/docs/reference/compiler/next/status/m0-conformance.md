@@ -1,14 +1,14 @@
 ---
 title: "M0 architecture conformance"
-description: "Compiler-owned next documentation imported from 01c81f408798."
+description: "Compiler-owned next documentation imported from b1f298fbd37b."
 ---
 
-> Verified compiler source: [docs/M0_CONFORMANCE.md](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/docs/M0_CONFORMANCE.md) at commit `01c81f4087982b2f1c99c85f9a7c0360dbeb0e28`.
+> Verified compiler source: [docs/M0_CONFORMANCE.md](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/M0_CONFORMANCE.md) at commit `b1f298fbd37b616ff491e1a80f5222bc82268d31`.
 
 # M0 conformance and closure gate
 
 M0 closes only through the repository-owned `pnpm m0:check` command. The command reads the frozen
-[`tests/m0-conformance-v1.json`](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/tests/m0-conformance-v1.json) registry, validates it before
+[`tests/m0-conformance-v1.json`](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/tests/m0-conformance-v1.json) registry, validates it before
 starting subprocesses, and then runs every registered command directly without a shell. It has no
 mode that omits the architecture check or selects only a favorable subset.
 
@@ -96,6 +96,28 @@ and registry self-tests. GitHub first requires the portable preflight, then runs
 additional platform proof, and the stable `m0` aggregate is itself a required `main` check. Pull
 requests must be current with `main`; force pushes and branch deletion are disabled,
 administrators are subject to the rules, and conversations must be resolved.
+
+## Replay required default Rust test names
+
+Keep a single chronological transcript of the canonical M0 command with stdout and stderr
+combined at collection time. The Cargo target headers and Rust test rows travel on different
+streams. Keep the original bytes and record their digest with the run.
+
+Run the offline reader from the reviewed checkout. Use the retained digest and select
+the platform reported by the original run.
+
+```
+node scripts/stability-gates/required-owner-m0.mjs --host linux-x86_64 --transcript m0.log --sha256 "$digest"
+```
+
+The reader also supports **windows-x86\_64** transcripts and accepts UTF-8 LF and CRLF line endings.
+It checks the ordered M0 envelope, accounts for the observed Rust target results, and matches
+every default ignored test to its declared target and full name. Its JSON includes the original
+transcript digest, counts and required test IDs. Any selected nested Rust child is recorded
+separately from the passing default Rust and doctest rows.
+
+This replay verifies transcript consistency. An independent review still needs the process
+result, the source and host identities and the separate executions for the ignored tests.
 
 ## Closure checklist
 

@@ -25,8 +25,8 @@ import {
 	validateImportIdentity,
 } from '../../tools/docs/compiler-imports.mjs';
 
-const COMMIT = '01c81f4087982b2f1c99c85f9a7c0360dbeb0e28';
-const MANIFEST_DIGEST = 'f1c4e2a1baaef84ecfe472a7d9b830ad49d5b1eb535e99fca6143a0e636abf30';
+const COMMIT = 'b1f298fbd37b616ff491e1a80f5222bc82268d31';
+const MANIFEST_DIGEST = '2dcdc78eb34cd7c2442019daf38c8417daad575124872b8f156378f8176dbcab';
 const RELEASE_COMMIT = 'f4d28002a014cd2e717eba4e59764bd925bef8c1';
 const RELEASE_MANIFEST_DIGEST = '838a30b84c68989775ee82bd9d36dcbd53838f29745527efefaac29d3f4d6daa';
 const LOCK = {
@@ -148,10 +148,14 @@ test('builds the exact reviewed compiler import with immutable rewritten links',
 		'execution',
 		'source candidate',
 		'not an authenticated outer production',
-		'does not publish or replace any release/tag',
+		`blob/${COMMIT}/scripts/distribution/native-inventory-v2.mjs`,
+		`blob/${COMMIT}/scripts/distribution/native-source-ref-v2.mjs`,
+		'`test/windows-resource-calibration` is valid',
+		'`test/a.lock` is rejected',
 	]) {
 		assert(migration.includes(marker), marker);
 	}
+	assert.match(migration, /cannot\s+publish or replace a release or tag\./u);
 	assert(index.includes('/reference/compiler/next/reference/native-provider-migration/'));
 	const composition = files.get('reference/m3-ownership-composition.md').toString('utf8');
 	const evidence = files.get('reference/m3-ownership-composition-evidence.md').toString('utf8');
@@ -245,6 +249,13 @@ test('walkthrough navigation and authored provenance agree with the reviewed imp
 	for (const marker of [
 		COMMIT,
 		MANIFEST_DIGEST,
+		`[\`${COMMIT}\`](https://github.com/zryna/zryna/commit/${COMMIT})`,
+		'52918944291/attempts/1',
+		'52930371971/attempts/1',
+		'18314767910',
+		'18315695816',
+		'14a4ab58801ff1a7229842df7336f66c35abf77a8ee059ac76762434bc78f694',
+		'db4e574fe358e7d99c4d44920e233587cbaadf609c5e96dde8d65c7fa8a35c99',
 		'39176839216',
 		'39171574840',
 		'12155045498',

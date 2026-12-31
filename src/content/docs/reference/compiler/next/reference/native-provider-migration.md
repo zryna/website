@@ -1,9 +1,9 @@
 ---
 title: "Native provider migration and installation"
-description: "Compiler-owned next documentation imported from 01c81f408798."
+description: "Compiler-owned next documentation imported from b1f298fbd37b."
 ---
 
-> Verified compiler source: [docs/NATIVE_PROVIDER_MIGRATION.md](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/docs/NATIVE_PROVIDER_MIGRATION.md) at commit `01c81f4087982b2f1c99c85f9a7c0360dbeb0e28`.
+> Verified compiler source: [docs/NATIVE_PROVIDER_MIGRATION.md](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/NATIVE_PROVIDER_MIGRATION.md) at commit `b1f298fbd37b616ff491e1a80f5222bc82268d31`.
 
 # Native compiler provider migration
 
@@ -39,10 +39,18 @@ retains the original build-bound manifest SHA, current-running-image identity, c
 hashes, modes, topology and alias checks. The original v1 distribution grammar, signatures,
 artifact identities and bundled bootstrap default remain unchanged.
 
-The source candidate uses the pinned [native recipe](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/scripts/distribution/native-recipe-v2.json)
-and an actual main or safe `codex/*` branch ref with the selected commit/tree. This is separate
-from immutable version 0.2.3 release artifacts. It is not an authenticated outer production
-release, and this change does not publish or replace any release/tag.
+The pinned [native recipe](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/scripts/distribution/native-recipe-v2.json) lists the original
+candidate prefixes in `sourceRefPolicy.candidatePrefixes`. The current
+[source ref check](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/scripts/distribution/native-inventory-v2.mjs) accepts `main`, the recipe's
+candidate branches (including `fix/*`) and bounded `test/*` branches. For example,
+`test/windows-resource-calibration` is valid, but `test/a.lock` is rejected. Use safe lowercase components.
+The [source observer](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/scripts/distribution/native-source-ref-v2.mjs) reads the checked-out
+branch or verifies the event and its head for a detached checkout. The producer still requires
+a clean checkout at the selected commit and tree.
+
+A branch name grants no release or execution authority. A source candidate is separate from
+the immutable 0.2.3 artifacts. It is not an authenticated outer production release and cannot
+publish or replace a release or tag.
 
 A trusted producer can build and verify an installation from a clean, committed checkout:
 
@@ -72,12 +80,12 @@ provider selections, without Node or a package manifest. Both actual runs must r
 `ok`, confirm teardown, and retain identical component and entire manifest bytes. Explicit
 bootstrap/compare H1 requests must fail with `ZRYNA-C4103` without publication. This coverage
 is established only by actual passing retained command results on each host.
-The [two-host workflow](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/.github/workflows/native-provider-install.yml) retains the
+The [two-host workflow](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/.github/workflows/native-provider-install.yml) retains the
 actual two archives, command outputs, source/recipe pins, reproduction record and installed
 observations. A passing `RESULT.json` is created only after those commands pass. Failure
 records do not certify cleanup or turn an incomplete run into success.
 
-The separate [public parity workflow](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/.github/workflows/native-provider-public.yml)
+The separate [public parity workflow](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/.github/workflows/native-provider-public.yml)
 compares the complete frozen worker and ordinary CLI roots against the explicit bootstrap
 provider. Workflow definitions, schema fixtures and historical private activation evidence do
 not establish passing current-revision qualification. Read the actual retained results from

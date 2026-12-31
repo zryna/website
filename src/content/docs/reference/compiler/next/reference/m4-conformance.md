@@ -1,24 +1,23 @@
 ---
 title: "Public M4 conformance and publication"
-description: "Compiler-owned next documentation imported from 01c81f408798."
+description: "Compiler-owned next documentation imported from b1f298fbd37b."
 ---
 
-> Verified compiler source: [docs/M4_CONFORMANCE.md](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/docs/M4_CONFORMANCE.md) at commit `01c81f4087982b2f1c99c85f9a7c0360dbeb0e28`.
+> Verified compiler source: [docs/M4_CONFORMANCE.md](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/M4_CONFORMANCE.md) at commit `b1f298fbd37b616ff491e1a80f5222bc82268d31`.
 
 # Public M4 conformance and publication boundary
 
-The fixed registry defines twelve primary rows: six execution modes on Linux x86-64
-and Windows x64, with each row retaining its exact runner baseline. Unresolved runner aliases
-require an authenticated actual observation before a concrete OS claim. [The support contract](/reference/compiler/next/reference/m4-support/), the compiled CLI JSON and
-authenticated Markdown export must project the same complete registry digest and matrix.
-These files report static requirements. They certify no execution, current installation,
-successful CI run, signature, deployment or milestone closure.
+The registry has 12 rows covering six modes on Linux x86-64 and Windows x64. Keep each
+row's exact runner baseline. Authenticate the observed OS before resolving a runner alias.
+[Support](/reference/compiler/next/reference/m4-support/), compiled CLI JSON and authenticated Markdown must agree on the
+full registry digest and matrix. Static files certify no execution, current installation,
+CI success, signature, deployment or closure.
 
 ## Required evidence
 
-Closure follows #400, reviewed and integrated #401, then #402. Failed runtime behavior returns
-to its owning issue. Keep the complete M0–M3 contracts, registries and required host gates.
-Every advertised row needs independent evidence at the actual candidate commit/tree:
+\#402 follows #400 and the review and integration of #401. Route failures to their owners.
+Keep all M0–M3 contracts, registries and host gates. Each row needs independent evidence
+for the exact candidate commit and tree.
 
 - Each mode's independently pinned contract plan defines its required case kinds. Exact-limit
   and first-extra pairs must execute at their owning boundary wherever the reviewed contract
@@ -63,9 +62,9 @@ replace failed or absent gates.
 
 ## Documentation and live publication
 
-Keep `zryna.docs.bundle.v1` unchanged. The canonical support JSON fence belongs to the
-whitelisted `M4_SUPPORT.md` document; its bytes are covered by the normal bundle manifest.
-Do not add an unmanifested JSON sidecar. Authenticate the successful final-main source,
+Keep `zryna.docs.bundle.v1` unchanged. The bundle manifest covers the canonical support JSON
+fence in the listed `M4_SUPPORT.md`. Never add an unmanifested sidecar.
+Authenticate the successful final-main source,
 workflow run/attempt, artifact/archive and independently obtained manifest digest before import.
 Dedicated workflow publication must authenticate complete exact-main foundation/M4 success;
 cross-workflow success cannot be expressed by an unrelated YAML `needs` alone.
@@ -90,7 +89,7 @@ general WASI grant, general cloud hosting or production admission.
 
 ## Verification status
 
-This static contract contains no evidence receipt and records no passed checks. #402 and M4
-remain open until complete reviewed exact-revision evidence and actual live publication satisfy
-the issue's acceptance criteria. Actual receipts must be stored and reviewed separately from
-the containing source and its generated projections, avoiding a source/hash cycle.
+[Issue #402](https://github.com/zryna/zryna/issues/402#issuecomment-6112068572) closed for
+compiler `418af134f16091affce76ca08fc49eb4b874072f` and website `f393a9025d9eb13fadb28f37557f73c0aeedf794`.
+Each new revision needs fresh review and live verification. Keep receipts outside the source
+and generated files to avoid a hash cycle.

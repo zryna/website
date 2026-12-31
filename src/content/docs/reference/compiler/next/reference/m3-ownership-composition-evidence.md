@@ -1,9 +1,9 @@
 ---
 title: "M3 ownership composition evidence"
-description: "Compiler-owned next documentation imported from 01c81f408798."
+description: "Compiler-owned next documentation imported from b1f298fbd37b."
 ---
 
-> Verified compiler source: [docs/M3_OWNERSHIP_COMPOSITION_EVIDENCE.md](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/docs/M3_OWNERSHIP_COMPOSITION_EVIDENCE.md) at commit `01c81f4087982b2f1c99c85f9a7c0360dbeb0e28`.
+> Verified compiler source: [docs/M3_OWNERSHIP_COMPOSITION_EVIDENCE.md](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/M3_OWNERSHIP_COMPOSITION_EVIDENCE.md) at commit `b1f298fbd37b616ff491e1a80f5222bc82268d31`.
 
 # M3 ownership composition evidence
 
@@ -267,8 +267,8 @@ function operation contract rather than being silently repaired by an allocating
 
 These candidate additions are located evidence, not execution receipts or issue closure:
 
-The [indexed source matrix](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/docs/M3_INDEXED_SOURCE_OPERATIONS.md) and
-[transient access/lexical binding contract](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/docs/M3_TRANSIENT_INDEXED_ACCESS.md) distinguish
+The [indexed source matrix](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/M3_INDEXED_SOURCE_OPERATIONS.md) and
+[transient access/lexical binding contract](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/M3_TRANSIENT_INDEXED_ACCESS.md) distinguish
 ordinary observation, transient child transfer and persistent lexical authority.
 
 - Source `ordinary_array_source.rs` covers checked Copy reads, explicit owned clones,
@@ -348,7 +348,7 @@ Struct/Enum/FixedArray/Vec referents clone and replace through their exact issue
 checks static siblings, compatible root/element borrows and Vec growth after lexical restoration.
 `indexed_handle_resources.rs` separately injects private cleanup and transition counters to prove
 exact/first-extra, both cleanup-addition overflows, unchanged state and valid retry.
-The [indexed acceptance mapping](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/docs/M3_INDEXED_SOURCE_OPERATIONS.md#indexed-borrowing-acceptance-reconciliation-255256)
+The [indexed acceptance mapping](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/M3_INDEXED_SOURCE_OPERATIONS.md#indexed-borrowing-acceptance-reconciliation-255256)
 locates the complete evidence families without treating raw opaque slots as source support. Complete gates and
 independent review remain required; verified cleanup descriptors are not runtime fault execution,
 backend completion or public activation. Located ignored tests must actually run before they

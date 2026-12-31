@@ -1,25 +1,25 @@
 ---
 title: "Bounded WASI command walkthrough"
-description: "Compiler-owned next documentation imported from 01c81f408798."
+description: "Compiler-owned next documentation imported from b1f298fbd37b."
 ---
 
-> Verified compiler source: [docs/WASI_COMMAND_GETTING_STARTED.md](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/docs/WASI_COMMAND_GETTING_STARTED.md) at commit `01c81f4087982b2f1c99c85f9a7c0360dbeb0e28`.
+> Verified compiler source: [docs/WASI_COMMAND_GETTING_STARTED.md](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/WASI_COMMAND_GETTING_STARTED.md) at commit `b1f298fbd37b616ff491e1a80f5222bc82268d31`.
 
 # Bounded WASI command walkthrough
 
 This change introduces the bounded `command-h1-v1` profile when integrated. The
-[review record](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/docs/WASI_COMMAND_H1_REVIEW.md) tracks its reviewed baseline, follow-up changes and
+[review record](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/WASI_COMMAND_H1_REVIEW.md) tracks its reviewed baseline, follow-up changes and
 remaining final checks. Support covers supervised Linux x86-64 and the qualified hosted
 Ubuntu 24.04 x86-64 / Windows Server 2022 x64 environments. Other hosts and performance
 guarantees are not part of this boundary.
-The [H1 contract](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/docs/WASI_COMMAND_H1_CONTRACT_DRAFT.md) specifies its source, grant, conversion,
-denial and execution-record boundaries. The [activation proposal](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/docs/WASI_COMMAND_ACTIVATION_PROPOSAL.md)
+The [H1 contract](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/WASI_COMMAND_H1_CONTRACT_DRAFT.md) specifies its source, grant, conversion,
+denial and execution-record boundaries. The [activation proposal](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/WASI_COMMAND_ACTIVATION_PROPOSAL.md)
 records the prerequisite decisions.
 
 This route runs one source file, either from a compiler checkout or an independently verified
 new complete installation built from this change. The installed executable uses only its bundled
 Node.js 22.22.1 and authenticated protocol-v4 provider; both routes execute a fresh pinned
-Wasmtime 48.0.1 engine. Existing published archives do not acquire H1 support retroactively.
+Wasmtime 48.0.12 engine. Existing published archives do not acquire H1 support retroactively.
 
 Installed H1 selects a real source directory with `--project-root` (default: current directory),
 which must be outside the entire installation. It needs neither a compiler checkout nor Rust,
@@ -73,7 +73,7 @@ package release or production admission.
 
 ## One explicit environment value
 
-[The lookup example](https://github.com/zryna/zryna/blob/01c81f4087982b2f1c99c85f9a7c0360dbeb0e28/examples/wasi-command/lookup.zry) calls `environmentLookup("MODE")`
+[The lookup example](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/examples/wasi-command/lookup.zry) calls `environmentLookup("MODE")`
 once, matches the closed `EnvLookupV1.Found` / `EnvLookupV1.Missing` result, and passes the found
 owned String into a private helper that clones, concatenates and drops it. The key is a literal,
 not an imported function or a value computed at runtime. The example returns true for Found

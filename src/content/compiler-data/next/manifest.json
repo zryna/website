@@ -4,7 +4,7 @@
   "channel": "next",
   "source": {
     "repository": "https://github.com/zryna/zryna",
-    "commit": "01c81f4087982b2f1c99c85f9a7c0360dbeb0e28",
+    "commit": "b1f298fbd37b616ff491e1a80f5222bc82268d31",
     "ref": "refs/heads/main",
     "version": "0.2.3"
   },
@@ -41,8 +41,8 @@
       "id": "reference/architecture",
       "path": "documents/reference/architecture.md",
       "title": "Compiler architecture",
-      "bytes": 58017,
-      "sha256": "d8002cf64fa7b6c1ee4d6e9f4ad45654f4a2d4cf680459f096c4686f67deb710"
+      "bytes": 58395,
+      "sha256": "0c2fa64dc0ebd4aa6e528d9624c24dc6a6d73b4e7b7d29a48480a1911a217d6f"
     },
     {
       "id": "reference/browser-component-v1",
@@ -55,8 +55,8 @@
       "id": "reference/cli",
       "path": "documents/reference/cli.md",
       "title": "CLI reference",
-      "bytes": 25842,
-      "sha256": "317565fed2ab5afc5e04414a812527015c944e2227da5cb8006f9b4f53aebfd3"
+      "bytes": 29186,
+      "sha256": "4fa3591e48ace69270bb7e7a85d01b1cef11382aaeb133a149e3d73fd0989498"
     },
     {
       "id": "reference/control-flow-modules-v1",
@@ -76,8 +76,8 @@
       "id": "reference/developer-preview",
       "path": "documents/reference/developer-preview.md",
       "title": "v0.1.0 Developer Preview policy",
-      "bytes": 10565,
-      "sha256": "25baa3c6e3fceecf5c82a9b66b65047cef48c6c6c4245e53c576fa284ad7428f"
+      "bytes": 10832,
+      "sha256": "d8e493a9085ba32359f9a18b71a75272ccba061aacc9816597e0bf4f1806c0e9"
     },
     {
       "id": "reference/documentation-bundles",
@@ -90,15 +90,15 @@
       "id": "reference/frontends",
       "path": "documents/reference/frontends.md",
       "title": "Frontend providers",
-      "bytes": 14167,
-      "sha256": "e5ca6ce233aa38c9a9d66ee27b1f80283a7ac38a5d8a4b8f53e0857ddfb39c0e"
+      "bytes": 15724,
+      "sha256": "9d80b2827fb8179948c2317ecf50d2a78881e519265297def4f7ca5892ea1d30"
     },
     {
       "id": "reference/getting-started",
       "path": "documents/reference/getting-started.md",
       "title": "Run your first Zryna programs",
-      "bytes": 12164,
-      "sha256": "a7b4d419a0d0334dadd4a9b4a6832f3259fb3d968050c38583adaee5da70413c"
+      "bytes": 13807,
+      "sha256": "fe1b52ea23b3ab2e66c04200452ad4d14f61a7aba9504d1268d25863ed0040c7"
     },
     {
       "id": "reference/language-overview",
@@ -118,8 +118,8 @@
       "id": "reference/m2-conformance",
       "path": "documents/reference/m2-conformance.md",
       "title": "M2 three-target conformance",
-      "bytes": 4017,
-      "sha256": "de589a04be499e4d09f0f17121c2f28922a451daaaeb4f67fcb035766015d8ad"
+      "bytes": 5101,
+      "sha256": "412a791f94b35498cc1adbdcecacbb67bfe81ab52d13e04130f59f70484a9a0d"
     },
     {
       "id": "reference/m2-control-flow-semantics",
@@ -153,8 +153,8 @@
       "id": "reference/m2-native-backend",
       "path": "documents/reference/m2-native-backend.md",
       "title": "M2 Linux x86-64 native backend",
-      "bytes": 7557,
-      "sha256": "ff9c3179a954034d551f1cd4ea7fea597cc86706c51f5d782e1dd2f5db2354b8"
+      "bytes": 7558,
+      "sha256": "721f0b7bc1f6830ac89e77a80748f29bd7d774d75a6b51b17fef2283b132ba55"
     },
     {
       "id": "reference/m2-native-mir",
@@ -244,8 +244,8 @@
       "id": "reference/m3-getting-started",
       "path": "documents/reference/m3-getting-started.md",
       "title": "Your first M3 programs",
-      "bytes": 15368,
-      "sha256": "f5eb247ee0bc6425bd5851faa709a0104d0d8f004e33f1bd5577ec0244b72280"
+      "bytes": 15425,
+      "sha256": "83ac8cdbb3a633c65aced4f5790e6d71aef30a23f66a918bf11efe18e275dd86"
     },
     {
       "id": "reference/m3-indexed-borrow-authority",
@@ -314,15 +314,15 @@
       "id": "reference/m4-conformance",
       "path": "documents/reference/m4-conformance.md",
       "title": "Public M4 conformance and publication",
-      "bytes": 6426,
-      "sha256": "2b340cb44652751201291390a49078b864459a24de22a4bb5e36325bd36388d0"
+      "bytes": 6138,
+      "sha256": "58b4d6b9b3e461bcf0f7fc12dcc7d4783662bc4d9593a56571da8969c3609136"
     },
     {
       "id": "reference/m4-support",
       "path": "documents/reference/m4-support.md",
       "title": "Fixed public M4 support contract",
-      "bytes": 988566,
-      "sha256": "48168db8af722732778d0383a82f5eb3486d44e84810941668a7f97d744232e0"
+      "bytes": 990254,
+      "sha256": "8463ca89378fdaca721a65d39b66b999de91e07f9b14f3ece15bc961982846ad"
     },
     {
       "id": "reference/m6-conformance",
@@ -356,8 +356,8 @@
       "id": "reference/native-provider-migration",
       "path": "documents/reference/native-provider-migration.md",
       "title": "Native provider migration and installation",
-      "bytes": 5342,
-      "sha256": "3c64002aa8b871502f2643cede56315e5f96d88249b08bc49c8f32a2e31860a6"
+      "bytes": 5899,
+      "sha256": "e45e8eb95c826cabe745328915eac3ce2acb4e5f2f56d3ea4c8b801f2a09a030"
     },
     {
       "id": "reference/ownership-runtime-v1",
@@ -384,8 +384,8 @@
       "id": "reference/wasi-command-getting-started",
       "path": "documents/reference/wasi-command-getting-started.md",
       "title": "Bounded WASI command walkthrough",
-      "bytes": 12798,
-      "sha256": "559da966d3b24b425a7fe85811f3ccb7fceebd22145578bf37a0f4acef6bfe2f"
+      "bytes": 12799,
+      "sha256": "f281d45a1dfd2301e7e7c69d9e8f8a1c25305ff90c06237aeb0de47ab8709025"
     },
     {
       "id": "reference/wasi-command-manifest-v1",
@@ -412,15 +412,15 @@
       "id": "status/current",
       "path": "documents/status/current.md",
       "title": "Compiler status",
-      "bytes": 35036,
-      "sha256": "f80545afe625712445dca044662186e93d97b52497693aa17fe371f3f6767c1d"
+      "bytes": 35823,
+      "sha256": "001f89d3a948df869133feb534c490a6a4cad08e0b791181840c8fc4742ae147"
     },
     {
       "id": "status/m0-conformance",
       "path": "documents/status/m0-conformance.md",
       "title": "M0 architecture conformance",
-      "bytes": 8931,
-      "sha256": "8b767260e25a0c5fb0011b32ba1904ca174e56ef20cd5591f1b0426a5ff843d4"
+      "bytes": 10099,
+      "sha256": "220a3b641b7fd77fba9a2cf7260a4e64238b0cb13451d52d986e61e3c415e9e8"
     },
     {
       "id": "status/m1-conformance",
@@ -433,8 +433,8 @@
       "id": "status/roadmap",
       "path": "documents/status/roadmap.md",
       "title": "Roadmap",
-      "bytes": 50314,
-      "sha256": "7b7738cfbf905c46c795666e06931a2872dd8e6b54193a6c98c56a75c2ac49bf"
+      "bytes": 51595,
+      "sha256": "5b543ec0e25d4014208757e12a5ed7b5054be9c114bb156a644fcec87f47585a"
     }
   ]
 }
