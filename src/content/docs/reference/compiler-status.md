@@ -10,8 +10,8 @@ builds. The reviewed manifest SHA-256 is
 `2dcdc78eb34cd7c2442019daf38c8417daad575124872b8f156378f8176dbcab`.
 
 The official [documentation publication receipts](/reference/documentation-bundles/) authenticate
-this import. Full M6 runtime acceptance retains its separate published-compiler and exact-source
-evidence gates.
+this import. The [M6 acceptance record](/reference/documentation-bundles/#historical-m6-import)
+covers the earlier `71fd69d9` revision. Later revisions need matching runtime evidence.
 
 Current source checkouts use the embedded native frontend by default for M1–M3 compilation.
 Ordinary compilation requires no Node.js or pnpm; JavaScript/WebAssembly execution still needs
