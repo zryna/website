@@ -1,9 +1,9 @@
 ---
 title: "Public DataOwnershipV1 profile"
-description: "Compiler-owned next documentation imported from b1f298fbd37b."
+description: "Compiler-owned next documentation imported from 9301004a4150."
 ---
 
-> Verified compiler source: [docs/M3_PUBLIC_PROFILE.md](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/M3_PUBLIC_PROFILE.md) at commit `b1f298fbd37b616ff491e1a80f5222bc82268d31`.
+> Verified compiler source: [docs/M3_PUBLIC_PROFILE.md](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/M3_PUBLIC_PROFILE.md) at commit `9301004a415021837172b8eb40789a0576759e0d`.
 
 # Public DataOwnershipV1 profile
 
@@ -33,7 +33,7 @@ and live verification. Neither this page nor a local test pass certifies product
 
 The [beginner guide](/reference/compiler/next/reference/m3-getting-started/) contains complete sources tied to the fixed executable
 corpus. The detailed [language contract](/reference/compiler/next/reference/data-ownership-v1/),
-[source-completion evidence](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/M3_SOURCE_COMPLETION.md), and
+[source-completion evidence](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/M3_SOURCE_COMPLETION.md), and
 [conformance contract](/reference/compiler/next/reference/m3-conformance/) distinguish source/IR proofs from executed target cases.
 Historical component checkpoint pages describe their original bounded implementations; use this
 integrated profile and the current sealed verifier for public selection.

@@ -4,10 +4,10 @@ description: The authenticated current compiler status imported from the compile
 ---
 
 The website pins and validates the compiler-owned `next` bundle from commit
-[`b1f298fbd37b616ff491e1a80f5222bc82268d31`](https://github.com/zryna/zryna/commit/b1f298fbd37b616ff491e1a80f5222bc82268d31).
+[`9301004a415021837172b8eb40789a0576759e0d`](https://github.com/zryna/zryna/commit/9301004a415021837172b8eb40789a0576759e0d).
 Its manifest, source commit/ref, document inventory, sizes, and hashes are checked before the site
 builds. The reviewed manifest SHA-256 is
-`2dcdc78eb34cd7c2442019daf38c8417daad575124872b8f156378f8176dbcab`.
+`8957eff1194ab9454a64255b610b327323923229d6427669df965524e854dc78`.
 
 The official [documentation publication receipts](/reference/documentation-bundles/) authenticate
 this import. The [M6 acceptance record](/reference/documentation-bundles/#historical-m6-import)
@@ -17,6 +17,11 @@ Current source checkouts use the embedded native frontend by default for M1–M3
 Ordinary compilation requires no Node.js or pnpm; JavaScript/WebAssembly execution still needs
 its separately selected runtime. Read the [provider migration guide](/reference/compiler/next/reference/native-provider-migration/)
 for explicit bootstrap/compare modes, source-candidate installation and troubleshooting.
+
+For an [installed project](/reference/compiler/next/reference/cli/#installed-build-and-run), omitting `--profile` selects `i32-v1`.
+The selected profile must match `compatibility.profile` in the package. Native v2 needs
+`--node` with Node.js 22.22.1 to run JavaScript or WebAssembly. Legacy v1 supplies its
+own runtime and rejects that option.
 
 Exact public `--profile data-ownership-v1` selects the implemented M3 profile and manifest v3.
 Read the [public surface](/reference/compiler/next/reference/m3-public-profile/) and

@@ -45,6 +45,13 @@ hosts, scalar-only public observations, typed traps, resource limits and rejecte
 The [conformance evidence](/reference/compiler/next/reference/m3-conformance/) binds the authorities.
 Zryna remains experimental and not production-ready.
 
+## Choosing a project profile
+
+If you installed the compiler, select the profile recorded in the package. For example,
+a control-flow project needs `--profile control-flow-v1` alongside `--project-root`.
+In a compiler checkout, omit `--profile` when you pass `--project-root`.
+See [installed build and run](/reference/compiler/next/reference/cli/#installed-build-and-run) for the runtime options in each installation format.
+
 ## Earlier profiles remain available
 
 Omitting `--profile` preserves M1. Exact `--profile control-flow-v1` selects M2 scalar control flow

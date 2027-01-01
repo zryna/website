@@ -1,9 +1,9 @@
 ---
 title: "Bounded source-checkout server status profile"
-description: "Compiler-owned next documentation imported from b1f298fbd37b."
+description: "Compiler-owned next documentation imported from 9301004a4150."
 ---
 
-> Verified compiler source: [docs/WASI_SERVER_STATUS_V1.md](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/WASI_SERVER_STATUS_V1.md) at commit `b1f298fbd37b616ff491e1a80f5222bc82268d31`.
+> Verified compiler source: [docs/WASI_SERVER_STATUS_V1.md](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/WASI_SERVER_STATUS_V1.md) at commit `9301004a415021837172b8eb40789a0576759e0d`.
 
 # Bounded source-checkout server status profile
 

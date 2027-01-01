@@ -1,9 +1,9 @@
 ---
 title: "Run your first Zryna programs"
-description: "Compiler-owned next documentation imported from b1f298fbd37b."
+description: "Compiler-owned next documentation imported from 9301004a4150."
 ---
 
-> Verified compiler source: [docs/GETTING_STARTED.md](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/GETTING_STARTED.md) at commit `b1f298fbd37b616ff491e1a80f5222bc82268d31`.
+> Verified compiler source: [docs/GETTING_STARTED.md](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/GETTING_STARTED.md) at commit `9301004a415021837172b8eb40789a0576759e0d`.
 
 # Run your first Zryna programs
 
@@ -14,7 +14,7 @@ JavaScript and WebAssembly. Run commands at the compiler repository root.
 
 For ownership, continue with [Your first M3 programs](/reference/compiler/next/reference/m3-getting-started/). To keep
 source and output in a separate project, use the default M1 profile and follow
-[Standalone source projects](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/STANDALONE_PROJECTS.md). You do not need the contributor
+[Standalone source projects](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/STANDALONE_PROJECTS.md). You do not need the contributor
 regression suite after each edit.
 
 ## Choose the right version
@@ -24,12 +24,12 @@ production-ready. It provides the documented repository-local M1–M3 workflows;
 include standalone binaries, package installation, or stable compatibility guarantees.
 The [`v0.1.0` source preview](https://github.com/zryna/zryna/releases/tag/v0.1.0) shipped on 12 September 2026.
 The later [`v0.2.3` downloads](https://github.com/zryna/zryna/releases/tag/v0.2.3)
-have a [separate installation guide](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/BETA_INSTALLATION.md).
+have a [separate installation guide](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/BETA_INSTALLATION.md).
 
-The [bounded generics tutorial](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/M7_GETTING_STARTED.md) uses explicit
+The [bounded generics tutorial](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/M7_GETTING_STARTED.md) uses explicit
 `--profile bounded-generics-v1`. This checkout-only profile uses protocol v5, a separate
 manifest and `bool`/`i32` entry points. It does not extend the standalone-project or
-installed-distribution contracts. See the [host matrix](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/M7_SUPPORT.md) and the
+installed-distribution contracts. See the [host matrix](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/M7_SUPPORT.md) and the
 [Linux and Windows qualification record](https://github.com/zryna/zryna/issues/416#issuecomment-6412967762).
 
 ## Prepare the checkout
@@ -202,25 +202,25 @@ source file beneath the existing `examples` directory. For the M2 example, keep 
 This is editing guidance, not an additional executed example.
 
 Do not put personal source in `.zryna/out`, add a new top-level project directory, or create
-symlinks/reparse points in the checkout. The [strict workspace contract](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/STRICT_WORKSPACE.md)
+symlinks/reparse points in the checkout. The [strict workspace contract](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/STRICT_WORKSPACE.md)
 still checks file names, UTF-8 contents, layout and budgets. This repository-local walkthrough does
-not use `zryna new`; the [standalone guide](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/STANDALONE_PROJECTS.md) documents that separate
+not use `zryna new`; the [standalone guide](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/STANDALONE_PROJECTS.md) documents that separate
 package-authenticated path. Both paths retain validation; there is no architecture bypass.
 
 ## Work backward from a result
 
-Try [inverse arithmetic and motion](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/examples/motion/README.md) with the source checkout.
+Try [inverse arithmetic and motion](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/examples/motion/README.md) with the source checkout.
 Recover the missing input in `2 + x = 4`, check it by substitution, then find the initial
 velocity that lets a cart reach a given position. The example uses `control-flow-v1`
 and distinguishes an unreachable target from a target with many solutions.
-[Run it in your browser](https://zryna.com/guides/motion/) or use [the typed cases](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/examples/motion/cases.json)
+[Run it in your browser](https://zryna.com/guides/motion/) or use [the typed cases](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/examples/motion/cases.json)
 to check a program against the CLI's JSON results.
 
-For integer equality, [solve a × x + b = c](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/examples/motion/LINEAR.md) and
+For integer equality, [solve a × x + b = c](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/examples/motion/LINEAR.md) and
 check a guess even when a wrapping calculation would give a false match. The
 [browser lesson](https://zryna.com/guides/compute/) includes an offline client.
 
-If the acceleration is also unknown, [fit two readings](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/examples/motion/FIT.md)
+If the acceleration is also unknown, [fit two readings](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/examples/motion/FIT.md)
 to recover both quantities as reduced fractions. When a calculation needs grouping,
 store each intermediate value in a typed local. See [module rejection guidance](/reference/compiler/next/reference/frontends/#reading-a-module-rejection)
 for an example.

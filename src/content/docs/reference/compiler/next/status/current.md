@@ -1,15 +1,15 @@
 ---
 title: "Compiler status"
-description: "Compiler-owned next documentation imported from b1f298fbd37b."
+description: "Compiler-owned next documentation imported from 9301004a4150."
 ---
 
-> Verified compiler source: [docs/STATUS.md](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/STATUS.md) at commit `b1f298fbd37b616ff491e1a80f5222bc82268d31`.
+> Verified compiler source: [docs/STATUS.md](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/STATUS.md) at commit `9301004a415021837172b8eb40789a0576759e0d`.
 
 # Compiler status
 
 Current source checkouts support `--profile bounded-generics-v1` with syntax protocol v5
-and `zryna-generic-manifest-v1.json`. See the [M7 guide](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/M7_GETTING_STARTED.md),
-[public reference](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/M7_PUBLIC_PROFILE.md) and [host matrix](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/M7_SUPPORT.md).
+and `zryna-generic-manifest-v1.json`. See the [M7 guide](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/M7_GETTING_STARTED.md),
+[public reference](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/M7_PUBLIC_PROFILE.md) and [host matrix](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/M7_SUPPORT.md).
 The [#416 completion record](https://github.com/zryna/zryna/issues/416#issuecomment-6412967762)
 identifies the qualified Linux and Windows checkout. This profile remains outside
 installed distributions and Windows native execution.
@@ -367,7 +367,7 @@ fresh security-patch qualification is tracked in issue #418. The envelope remain
 16 MiB memory; the exhaustive grant table denies other host capabilities.
 
 Evidence covers supervised Linux x86-64 and hosted Ubuntu 24.04 x86-64 / Windows Server
-2022 x64. The [review record](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/WASI_COMMAND_H1_REVIEW.md) distinguishes the reviewed baseline
+2022 x64. The [review record](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/WASI_COMMAND_H1_REVIEW.md) distinguishes the reviewed baseline
 from follow-up delta and final checks. Existing immutable beta archives remain without H1
 support. No signed release, production readiness, Windows desktop, general plain-cloud or
 performance qualification follows. Whole-M4 conformance and publication use the separate
@@ -444,7 +444,7 @@ general cloud hosting, signed public releases and production admission remain ex
 
 ## Explicit native compile recipe library API
 
-The [bounded native recipe API](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/NATIVE_RECIPES_V0.md) separates authenticated source/ABI
+The [bounded native recipe API](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/NATIVE_RECIPES_V0.md) separates authenticated source/ABI
 planning, independent trusted-operator approval and a fixed Linux x86-64 Docker session.
 Pure-source and untrusted-playground modes deny recipes; trusted-native classification grants
 no execution by itself. The two-role session is compile-only and requires complete root/input/

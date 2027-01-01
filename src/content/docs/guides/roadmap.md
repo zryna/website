@@ -124,10 +124,14 @@ reproducing that release.
 Linux and Windows downloads. [Installation and upgrade checks](https://github.com/zryna/zryna/issues/423)
 are complete for those archives. The [external pilot](https://github.com/zryna/zryna/issues/424)
 still needs representative workflows, blocker review and publication of the exact
-tested artifacts. The [pilot kit](https://github.com/zryna/zryna/blob/main/docs/BETA_PILOT_KIT.md)
+tested artifacts. The [pilot kit](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/BETA_PILOT_KIT.md)
 explains how to record results without sending personal files or credentials.
 If a reviewer supplied your setup archive, use the [local pilot worksheet](/guides/pilot/)
 to compare the two digests and record each result separately.
+
+If upgrading to 0.2.3 fails and you kept a verified, unaffected 0.2.1 or 0.2.2 installation,
+[select that earlier version by its full path](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/BETA_INSTALLATION.md#return-to-a-retained-installation).
+Check its version before opening a copy of your project.
 
 ## 10. Stable 1.0
 

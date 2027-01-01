@@ -4,7 +4,7 @@
   "channel": "next",
   "source": {
     "repository": "https://github.com/zryna/zryna",
-    "commit": "b1f298fbd37b616ff491e1a80f5222bc82268d31",
+    "commit": "9301004a415021837172b8eb40789a0576759e0d",
     "ref": "refs/heads/main",
     "version": "0.2.3"
   },
@@ -55,8 +55,8 @@
       "id": "reference/cli",
       "path": "documents/reference/cli.md",
       "title": "CLI reference",
-      "bytes": 29186,
-      "sha256": "4fa3591e48ace69270bb7e7a85d01b1cef11382aaeb133a149e3d73fd0989498"
+      "bytes": 30334,
+      "sha256": "83516f5d1329d1fe669ca8a44df38ba227a2250e328fa8d8bfd1d2a480353481"
     },
     {
       "id": "reference/control-flow-modules-v1",

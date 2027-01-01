@@ -1,9 +1,9 @@
 ---
 title: "M3 ordinary generic Vec operations"
-description: "Compiler-owned next documentation imported from b1f298fbd37b."
+description: "Compiler-owned next documentation imported from 9301004a4150."
 ---
 
-> Verified compiler source: [docs/M3_GENERIC_VEC_OPERATIONS.md](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/M3_GENERIC_VEC_OPERATIONS.md) at commit `b1f298fbd37b616ff491e1a80f5222bc82268d31`.
+> Verified compiler source: [docs/M3_GENERIC_VEC_OPERATIONS.md](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/M3_GENERIC_VEC_OPERATIONS.md) at commit `9301004a415021837172b8eb40789a0576759e0d`.
 
 # Ordinary generic Vec operation authority
 
@@ -12,7 +12,7 @@ Issue #278 composes ordinary non-handle Vec observations and replacement from th
 [canonical structural clone core](/reference/compiler/next/reference/m3-generic-clone-core/). This adds no element move-out,
 container hole, independent dynamic `PlaceId`, runtime execution or public profile. Explicit
 source `Borrow`/`BorrowMut` Vec elements are implemented by the shared #255/#256 lexical producer,
-documented in the [indexed source contract](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/M3_INDEXED_SOURCE_OPERATIONS.md). Its authenticated
+documented in the [indexed source contract](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/M3_INDEXED_SOURCE_OPERATIONS.md). Its authenticated
 evidence is separate from the ordinary transient operation tests described here; neither enables
 target execution or public activation.
 
