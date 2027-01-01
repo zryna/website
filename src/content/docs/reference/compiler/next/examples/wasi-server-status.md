@@ -1,9 +1,9 @@
 ---
 title: "Finite local status service"
-description: "Compiler-owned next documentation imported from b1f298fbd37b."
+description: "Compiler-owned next documentation imported from 9301004a4150."
 ---
 
-> Verified compiler source: [examples/wasi-server/README.md](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/examples/wasi-server/README.md) at commit `b1f298fbd37b616ff491e1a80f5222bc82268d31`.
+> Verified compiler source: [examples/wasi-server/README.md](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/examples/wasi-server/README.md) at commit `9301004a415021837172b8eb40789a0576759e0d`.
 
 # Finite local status service
 

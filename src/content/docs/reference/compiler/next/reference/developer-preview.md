@@ -1,9 +1,9 @@
 ---
 title: "v0.1.0 Developer Preview policy"
-description: "Compiler-owned next documentation imported from b1f298fbd37b."
+description: "Compiler-owned next documentation imported from 9301004a4150."
 ---
 
-> Verified compiler source: [docs/DEVELOPER_PREVIEW.md](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/DEVELOPER_PREVIEW.md) at commit `b1f298fbd37b616ff491e1a80f5222bc82268d31`.
+> Verified compiler source: [docs/DEVELOPER_PREVIEW.md](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/DEVELOPER_PREVIEW.md) at commit `9301004a415021837172b8eb40789a0576759e0d`.
 
 # v0.1.0 Developer Preview policy
 

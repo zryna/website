@@ -4,10 +4,10 @@
   "version": 1,
   "channel": "next",
   "bundlePath": "src/content/compiler-data/next",
-  "manifestSha256": "2dcdc78eb34cd7c2442019daf38c8417daad575124872b8f156378f8176dbcab",
+  "manifestSha256": "8957eff1194ab9454a64255b610b327323923229d6427669df965524e854dc78",
   "source": {
     "repository": "https://github.com/zryna/zryna",
-    "commit": "b1f298fbd37b616ff491e1a80f5222bc82268d31",
+    "commit": "9301004a415021837172b8eb40789a0576759e0d",
     "ref": "refs/heads/main",
     "version": "0.2.3"
   },

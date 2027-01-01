@@ -25,8 +25,8 @@ import {
 	validateImportIdentity,
 } from '../../tools/docs/compiler-imports.mjs';
 
-const COMMIT = 'b1f298fbd37b616ff491e1a80f5222bc82268d31';
-const MANIFEST_DIGEST = '2dcdc78eb34cd7c2442019daf38c8417daad575124872b8f156378f8176dbcab';
+const COMMIT = '9301004a415021837172b8eb40789a0576759e0d';
+const MANIFEST_DIGEST = '8957eff1194ab9454a64255b610b327323923229d6427669df965524e854dc78';
 const RELEASE_COMMIT = 'f4d28002a014cd2e717eba4e59764bd925bef8c1';
 const RELEASE_MANIFEST_DIGEST = '838a30b84c68989775ee82bd9d36dcbd53838f29745527efefaac29d3f4d6daa';
 const LOCK = {
@@ -250,12 +250,12 @@ test('walkthrough navigation and authored provenance agree with the reviewed imp
 		COMMIT,
 		MANIFEST_DIGEST,
 		`[\`${COMMIT}\`](https://github.com/zryna/zryna/commit/${COMMIT})`,
-		'52918944291/attempts/1',
-		'52930371971/attempts/1',
-		'18314767910',
-		'18315695816',
-		'14a4ab58801ff1a7229842df7336f66c35abf77a8ee059ac76762434bc78f694',
-		'db4e574fe358e7d99c4d44920e233587cbaadf609c5e96dde8d65c7fa8a35c99',
+		'53160572032/attempts/1',
+		'53170760539/attempts/1',
+		'18413493594',
+		'18414820440',
+		'81b2b196d094db09fd13e4a82f343f369f4a6ce30ca9d48ea7f86eb11c97ed56',
+		'30c431b79628b6a5bae217258b48499e0fa5e3ea003a9b255eb664106527d0e0',
 		'39176839216',
 		'39171574840',
 		'12155045498',
@@ -555,4 +555,29 @@ test('a channel-scoped sync preserves another registered generated subtree', asy
 	});
 	assert.equal(await readFile(path.join(nextRoot, 'fresh.md'), 'utf8'), 'fresh\n');
 	assert.equal(await readFile(path.join(releaseRoot, 'preserved.md'), 'utf8'), 'preserved\n');
+});
+
+test('project guides distinguish installed profile selection from checkout options', async () => {
+	const root = new URL('../../src/content/docs/', import.meta.url);
+	const page = (name) => readFile(new URL(name, root), 'utf8');
+	const [starter, status, roadmap, provenance] = await Promise.all([
+		page('guides/getting-started.md'),
+		page('reference/compiler-status.md'),
+		page('guides/roadmap.md'),
+		page('reference/documentation-bundles.md'),
+	]);
+	const section = '/reference/compiler/next/reference/cli/#installed-build-and-run';
+	for (const text of [starter, status, provenance]) assert.ok(text.includes(section), section);
+	assert.match(starter, /--profile control-flow-v1` alongside `--project-root`/u);
+	assert.match(starter, /checkout, omit `--profile`/u);
+	assert.match(status, /compatibility\.profile/u);
+	assert.match(status, /Node\.js 22\.22\.1/u);
+	const source = `https://github.com/zryna/zryna/blob/${COMMIT}/docs/`;
+	assert.ok(roadmap.includes(source + 'BETA_INSTALLATION.md#return-to-a-retained-installation'));
+	assert.ok(roadmap.includes(source + 'BETA_PILOT_KIT.md'));
+	const files = await buildExpectedCompilerDocs();
+	const cli = files.get('reference/cli.md').toString('utf8');
+	assert.match(cli, /^### Installed build and run$/mu);
+	assert.match(cli, /compatibility\.profile/u);
+	assert.match(cli, /Omit `--profile` to select `i32-v1`/u);
 });

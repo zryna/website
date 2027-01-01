@@ -1,9 +1,9 @@
 ---
 title: "CLI reference"
-description: "Compiler-owned next documentation imported from b1f298fbd37b."
+description: "Compiler-owned next documentation imported from 9301004a4150."
 ---
 
-> Verified compiler source: [docs/CLI.md](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/CLI.md) at commit `b1f298fbd37b616ff491e1a80f5222bc82268d31`.
+> Verified compiler source: [docs/CLI.md](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/CLI.md) at commit `9301004a415021837172b8eb40789a0576759e0d`.
 
 # Zryna CLI reference
 
@@ -11,8 +11,8 @@ description: "Compiler-owned next documentation imported from b1f298fbd37b."
 
 Exact `--profile bounded-generics-v1` selects the separate protocol-v5 path for `build`
 and `run`; `--profile=bounded-generics-v1` is equivalent. See the
-[complete programs](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/M7_GETTING_STARTED.md), [public reference](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/M7_PUBLIC_PROFILE.md), and
-[host and evidence matrix](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/M7_SUPPORT.md). This selection preserves the default and
+[complete programs](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/M7_GETTING_STARTED.md), [public reference](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/M7_PUBLIC_PROFILE.md), and
+[host and evidence matrix](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/M7_SUPPORT.md). This selection preserves the default and
 all older profile and manifest contracts. The [#416 qualification record](https://github.com/zryna/zryna/issues/416#issuecomment-6412967762)
 covers Linux x86-64 and Windows x64 on its reviewed tree. Later candidates require
 their own evidence.
@@ -59,7 +59,7 @@ and host approval requirements; the original complete installation retains its v
 Both routes accept no scalar arguments or build-only selection. The [command walkthrough](/reference/compiler/next/reference/wasi-command-getting-started/) covers private
 input creation, the initial grant table, typed WIT results, limits and create-only bundles;
 the [manifest reference](/reference/compiler/next/reference/wasi-command-manifest-v1/) specifies its distinct execution record.
-The [review record](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/WASI_COMMAND_H1_REVIEW.md) describes the original integration and
+The [review record](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/WASI_COMMAND_H1_REVIEW.md) describes the original integration and
 acceptance requirements.
 Supported evidence covers supervised Linux x86-64, hosted Ubuntu 24.04 x86-64 and hosted
 Windows Server 2022 x64. Existing immutable beta archives do not support this route.
@@ -95,9 +95,6 @@ Node.js runtime plus its admitted bootstrap files. `--provider compare` runs bot
 and rejects disagreement before publishing artifacts. A native-only installation rejects
 bootstrap/compare because those payloads are absent.
 
-For installed M1–M3 projects, `--project-root` selects the project and its resolved package
-lock. The package `compatibility.profile` must exactly match the selected language profile.
-
 JavaScript/WebAssembly `run` still requires the separately selected Node.js 22.22.1 target
 runtime. Native `run` retains its Linux SDK requirements; native compilation emits an object
 without selecting Node. Existing immutable v1 installations retain their original bundled
@@ -131,14 +128,14 @@ Architecture and doctor `--json` output retains the existing deterministic `Vali
 shape containing its `diagnostics` array.
 
 `package resolve` is the source-only package command documented in
-[Package resolution](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/PACKAGE_RESOLUTION.md). It does not compile source or select a backend.
+[Package resolution](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/PACKAGE_RESOLUTION.md). It does not compile source or select a backend.
 
-`new` creates a [standalone project](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/STANDALONE_PROJECTS.md) at a fresh path. For a standalone
+`new` creates a [standalone project](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/STANDALONE_PROJECTS.md) at a fresh path. For a standalone
 build or run from a source checkout, `--root` identifies the compiler checkout and
 `--project-root` identifies the project.
 Standalone checkout commands use the default `i32-v1` profile from the manifest.
 Omit `--profile` when using `--project-root` in a checkout. Standalone checkout builds
-do not support `--target component`. The installed command forms have separate rules.
+do not support `--target component`. See [installed build and run](#installed-build-and-run) for installation options.
 
 `ENTRYPOINT` is exactly one `.zry` path relative to the selected workspace or project root.
 Absolute paths, traversal, normalized-away components, backslashes, links, Windows reparse
@@ -157,7 +154,7 @@ with an explicit browser bundle.
 the browser profile requires it. Other explicit profiles with `component` reject before source or
 target work. The repository-local browser route and component emission are outside the advertised
 [v0.1.0 preview support matrix](/reference/compiler/next/reference/developer-preview/).
-`--root` defaults to the current directory; the driver requires its resolved
+In a source checkout, `--root` defaults to the current directory. The driver requires its resolved
 workspace root to be an absolute real directory. `--name` defaults to the entrypoint stem and must
 be 1 to 128 ASCII letters, digits, underscores, or hyphens, begin with a letter or underscore, and
 avoid Windows-reserved device names. When selected for explicit bootstrap/compare compilation
@@ -174,6 +171,25 @@ canonical: whitespace, a plus sign, leading zeroes other than `0`, numeric prefi
 exponents, negative zero, and values outside `-2147483648` through `2147483647` are rejected.
 Arity and types are checked through the program's sealed scalar ABI before target execution.
 Boolean source and invocation remain rejected when `--profile` is omitted.
+
+### Installed build and run
+
+```text
+zryna build <ENTRYPOINT> --target <javascript|webassembly|native|all> [--project-root <PATH>] [--profile <control-flow-v1|data-ownership-v1>] [--name <STEM>] [--json]
+zryna run   <ENTRYPOINT> --target <javascript|webassembly|native|all> --export <NAME> [--project-root <PATH>] [--profile <control-flow-v1|data-ownership-v1>] [--arg=<i32|bool>:<VALUE> ...] [--name <STEM>] [--json]
+```
+
+The project root defaults to the current working directory. A relative `--project-root` is
+resolved from that directory. Omit `--profile` to select `i32-v1`. Both installation formats
+use frozen package resolution and require the package's `compatibility.profile` to match the
+selected profile exactly. Both reject the compiler checkout option `--root`.
+
+Legacy v1 installations supply their bundled bootstrap provider and Node.js runtime and reject
+`--node`. Native v2 installations use the embedded provider, which can also be selected with
+`--provider native`. They reject `--provider bootstrap` and `--provider compare`. With native v2,
+add `--node <PATH>` pointing to the exact Node.js 22.22.1 executable for `run` with target
+`javascript`, `webassembly`, or `all`. Native v2 builds need no Node.js. Native execution
+requires the supported Linux SDK.
 
 ## Targets
 
@@ -336,7 +352,7 @@ overflow, abnormal exit, or malformed result framing fails without a bundle; ina
 the documented cleanup steps uses exit status `6`.
 
 Native discovery, linking, and execution use the separate hard caps and controlled environment in
-the [native executable contract](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/spec/native-semantics/EXECUTABLE.md). Generated artifacts are
+the [native executable contract](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/spec/native-semantics/EXECUTABLE.md). Generated artifacts are
 not a security sandbox, and the dynamically linked native executable requires the validated host's
 CRT, libc, and loader.
 

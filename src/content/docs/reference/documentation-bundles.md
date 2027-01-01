@@ -22,24 +22,24 @@ artifacts.
 
 ### Current compiler reference
 
-Compiler revision [`b1f298fbd37b616ff491e1a80f5222bc82268d31`](https://github.com/zryna/zryna/commit/b1f298fbd37b616ff491e1a80f5222bc82268d31)
-supplies all 61 documents in `next`. The import keeps all 61 routes and updates 15 documents,
-including the [native source checks](/reference/compiler/next/reference/native-provider-migration/)
-and [component support matrix](/reference/compiler/next/reference/m4-support/).
+Compiler revision [`9301004a415021837172b8eb40789a0576759e0d`](https://github.com/zryna/zryna/commit/9301004a415021837172b8eb40789a0576759e0d)
+supplies all 61 documents in `next`. The import keeps all 61 routes.
+Only the [CLI reference](/reference/compiler/next/reference/cli/#installed-build-and-run) changed. It explains how project profile
+selection and runtime options differ between a checkout and an installation.
 The immutable preview and tutorial keep their own versions.
 
-[Full compiler verification](https://github.com/zryna/zryna/actions/runs/52918944291/attempts/1)
+[Full compiler verification](https://github.com/zryna/zryna/actions/runs/53160572032/attempts/1)
 passed all 45 jobs, including six M4 jobs.
-[Documentation export](https://github.com/zryna/zryna/actions/runs/52930371971/attempts/1)
+[Documentation export](https://github.com/zryna/zryna/actions/runs/53170760539/attempts/1)
 authenticated that run and the six original archives before publishing the bundle.
 Both runs used attempt 1. All 63 files match the independently checked source export.
 
 | Record                              | Identifier or SHA-256                                              |
 | ----------------------------------- | ------------------------------------------------------------------ |
-| Compiler tree                       | `dbca24bc906a501252146a654b62d0e52bac4923`                         |
-| Manifest                            | `2dcdc78eb34cd7c2442019daf38c8417daad575124872b8f156378f8176dbcab` |
-| Gate archive `18314767910`          | `14a4ab58801ff1a7229842df7336f66c35abf77a8ee059ac76762434bc78f694` |
-| Documentation archive `18315695816` | `db4e574fe358e7d99c4d44920e233587cbaadf609c5e96dde8d65c7fa8a35c99` |
+| Compiler tree                       | `874442f14143b49fe28575698872582a0a89eea6`                         |
+| Manifest                            | `8957eff1194ab9454a64255b610b327323923229d6427669df965524e854dc78` |
+| Gate archive `18413493594`          | `81b2b196d094db09fd13e4a82f343f369f4a6ce30ca9d48ea7f86eb11c97ed56` |
+| Documentation archive `18414820440` | `30c431b79628b6a5bae217258b48499e0fa5e3ea003a9b255eb664106527d0e0` |
 | M4 registry                         | `5196c694a114e88abfd4785a9643d0f8028b5ac039cb50ff66e95de4f6d7148b` |
 | Canonical support JSON              | `529ac5dc0881ef5d48a07d06d18c96cb7553c36fef5714b9e8cc7ee8f31f2e0d` |
 

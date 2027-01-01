@@ -1,9 +1,9 @@
 ---
 title: "M3 fixed-oracle conformance"
-description: "Compiler-owned next documentation imported from b1f298fbd37b."
+description: "Compiler-owned next documentation imported from 9301004a4150."
 ---
 
-> Verified compiler source: [docs/M3_CONFORMANCE.md](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/M3_CONFORMANCE.md) at commit `b1f298fbd37b616ff491e1a80f5222bc82268d31`.
+> Verified compiler source: [docs/M3_CONFORMANCE.md](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/M3_CONFORMANCE.md) at commit `9301004a415021837172b8eb40789a0576759e0d`.
 
 # M3 fixed-oracle conformance
 

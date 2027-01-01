@@ -1,9 +1,9 @@
 ---
 title: "Syntax protocol v4"
-description: "Compiler-owned next documentation imported from b1f298fbd37b."
+description: "Compiler-owned next documentation imported from 9301004a4150."
 ---
 
-> Verified compiler source: [docs/SYNTAX_PROTOCOL_V4.md](https://github.com/zryna/zryna/blob/b1f298fbd37b616ff491e1a80f5222bc82268d31/docs/SYNTAX_PROTOCOL_V4.md) at commit `b1f298fbd37b616ff491e1a80f5222bc82268d31`.
+> Verified compiler source: [docs/SYNTAX_PROTOCOL_V4.md](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/SYNTAX_PROTOCOL_V4.md) at commit `9301004a415021837172b8eb40789a0576759e0d`.
 
 # Syntax protocol v4
 
