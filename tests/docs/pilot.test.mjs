@@ -292,3 +292,36 @@ test('The public worksheet keeps the fallback, pinned guidance and local-only co
 		assert.throws(() => verifyContent(route, html.replace(part, '')));
 	}
 });
+
+test('The worksheet, offline guides and private drafts use the corrected editor exercise', async () => {
+	const root = 'https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/';
+	const exercise = root + 'docs/PORTABLE_SETUP.md#editor-exercise';
+	const page = await readFile('src/content/docs/guides/pilot.mdx', 'utf8');
+	const [english, hindi] = page.split('<h2 id="steps-hi"');
+	const files = unpack(await readFile('public/' + download));
+	for (const [text, twice, save] of [
+		[english, 'twice', 'then save'],
+		[hindi, 'दो बार', 'फ़ाइल सहेजें'],
+		[files.get('README.md').toString(), 'twice', 'then save'],
+		[files.get('README-hi.md').toString(), 'दो बार', 'फ़ाइल सहेजें'],
+	]) {
+		assert.ok(text.includes(exercise), 'link to the reviewed exercise');
+		const instructions = text.replace(/\s+/gu, ' ');
+		assert.match(instructions, /`x \+ y`.*`x \+ missing`/u);
+		const file = instructions.indexOf('`control-flow.zry`');
+		assert.ok(file >= 0);
+		const control = instructions.slice(file);
+		const beforeRun = control.split('Run Saved File');
+		assert.ok(beforeRun.length > 1);
+		assert.ok(beforeRun[0].includes(twice));
+		assert.ok(beforeRun[0].indexOf(save) > beforeRun[0].indexOf(twice), 'save M2 before Run');
+	}
+	for (const [host, target] of [
+		['linux', linuxTarget],
+		['windows', windowsTarget],
+	]) {
+		const draft = report(host, ok, entries(), handoff(target));
+		assert.ok(draft.includes(root + 'docs/BETA_PILOT_KIT.md'));
+		assert.ok(draft.includes(exercise));
+	}
+});
