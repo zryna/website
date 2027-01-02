@@ -47,7 +47,7 @@ The public compiler download alone cannot be used here. [New to Zryna? Start wit
 <section class="pilot" id="hindi">
   <div id="pilot-load" role="status">
     The worksheet needs JavaScript. You can also use the [blank
-    report](https://github.com/zryna/zryna/blob/2979b0b9f38f292d839a06473aa89b3f5a720396/docs/BETA_PILOT_REPORT.md).
+    report](https://github.com/zryna/zryna/blob/5290f45bb111b8de90d98f80f575b1f881a9e67d/docs/BETA_PILOT_REPORT.md).
     <span lang="hi">फ़ॉर्म के लिए JavaScript चालू करें।</span>
   </div>
 </section>
@@ -58,14 +58,16 @@ The public compiler download alone cannot be used here. [New to Zryna? Start wit
 1. Start a fresh report for each host and build, even if the filename stays the same.
    Enter all five values from your reviewer. Choose the unopened archive. **Stop on a mismatch.**
    Never extract or run an unverified copy.
-2. After the archive matches, follow the [setup guide](https://github.com/zryna/zryna/blob/2979b0b9f38f292d839a06473aa89b3f5a720396/docs/PORTABLE_SETUP.md).
+2. After the archive matches, follow the [setup guide](https://github.com/zryna/zryna/blob/5290f45bb111b8de90d98f80f575b1f881a9e67d/docs/PORTABLE_SETUP.md).
    Extract into a new directory and choose `setup.json`. The worksheet checks its digest
    before comparing `target`, `sourceCommit` and `sourceTree`. It also checks the
    review-only status. A blocked report names the first missing or mismatched field.
    Save that report and contact the reviewer before continuing. A match cannot establish
    who sent the archive.
-3. Follow the [fixed commands](https://github.com/zryna/zryna/blob/2979b0b9f38f292d839a06473aa89b3f5a720396/docs/BETA_PILOT_KIT.md#fixed-candidate-exercise)
-   and [editor exercise](https://github.com/zryna/zryna/blob/2979b0b9f38f292d839a06473aa89b3f5a720396/docs/PORTABLE_SETUP.md#editor-exercise)
+3. Follow the [fixed commands](https://github.com/zryna/zryna/blob/5290f45bb111b8de90d98f80f575b1f881a9e67d/docs/BETA_PILOT_KIT.md#fixed-candidate-exercise)
+   for Linux or Windows PowerShell. Set the first path to the directory containing `setup.json`.
+   Keep the quotes around paths with spaces. Then follow the
+   [editor exercise](https://github.com/zryna/zryna/blob/5290f45bb111b8de90d98f80f575b1f881a9e67d/docs/PORTABLE_SETUP.md#editor-exercise)
    with an isolated profile. Record only what you observe. Scalar and M2 support Run.
    Check M3 formatting and diagnostics separately.
 
@@ -95,11 +97,11 @@ Save before you leave. Reloading the page clears the worksheet. The file checks 
 draft stay on your device. The report lists `compilerSource` for the bundled compiler
 separately from the outer setup revision. Fill in versions, exit codes, timing methods and other
 observations in the downloaded Markdown file. Use the
-[checkout comparison](https://github.com/zryna/zryna/blob/2979b0b9f38f292d839a06473aa89b3f5a720396/docs/BETA_PILOT_KIT.md#repository-local-cli-comparison)
+[checkout comparison](https://github.com/zryna/zryna/blob/5290f45bb111b8de90d98f80f575b1f881a9e67d/docs/BETA_PILOT_KIT.md#repository-local-cli-comparison)
 only with a separate compiler checkout. These results never count toward setup tests.
 
 Keep source code, private paths, names, tokens and logs out of the report.
-Review it before sharing. Use the [private security channel](https://github.com/zryna/zryna/blob/2979b0b9f38f292d839a06473aa89b3f5a720396/SECURITY.md)
+Review it before sharing. Use the [private security channel](https://github.com/zryna/zryna/blob/5290f45bb111b8de90d98f80f575b1f881a9e67d/SECURITY.md)
 for suspected vulnerabilities. This worksheet cannot publish a beta or complete
 [the external pilot](https://github.com/zryna/zryna/issues/424).
 
@@ -115,7 +117,11 @@ for suspected vulnerabilities. This worksheet cannot publish a beta or complete
   रिपोर्ट में पहली गड़बड़ी देखें और समीक्षक को बताएँ। सोर्स से किए गए परीक्षण अलग रखें। पेज छोड़ने
   से पहले रिपोर्ट सहेजें। निजी जानकारी, पासवर्ड या लॉग न जोड़ें।
 
-[एडिटर का अभ्यास](https://github.com/zryna/zryna/blob/2979b0b9f38f292d839a06473aa89b3f5a720396/docs/PORTABLE_SETUP.md#editor-exercise)
+[तय किए गए CLI कमांड](https://github.com/zryna/zryna/blob/5290f45bb111b8de90d98f80f575b1f881a9e67d/docs/BETA_PILOT_KIT.md#fixed-candidate-exercise) चलाने के लिए
+Linux या Windows PowerShell का उदाहरण चुनें। पहले पथ में उस फ़ोल्डर का पता लिखें जिसमें `setup.json` है।
+पथ में स्पेस हो तो उसके दोनों ओर के उद्धरण चिह्न रहने दें।
+
+[एडिटर का अभ्यास](https://github.com/zryna/zryna/blob/5290f45bb111b8de90d98f80f575b1f881a9e67d/docs/PORTABLE_SETUP.md#editor-exercise)
 करते समय फ़ॉर्मैट किए हुए `add` में `x + y` की जगह `x + missing` लिखें। त्रुटि संदेश देखें और बदलाव वापस लें।
 `control-flow.zry` के लिए **Zryna: Select Editor Profile** में **M2 control flow** चुनें। फ़ाइल को दो बार फ़ॉर्मैट करें।
 इसके बाद फ़ाइल सहेजें और फिर **Zryna: Run Saved File** चुनें।

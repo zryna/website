@@ -294,18 +294,24 @@ test('The public worksheet keeps the fallback, pinned guidance and local-only co
 });
 
 test('The worksheet, offline guides and private drafts use the corrected editor exercise', async () => {
-	const root = 'https://github.com/zryna/zryna/blob/2979b0b9f38f292d839a06473aa89b3f5a720396/';
+	const root = 'https://github.com/zryna/zryna/blob/5290f45bb111b8de90d98f80f575b1f881a9e67d/';
 	const exercise = root + 'docs/PORTABLE_SETUP.md#editor-exercise';
+	const commands = root + 'docs/BETA_PILOT_KIT.md#fixed-candidate-exercise';
 	const page = await readFile('src/content/docs/guides/pilot.mdx', 'utf8');
 	const [english, hindi] = page.split('<h2 id="steps-hi"');
 	const files = unpack(await readFile('public/' + download));
-	for (const [text, twice, save] of [
-		[english, 'twice', 'then save'],
-		[hindi, 'दो बार', 'फ़ाइल सहेजें'],
-		[files.get('README.md').toString(), 'twice', 'then save'],
-		[files.get('README-hi.md').toString(), 'दो बार', 'फ़ाइल सहेजें'],
+	for (const [text, twice, save, quoteHint] of [
+		[english, 'twice', 'then save', 'Keep the quotes'],
+		[hindi, 'दो बार', 'फ़ाइल सहेजें', 'उद्धरण चिह्न रहने दें'],
+		[files.get('README.md').toString(), 'twice', 'then save', 'Keep the quotes'],
+		[files.get('README-hi.md').toString(), 'दो बार', 'फ़ाइल सहेजें', 'उद्धरण चिह्न रहने दें'],
 	]) {
 		assert.ok(text.includes(exercise), 'link to the reviewed exercise');
+		assert.ok(text.includes(commands), 'link to the fixed command examples');
+		const shell = text.slice(text.indexOf(commands), text.indexOf(exercise)).replace(/\s+/gu, ' ');
+		assert.ok(shell.includes('Linux') && shell.includes('Windows PowerShell'));
+		assert.ok(shell.includes('setup.json'));
+		assert.ok(shell.includes(quoteHint));
 		const instructions = text.replace(/\s+/gu, ' ');
 		assert.match(instructions, /`x \+ y`.*`x \+ missing`/u);
 		const file = instructions.indexOf('`control-flow.zry`');
@@ -321,7 +327,7 @@ test('The worksheet, offline guides and private drafts use the corrected editor 
 		['windows', windowsTarget],
 	]) {
 		const draft = report(host, ok, entries(), handoff(target));
-		assert.ok(draft.includes(root + 'docs/BETA_PILOT_KIT.md'));
+		assert.ok(draft.includes(commands));
 		assert.ok(draft.includes(exercise));
 	}
 });
