@@ -6,8 +6,8 @@ description: Check the setup revision and both SHA-256 digests. Keep a private r
 ## From sign-up to a private report
 
 1. **Volunteer once.** Reply to the [pilot invitation](https://github.com/zryna/zryna/issues/424#issuecomment-8114147304)
-   or [the discussion](https://github.com/zryna/zryna/discussions/639) with just **Linux x86-64** or
-   **Windows x86-64**. Replies are public. Leave out contact details and logs.
+   with just **Linux x86-64** or **Windows x86-64**. Replies are public. Leave out contact
+   details and logs. See the [discussion](https://github.com/zryna/zryna/discussions/639) for context.
 2. **Wait for a reviewed handoff.** The clean test systems are Ubuntu 24.04 x64 and Windows Server
    2022 x64. Ask the reviewer how to return the report privately. Check the archive and `setup.json`
    against the two hashes supplied separately before installing.
@@ -19,9 +19,9 @@ description: Check the setup revision and both SHA-256 digests. Keep a private r
 
 **नामांकन से निजी रिपोर्ट तक**
 
-1. [निमंत्रण](https://github.com/zryna/zryna/issues/424#issuecomment-8114147304) या
-   [चर्चा](https://github.com/zryna/zryna/discussions/639) में से किसी एक पर सिर्फ़
+1. [निमंत्रण](https://github.com/zryna/zryna/issues/424#issuecomment-8114147304) पर सिर्फ़
    **Linux x86-64** या **Windows x86-64** लिखें। जवाब सार्वजनिक है। संपर्क विवरण या लॉग न दें।
+   परीक्षण के बारे में [चर्चा](https://github.com/zryna/zryna/discussions/639) में पढ़ें।
 2. परीक्षण के लिए साफ़ Ubuntu 24.04 x64 या Windows Server 2022 x64 सिस्टम चाहिए।
    समीक्षक से पैकेज और रिपोर्ट भेजने का निजी तरीका मिलने तक इंतज़ार करें।
    पैकेज और `setup.json` के हैश अलग से मिले दोनों मानों से मिलाए बिना इंस्टॉल न करें।
@@ -63,7 +63,9 @@ The public compiler download alone cannot be used here. [New to Zryna? Start wit
    before comparing `target`, `sourceCommit` and `sourceTree`. It also checks the
    review-only status. A blocked report names the first missing or mismatched field.
    Save that report and contact the reviewer before continuing. A match cannot establish
-   who sent the archive.
+   who sent the archive. Confirm installation only after checking `zryna 0.2.3`. If installation
+   fails, record the failure and leave the remaining setup checks as `not run`. You can still
+   record a separate checkout comparison.
 3. Follow the [fixed commands](https://github.com/zryna/zryna/blob/5290f45bb111b8de90d98f80f575b1f881a9e67d/docs/BETA_PILOT_KIT.md#fixed-candidate-exercise)
    for Linux or Windows PowerShell. Set the first path to the directory containing `setup.json`.
    Keep the quotes around paths with spaces. Then follow the
@@ -116,6 +118,9 @@ for suspected vulnerabilities. This worksheet cannot publish a beta or complete
   जाएँगे। `compilerSource` सिर्फ़ साथ आए कंपाइलर का कमिट है। किसी भी गड़बड़ी पर इंस्टॉल न करें।
   रिपोर्ट में पहली गड़बड़ी देखें और समीक्षक को बताएँ। सोर्स से किए गए परीक्षण अलग रखें। पेज छोड़ने
   से पहले रिपोर्ट सहेजें। निजी जानकारी, पासवर्ड या लॉग न जोड़ें।
+
+`zryna 0.2.3` की जाँच के बाद ही इंस्टॉल की पुष्टि करें। इंस्टॉल विफल होने पर उसका नतीजा दर्ज करें
+और सेटअप की बाकी जाँचों में `not run` रहने दें। सोर्स से अलग तुलना फिर भी दर्ज कर सकते हैं।
 
 [तय किए गए CLI कमांड](https://github.com/zryna/zryna/blob/5290f45bb111b8de90d98f80f575b1f881a9e67d/docs/BETA_PILOT_KIT.md#fixed-candidate-exercise) चलाने के लिए
 Linux या Windows PowerShell का उदाहरण चुनें। पहले पथ में उस फ़ोल्डर का पता लिखें जिसमें `setup.json` है।

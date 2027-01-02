@@ -122,6 +122,10 @@ export const exercises = [
 	['linux', 'Optional native run · same scalar result', 'वैकल्पिक नेटिव जाँच · समान परिणाम'],
 ];
 
+export function requiresSetup(lane) {
+	return lane === 'setup' || lane === 'extra';
+}
+
 export function outcome(expected, entry) {
 	const { status, value } = entry;
 	if (['blocked', 'fail', 'not run'].includes(status)) return status;
@@ -139,11 +143,14 @@ export function outcome(expected, entry) {
 
 export function results(host, checks, entries, source) {
 	const ready = !handoffProblem(host, checks, source);
+	const installed = ready && entries[0].status === 'observed';
 	return exercises.flatMap(([lane, name, , expected], index) => {
 		if (lane === 'linux' && host !== 'linux') return [];
 		const entry = entries[index];
 		const state = outcome(expected, entry);
-		const status = lane !== 'checkout' && !ready ? 'blocked' : state;
+		const locked = requiresSetup(lane) && (index === 0 ? !ready : !installed);
+		// A failed handoff blocks installation. Later untouched exercises were never run.
+		const status = locked && (index === 0 || state !== 'not run') ? 'blocked' : state;
 		const actual =
 			entry.status === 'observed' && expected !== undefined && ['pass', 'fail'].includes(status)
 				? 'i32 ' + Number(entry.value)
@@ -151,6 +158,7 @@ export function results(host, checks, entries, source) {
 		return [
 			{
 				lane,
+				locked,
 				name,
 				expected: expected === undefined ? 'See exercise' : 'i32 ' + expected,
 				actual,
@@ -173,7 +181,8 @@ export function report(host, checks, entries, source = {}) {
 		'[Editor exercise](https://github.com/zryna/zryna/blob/5290f45bb111b8de90d98f80f575b1f881a9e67d/docs/PORTABLE_SETUP.md#editor-exercise)',
 		'[Run profile choices](https://zryna.com/guides/pilot/#pilot-run-profiles)',
 		'',
-		'Review before sharing. Omit secrets, source, logs and private paths.',
+		'Omit names, secrets, source, logs and private paths.',
+		'Share this report privately with your reviewer. Never attach it to a public reply.',
 		'Enter missing details offline. Self-reported comparisons do not authorize publication.',
 		'',
 		'Field | Value',
