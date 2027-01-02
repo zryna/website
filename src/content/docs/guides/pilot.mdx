@@ -47,7 +47,7 @@ The public compiler download alone cannot be used here. [New to Zryna? Start wit
 <section class="pilot" id="hindi">
   <div id="pilot-load" role="status">
     The worksheet needs JavaScript. You can also use the [blank
-    report](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/BETA_PILOT_REPORT.md).
+    report](https://github.com/zryna/zryna/blob/2979b0b9f38f292d839a06473aa89b3f5a720396/docs/BETA_PILOT_REPORT.md).
     <span lang="hi">फ़ॉर्म के लिए JavaScript चालू करें।</span>
   </div>
 </section>
@@ -58,21 +58,36 @@ The public compiler download alone cannot be used here. [New to Zryna? Start wit
 1. Start a fresh report for each host and build, even if the filename stays the same.
    Enter all five values from your reviewer. Choose the unopened archive. **Stop on a mismatch.**
    Never extract or run an unverified copy.
-2. After the archive matches, follow the [setup guide](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/PORTABLE_SETUP.md).
+2. After the archive matches, follow the [setup guide](https://github.com/zryna/zryna/blob/2979b0b9f38f292d839a06473aa89b3f5a720396/docs/PORTABLE_SETUP.md).
    Extract into a new directory and choose `setup.json`. The worksheet checks its digest
    before comparing `target`, `sourceCommit` and `sourceTree`. It also checks the
    review-only status. A blocked report names the first missing or mismatched field.
    Save that report and contact the reviewer before continuing. A match cannot establish
    who sent the archive.
-3. Follow the [fixed commands](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/BETA_PILOT_KIT.md#fixed-candidate-exercise)
-   and [editor exercise](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/PORTABLE_SETUP.md#editor-exercise)
+3. Follow the [fixed commands](https://github.com/zryna/zryna/blob/2979b0b9f38f292d839a06473aa89b3f5a720396/docs/BETA_PILOT_KIT.md#fixed-candidate-exercise)
+   and [editor exercise](https://github.com/zryna/zryna/blob/2979b0b9f38f292d839a06473aa89b3f5a720396/docs/PORTABLE_SETUP.md#editor-exercise)
    with an isolated profile. Record only what you observe. Scalar and M2 support Run.
    Check M3 formatting and diagnostics separately.
 
 In the formatted `add` function, replace `x + y` with `x + missing`.
-Check the diagnostic and undo the edit. In the M2 profile, format
-`control-flow.zry` twice, then save it before choosing **Zryna: Run Saved File**.
+Check the diagnostic and undo the edit. For `control-flow.zry`, use
+**Zryna: Select Editor Profile** and choose **M2 control flow**. Format the file twice, then save
+it before choosing **Zryna: Run Saved File**.
 The second format makes no edit and does not save the first one.
+
+<h3 id="pilot-run-profiles">Run the saved examples</h3>
+
+Choose a Run profile each time you run a saved file. Start **Zryna: Run Saved File** and select
+the listed profile in the first menu, **Zryna: Select Run profile**. Then choose the export and
+target and enter each argument when prompted. Use these choices if the setup README omits the
+Run profile.
+
+| File               | Run profile       | Export       | Target        | Arguments    | Expected result |
+| ------------------ | ----------------- | ------------ | ------------- | ------------ | --------------- |
+| `main.zry`         | `i32-v1`          | `add`        | `javascript`  | `13`, `-4`   | `i32 9`         |
+| `main.zry`         | `i32-v1`          | `double`     | `webassembly` | `13`         | `i32 26`        |
+| `control-flow.zry` | `control-flow-v1` | `accumulate` | `javascript`  | `true`, `5`  | `i32 10`        |
+| `control-flow.zry` | `control-flow-v1` | `accumulate` | `webassembly` | `false`, `3` | `i32 -6`        |
 
 ## Save a private draft
 
@@ -80,11 +95,11 @@ Save before you leave. Reloading the page clears the worksheet. The file checks 
 draft stay on your device. The report lists `compilerSource` for the bundled compiler
 separately from the outer setup revision. Fill in versions, exit codes, timing methods and other
 observations in the downloaded Markdown file. Use the
-[checkout comparison](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/BETA_PILOT_KIT.md#repository-local-cli-comparison)
+[checkout comparison](https://github.com/zryna/zryna/blob/2979b0b9f38f292d839a06473aa89b3f5a720396/docs/BETA_PILOT_KIT.md#repository-local-cli-comparison)
 only with a separate compiler checkout. These results never count toward setup tests.
 
 Keep source code, private paths, names, tokens and logs out of the report.
-Review it before sharing. Use the [private security channel](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/SECURITY.md)
+Review it before sharing. Use the [private security channel](https://github.com/zryna/zryna/blob/2979b0b9f38f292d839a06473aa89b3f5a720396/SECURITY.md)
 for suspected vulnerabilities. This worksheet cannot publish a beta or complete
 [the external pilot](https://github.com/zryna/zryna/issues/424).
 
@@ -100,9 +115,23 @@ for suspected vulnerabilities. This worksheet cannot publish a beta or complete
   रिपोर्ट में पहली गड़बड़ी देखें और समीक्षक को बताएँ। सोर्स से किए गए परीक्षण अलग रखें। पेज छोड़ने
   से पहले रिपोर्ट सहेजें। निजी जानकारी, पासवर्ड या लॉग न जोड़ें।
 
-[एडिटर का अभ्यास](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/PORTABLE_SETUP.md#editor-exercise)
+[एडिटर का अभ्यास](https://github.com/zryna/zryna/blob/2979b0b9f38f292d839a06473aa89b3f5a720396/docs/PORTABLE_SETUP.md#editor-exercise)
 करते समय फ़ॉर्मैट किए हुए `add` में `x + y` की जगह `x + missing` लिखें। त्रुटि संदेश देखें और बदलाव वापस लें।
-M2 प्रोफ़ाइल में `control-flow.zry` को दो बार फ़ॉर्मैट करें। इसके बाद फ़ाइल सहेजें और फिर **Zryna: Run Saved File** चुनें।
+`control-flow.zry` के लिए **Zryna: Select Editor Profile** में **M2 control flow** चुनें। फ़ाइल को दो बार फ़ॉर्मैट करें।
+इसके बाद फ़ाइल सहेजें और फिर **Zryna: Run Saved File** चुनें।
 दूसरी बार फ़ॉर्मैट करने से पहला बदलाव अपने आप सेव नहीं होता।
+
+<h3 id="pilot-run-profiles-hi">सहेजी हुई उदाहरण फ़ाइलें चलाएँ</h3>
+
+सहेजी हुई फ़ाइल चलाने के लिए हर बार **Zryna: Run Saved File** खोलें। पहले मेन्यू **Zryna: Select Run profile**
+में नीचे दिया गया प्रोफ़ाइल चुनें। फिर एक्सपोर्ट और टार्गेट चुनें और पूछे जाने पर एक-एक आर्ग्युमेंट भरें।
+अगर सेटअप की README में Run प्रोफ़ाइल नहीं दिया गया है, तो नीचे के विकल्प इस्तेमाल करें।
+
+| फ़ाइल              | Run प्रोफ़ाइल     | एक्सपोर्ट    | टार्गेट       | आर्ग्युमेंट  | अपेक्षित नतीजा |
+| ------------------ | ----------------- | ------------ | ------------- | ------------ | -------------- |
+| `main.zry`         | `i32-v1`          | `add`        | `javascript`  | `13`, `-4`   | `i32 9`        |
+| `main.zry`         | `i32-v1`          | `double`     | `webassembly` | `13`         | `i32 26`       |
+| `control-flow.zry` | `control-flow-v1` | `accumulate` | `javascript`  | `true`, `5`  | `i32 10`       |
+| `control-flow.zry` | `control-flow-v1` | `accumulate` | `webassembly` | `false`, `3` | `i32 -6`       |
 
 </div>

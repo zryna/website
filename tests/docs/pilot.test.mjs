@@ -294,7 +294,7 @@ test('The public worksheet keeps the fallback, pinned guidance and local-only co
 });
 
 test('The worksheet, offline guides and private drafts use the corrected editor exercise', async () => {
-	const root = 'https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/';
+	const root = 'https://github.com/zryna/zryna/blob/2979b0b9f38f292d839a06473aa89b3f5a720396/';
 	const exercise = root + 'docs/PORTABLE_SETUP.md#editor-exercise';
 	const page = await readFile('src/content/docs/guides/pilot.mdx', 'utf8');
 	const [english, hindi] = page.split('<h2 id="steps-hi"');
@@ -323,5 +323,57 @@ test('The worksheet, offline guides and private drafts use the corrected editor 
 		const draft = report(host, ok, entries(), handoff(target));
 		assert.ok(draft.includes(root + 'docs/BETA_PILOT_KIT.md'));
 		assert.ok(draft.includes(exercise));
+	}
+});
+
+test('Both languages give the separate Run profile for all four packaged examples', async () => {
+	const page = await readFile('src/content/docs/guides/pilot.mdx', 'utf8');
+	const [english, hindi] = page.split('<h2 id="steps-hi"');
+	const files = unpack(await readFile('public/' + download));
+	for (const [label, text, everyRun] of [
+		['English worksheet', english, 'each time you run a saved file'],
+		['Hindi worksheet', hindi, 'हर बार'],
+		['English offline guide', files.get('README.md').toString(), 'each time you run a saved file'],
+		['Hindi offline guide', files.get('README-hi.md').toString(), 'हर बार'],
+	]) {
+		const instructions = text.replace(/\s+/gu, ' ');
+		assert.ok(
+			instructions.includes('**Zryna: Select Run profile**'),
+			label + ' names the Run picker',
+		);
+		assert.ok(instructions.includes(everyRun), label + ' repeats the profile choice on every run');
+		assert.match(
+			instructions,
+			/\*\*Zryna: Select Editor Profile\*\*.*\*\*M2 control flow\*\*/u,
+			label,
+		);
+		const rows = text
+			.split('\n')
+			.filter((line) => /^\| `(?:main|control-flow)\.zry`/u.test(line))
+			.map((line) =>
+				line
+					.split('|')
+					.slice(1, -1)
+					.map((cell) => cell.trim().replaceAll('`', '')),
+			);
+		assert.deepEqual(
+			rows,
+			[
+				['main.zry', 'i32-v1', 'add', 'javascript', '13, -4', 'i32 9'],
+				['main.zry', 'i32-v1', 'double', 'webassembly', '13', 'i32 26'],
+				['control-flow.zry', 'control-flow-v1', 'accumulate', 'javascript', 'true, 5', 'i32 10'],
+				['control-flow.zry', 'control-flow-v1', 'accumulate', 'webassembly', 'false, 3', 'i32 -6'],
+			],
+			label + ' has complete picker choices, inputs and expected results',
+		);
+	}
+	assert.match(english, /id="pilot-run-profiles"/u);
+	assert.match(hindi, /id="pilot-run-profiles-hi"/u);
+	for (const [host, target] of [
+		['linux', linuxTarget],
+		['windows', windowsTarget],
+	]) {
+		const draft = report(host, ok, entries(), handoff(target));
+		assert.match(draft, /https:\/\/zryna\.com\/guides\/pilot\/#pilot-run-profiles/u);
 	}
 });
