@@ -7,6 +7,7 @@ import {
 	match,
 	readManifest,
 	report,
+	requiresSetup,
 	results,
 	reviewProblem,
 	target,
@@ -184,30 +185,55 @@ function createCheck(index) {
 	return { block, field, file, name, note, computed };
 }
 checkViews.push(createCheck(0), createCheck(1));
+function clearEntry(index) {
+	entries[index] = { status: 'not run', value: '' };
+	cards[index].choice.value = 'not run';
+	cards[index].value.value = '';
+}
+
+function confirmInstallChange() {
+	const later = entries.flatMap((entry, i) =>
+		i > 0 && requiresSetup(exercises[i][0]) && entry.status !== 'not run' ? [i] : [],
+	);
+	if (!later.length) return true;
+	if (
+		!window.confirm(
+			tr(
+				'Changing the installation result clears later setup checks. Save a draft first if needed. Continue?',
+				'इंस्टॉल का नतीजा बदलने पर उसके बाद की सेटअप जाँचें मिट जाएँगी। ज़रूरत हो तो पहले रिपोर्ट सहेजें। आगे बढ़ें?',
+			),
+		)
+	)
+		return false;
+	later.forEach(clearEntry);
+	return true;
+}
+
 const panels = {};
 for (const [key, title] of [
 	['setup', tr('2. Setup and editor', '2. सेटअप और एडिटर')],
 	['extra', tr('Separate M3 check', 'M3 की अलग जाँच')],
-	['linux', tr('Optional Linux check', 'वैकल्पिक Linux जाँच')],
+	['linux', tr('Optional Linux checkout run', 'अलग सोर्स से वैकल्पिक Linux जाँच')],
 	['checkout', tr('3. Checkout comparison only', '3. सोर्स से अलग तुलना')],
 ]) {
 	const panel = make(root, 'details');
 	const summary = make(panel, 'summary', title);
 	const count = make(summary, 'small');
-	panels[key] = { panel, count };
+
 	const info = make(
 		panel,
 		'p',
-		key === 'checkout'
+		!requiresSetup(key)
 			? tr(
 					'Use a separate source checkout. These results stay outside the setup count.',
 					'अलग सोर्स चेकआउट इस्तेमाल करें। ये नतीजे सेटअप में नहीं गिने जाएँगे।',
 				)
 			: tr(
-					'Confirm the setup identity and both file digests to record results.',
-					'नतीजे दर्ज करने से पहले सेटअप की पहचान और दोनों फ़ाइलों की जाँच करें।',
+					'Verify both files, then confirm installation and version 0.2.3 to unlock the exercises.',
+					'दोनों फ़ाइलें जाँचें। फिर इंस्टॉल और संस्करण 0.2.3 की पुष्टि करें। इसके बाद अभ्यास खुलेंगे।',
 				),
 	);
+	panels[key] = { panel, count, info };
 	const fields = make(panel, 'div');
 	exercises.forEach(([lane, en, hindi, expected], i) => {
 		if (lane !== key) return;
@@ -220,7 +246,12 @@ for (const [key, title] of [
 		const data = make(card, 'div', '', 'pilot-values');
 		const choice = select(data, title, {
 			'not run': labels['not run'],
-			observed: numeric ? tr('Enter result', 'उत्तर भरें') : tr('Checked and passed', 'जाँच सफल'),
+			observed:
+				i === 0
+					? tr('Installed and verified zryna 0.2.3', 'इंस्टॉल करके zryna 0.2.3 की पुष्टि की')
+					: numeric
+						? tr('Enter result', 'उत्तर भरें')
+						: tr('Checked and passed', 'जाँच सफल'),
 			fail: labels.fail,
 			blocked: labels.blocked,
 		});
@@ -233,6 +264,10 @@ for (const [key, title] of [
 		const message = make(data, 'span');
 		message.setAttribute('role', 'status');
 		choice.onchange = () => {
+			if (i === 0 && choice.value !== 'observed' && !confirmInstallChange()) {
+				choice.value = entries[i].status;
+				return;
+			}
 			entries[i].status = choice.value;
 			value.value = entries[i].value = '';
 			update();
@@ -242,7 +277,7 @@ for (const [key, title] of [
 			entries[i].value = value.value;
 			update();
 		};
-		cards[i] = { card, choice, value, message, numeric, info };
+		cards[i] = { card, choice, value, message, numeric };
 	});
 }
 
@@ -275,11 +310,7 @@ const reset = button(foot, tr('Start over', 'फिर से शुरू क�
 	for (const [key, field] of Object.entries(details)) source[key] = field.value = '';
 	for (const v of checkViews) v.field.value = '';
 	for (const pair of checks) pair.fill('');
-	for (const [i, card] of cards.entries()) {
-		entries[i] = { status: 'not run', value: '' };
-		card.choice.value = 'not run';
-		card.value.value = '';
-	}
+	cards.forEach((_, i) => clearEntry(i));
 	for (const { panel } of Object.values(panels)) panel.open = false;
 	update();
 	host.focus();
@@ -302,7 +333,7 @@ function hint(index, states, problem, missing) {
 }
 function update() {
 	const changed = entries.some((e) => e.status !== 'not run');
-	const hasSetup = entries.some((e, i) => e.status !== 'not run' && exercises[i][0] !== 'checkout');
+	const hasSetup = entries.some((e, i) => e.status !== 'not run' && requiresSetup(exercises[i][0]));
 	const states = checks.map((c) => match(...c));
 	const missing = reviewProblem(host.value, checks, source);
 	const problem = handoffProblem(host.value, checks, source);
@@ -332,19 +363,19 @@ function update() {
 		v.note.textContent = hint(i, states, problem, missing);
 	}
 	const rows = results(host.value, checks, entries, source);
-	for (const [key, { panel, count }] of Object.entries(panels)) {
+	for (const [key, { panel, count, info }] of Object.entries(panels)) {
 		const group = rows.filter((row) => row.lane === key);
 		panel.hidden = !group.length;
+		info.hidden = requiresSetup(key) && !group.some((row) => row.locked);
 		count.textContent =
 			group.filter((r) => r.status === 'pass').length + '/' + group.length + ' ' + labels.pass;
 	}
-	for (const [i, { card, choice, value, message, numeric, info }] of cards.entries()) {
+	for (const [i, { card, choice, value, message, numeric }] of cards.entries()) {
 		const lane = exercises[i][0];
 		if (lane === 'linux' && host.value !== 'linux') continue;
-		const locked = lane !== 'checkout' && !ok;
+		const { locked } = rows[i];
 		choice.disabled = locked;
-		info.hidden = lane !== 'checkout' && !locked;
-		value.hidden = !numeric || choice.value !== 'observed';
+		value.hidden = locked || !numeric || choice.value !== 'observed';
 		const state = rows[i].status;
 		message.textContent = !locked && choice.value === 'observed' ? labels[state] : '';
 		card.dataset.result = state;

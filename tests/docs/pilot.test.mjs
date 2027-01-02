@@ -98,12 +98,14 @@ test('Missing, partial and wrong handoff data cannot admit candidate observation
 		assert.equal(match(value, value), 'missing');
 	for (const checks of [[], [ok[0]], [['', sha], ok[1]], [ok[0], [sha, '2'.repeat(64)]]]) {
 		const rows = results('linux', checks, entries());
-		assert.equal(rows.filter((r) => r.status === 'blocked').length, 10);
+		assert.equal(rows.filter((r) => r.status === 'blocked').length, 9);
 		assert.deepEqual(
 			rows.filter((r) => r.status === 'pass').map((r) => r.lane),
-			Array(4).fill('checkout'),
+			[...Array(4).fill('checkout'), 'linux'],
 		);
-		assert(rows.filter((r) => r.lane !== 'checkout').every((r) => r.actual === ''));
+		assert(
+			rows.filter((r) => r.lane === 'setup' || r.lane === 'extra').every((r) => r.actual === ''),
+		);
 	}
 });
 test('Matching file hashes alone cannot admit another build or host', () => {
@@ -115,10 +117,13 @@ test('Matching file hashes alone cannot admit another build or host', () => {
 			const lines = results(host, ok, entries(), identity);
 			assert(
 				lines
-					.filter((r) => r.lane !== 'checkout')
+					.filter((r) => r.lane === 'setup' || r.lane === 'extra')
 					.every((r) => r.status === 'blocked' && r.actual === ''),
 			);
 			assert(lines.filter((r) => r.lane === 'checkout').every((r) => r.status === 'pass'));
+			const native = lines.filter((r) => r.lane === 'linux');
+			assert.equal(native.length, host === 'linux' ? 1 : 0);
+			assert(native.every((r) => !r.locked && r.status === 'pass'));
 			const draft = report(host, ok, entries(), identity);
 			assert(draft.includes('Handoff check | blocked · ' + field));
 			assert.doesNotMatch(draft, /private input/);
@@ -381,5 +386,81 @@ test('Both languages give the separate Run profile for all four packaged example
 	]) {
 		const draft = report(host, ok, entries(), handoff(target));
 		assert.match(draft, /https:\/\/zryna\.com\/guides\/pilot\/#pilot-run-profiles/u);
+	}
+});
+
+test('Only a verified handoff and successful installation unlock setup results', () => {
+	for (const [host, target] of [
+		['linux', linuxTarget],
+		['windows', windowsTarget],
+	]) {
+		const source = handoff(target);
+		const items = entries();
+		for (const status of ['not run', 'blocked', 'fail']) {
+			items[0].status = status;
+			const rows = results(host, ok, items, source);
+			assert.equal(rows[0].status, status);
+			assert.equal(rows[0].locked, false);
+			for (const row of rows.slice(1)) {
+				if (row.lane === 'checkout' || row.lane === 'linux') {
+					assert.equal(row.locked, false);
+					assert.equal(row.status, 'pass');
+				} else {
+					assert.equal(row.locked, true);
+					assert.equal(row.status, 'blocked');
+					assert.equal(row.actual, '');
+				}
+			}
+			const draft = report(host, ok, items, source).split('## Source checkout only')[0];
+			assert.doesNotMatch(draft, /\| (pass|fail) \| i32/);
+		}
+		items[0].status = 'observed';
+		const ready = results(host, ok, items, source);
+		assert(ready.every((row) => !row.locked && row.status === 'pass'));
+	}
+});
+
+test('An interrupted handoff keeps untouched exercises unrun in both private reports', () => {
+	for (const [host, target] of [
+		['linux', linuxTarget],
+		['windows', windowsTarget],
+	]) {
+		const untouched = exercises.map(() => ({ status: 'not run', value: '' }));
+		const source = handoff(target);
+		for (const checks of [[], [ok[0], [sha, '7'.repeat(64)]]]) {
+			const rows = results(host, checks, untouched, source);
+			assert.equal(rows[0].status, 'blocked');
+			assert(rows[0].locked);
+			assert(rows.slice(1).every((r) => r.status === 'not run' && !r.actual));
+			const draft = report(host, checks, untouched, source);
+			assert.equal(draft.match(/\| blocked \|/g)?.length, 1);
+			assert.equal(draft.match(/\| not run \|/g)?.length, rows.length - 1);
+		}
+		const rows = results(host, ok, untouched, source);
+		assert(rows.every((row) => row.status === 'not run'));
+	}
+});
+
+test('The offline guides, blank forms and saved drafts route reports to the reviewer privately', async () => {
+	const files = unpack(await readFile('public/' + download));
+	const en = files.get('README.md').toString();
+	const hi = files.get('README-hi.md').toString();
+	assert.match(en, /Before installing, ask your reviewer how to return the report privately/);
+	assert.match(hi, /इंस्टॉल करने से पहले समीक्षक से रिपोर्ट भेजने का निजी तरीका पूछें/);
+	assert.match(en, /Never attach it to a public reply/);
+	assert.match(hi, /रिपोर्ट सार्वजनिक जवाब में न लगाएँ/);
+	assert.doesNotMatch(en, /post a short sanitized summary/);
+	assert.doesNotMatch(hi, /सामान्य प्रतिक्रिया के लिए/);
+	for (const [host, target] of [
+		['linux', linuxTarget],
+		['windows', windowsTarget],
+	]) {
+		for (const text of [
+			files.get(host + '-receipt.md').toString(),
+			report(host, ok, entries(), handoff(target)),
+		]) {
+			assert.match(text, /Share this report privately with your reviewer/);
+			assert.match(text, /Never attach it to a public reply/);
+		}
 	}
 });

@@ -1,6 +1,6 @@
 # Windows pilot receipt
 
-Keep this copy local until reviewed for disclosure. Use a separate receipt per host and exact candidate. See [English](README.md) or [हिंदी](README-hi.md). Leave names, credentials, private paths, raw logs, environment dumps, and project source out of the receipt.
+Share this report privately with your reviewer after removing private details. Never attach it to a public reply. Use a separate receipt per host and exact candidate. See [English](README.md) or [हिंदी](README-hi.md). Leave names, credentials, private paths, raw logs, environment dumps, and project source out of the receipt.
 
 ## Host and exact setup
 
@@ -22,7 +22,7 @@ Keep this copy local until reviewed for disclosure. Use a separate receipt per h
 
 Reference host is Windows Server 2022 x64. Record an existing Windows desktop as supplemental evidence.
 
-Use `pass`, `fail`, `blocked`, or `not run` in each status cell. If identity fails, stop and record the first mismatch. Record a stable diagnostic code and exit status when available. Add elapsed time and the method only if measured.
+Use `pass`, `fail`, `blocked`, or `not run` in each status cell. If identity fails, stop at the first mismatch and mark installation `blocked`. If installation is blocked or fails, leave later setup checks `not run`. Record any checkout comparison separately. Record a stable diagnostic code and exit status when available. Add elapsed time and the method only if measured.
 
 ## Installed setup
 
