@@ -298,6 +298,36 @@ test('The public worksheet keeps the fallback, pinned guidance and local-only co
 	}
 });
 
+test('Both worksheet languages explain how to record a failed project creation', async () => {
+	const page = await readFile('src/content/docs/guides/pilot.mdx', 'utf8');
+	const [english, hindi] = page.split('<h2 id="steps-hi"');
+	for (const [text, diagnostics] of [
+		[english, 'diagnostic code, exit status and issue number'],
+		[hindi, 'डायग्नोस्टिक कोड, एग्ज़िट स्टेटस और इश्यू नंबर'],
+	]) {
+		const paragraph = text.split(/\n\n/u).find((part) => part.includes('`zryna new`'));
+		assert.ok(paragraph, 'project creation guidance');
+		const instructions = paragraph.replace(/\s+/gu, ' ');
+		assert.match(instructions, /after a verified installation|इंस्टॉल की पुष्टि के बाद/u);
+		assert.match(instructions, /offline receipt|ऑफ़लाइन रिपोर्ट/u);
+		assert.match(instructions, /\*\*Scaffold hello\*\*/u);
+		assert.ok(instructions.includes(diagnostics));
+		assert.match(instructions, /\*\*Follow-up\*\*/u);
+		assert.match(instructions, /JavaScript and WebAssembly|JavaScript और WebAssembly/u);
+		assert.match(instructions, /`blocked`/u);
+		assert.match(instructions, /actual results blank|वास्तविक नतीजे के खाने खाली/u);
+	}
+});
+
+test('Both worksheet languages explain what to fill in after downloading the draft', async () => {
+	const page = await readFile('src/content/docs/guides/pilot.mdx', 'utf8');
+	const [english, hindi] = page.replace(/\s+/gu, ' ').split('<h2 id="steps-hi"');
+	assert.match(hindi, /डाउनलोड की गई Markdown रिपोर्ट.*संस्करण और एग्ज़िट कोड/u);
+	assert.match(hindi, /लगा समय.*मापने का तरीका/u);
+	assert.match(english, /downloaded Markdown draft.*versions and exit codes/u);
+	assert.match(english, /elapsed time.*measurement method/u);
+});
+
 test('The worksheet, offline guides and private drafts use the corrected editor exercise', async () => {
 	const root = 'https://github.com/zryna/zryna/blob/5290f45bb111b8de90d98f80f575b1f881a9e67d/';
 	const exercise = root + 'docs/PORTABLE_SETUP.md#editor-exercise';

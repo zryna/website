@@ -68,7 +68,15 @@ The public compiler download alone cannot be used here. [New to Zryna? Start wit
    record a separate checkout comparison.
 3. Follow the [fixed commands](https://github.com/zryna/zryna/blob/5290f45bb111b8de90d98f80f575b1f881a9e67d/docs/BETA_PILOT_KIT.md#fixed-candidate-exercise)
    for Linux or Windows PowerShell. Set the first path to the directory containing `setup.json`.
-   Keep the quotes around paths with spaces. Then follow the
+   Keep the quotes around paths with spaces.
+
+   If `zryna new` fails after a verified installation, record the failure under **Scaffold hello**
+   in the offline receipt. Include the diagnostic code, exit status and issue number if available.
+   If you use the worksheet, add those details under **Follow-up** in the downloaded draft.
+   Mark both CLI rows for JavaScript and WebAssembly as `blocked` and leave their actual results
+   blank.
+
+   Then follow the
    [editor exercise](https://github.com/zryna/zryna/blob/5290f45bb111b8de90d98f80f575b1f881a9e67d/docs/PORTABLE_SETUP.md#editor-exercise)
    with an isolated profile. Record only what you observe. Scalar and M2 support Run.
    Check M3 formatting and diagnostics separately.
@@ -97,8 +105,9 @@ Run profile.
 
 Save before you leave. Reloading the page clears the worksheet. The file checks and
 draft stay on your device. The report lists `compilerSource` for the bundled compiler
-separately from the outer setup revision. Fill in versions, exit codes, timing methods and other
-observations in the downloaded Markdown file. Use the
+separately from the outer setup revision. Open the downloaded Markdown draft on your device.
+Fill in the versions and exit codes you observed, along with any other results. If you measured
+elapsed time, add the time and the measurement method. Use the
 [checkout comparison](https://github.com/zryna/zryna/blob/5290f45bb111b8de90d98f80f575b1f881a9e67d/docs/BETA_PILOT_KIT.md#repository-local-cli-comparison)
 only with a separate compiler checkout. These results never count toward setup tests.
 
@@ -119,12 +128,21 @@ for suspected vulnerabilities. This worksheet cannot publish a beta or complete
   रिपोर्ट में पहली गड़बड़ी देखें और समीक्षक को बताएँ। सोर्स से किए गए परीक्षण अलग रखें। पेज छोड़ने
   से पहले रिपोर्ट सहेजें। निजी जानकारी, पासवर्ड या लॉग न जोड़ें।
 
+डाउनलोड की गई Markdown रिपोर्ट अपने डिवाइस पर खोलें। जो संस्करण और एग्ज़िट कोड मिले,
+उन्हें दर्ज करें और बाकी नतीजे भी लिखें। अगर किसी जाँच में लगा समय मापा है, तो समय और उसे मापने का तरीका लिखें।
+
 `zryna 0.2.3` की जाँच के बाद ही इंस्टॉल की पुष्टि करें। इंस्टॉल विफल होने पर उसका नतीजा दर्ज करें
 और सेटअप की बाकी जाँचों में `not run` रहने दें। सोर्स से अलग तुलना फिर भी दर्ज कर सकते हैं।
 
 [तय किए गए CLI कमांड](https://github.com/zryna/zryna/blob/5290f45bb111b8de90d98f80f575b1f881a9e67d/docs/BETA_PILOT_KIT.md#fixed-candidate-exercise) चलाने के लिए
 Linux या Windows PowerShell का उदाहरण चुनें। पहले पथ में उस फ़ोल्डर का पता लिखें जिसमें `setup.json` है।
 पथ में स्पेस हो तो उसके दोनों ओर के उद्धरण चिह्न रहने दें।
+
+इंस्टॉल की पुष्टि के बाद अगर `zryna new` विफल हो, तो ऑफ़लाइन रिपोर्ट में **Scaffold hello** की पंक्ति
+में विफलता दर्ज करें। उपलब्ध हों तो डायग्नोस्टिक कोड, एग्ज़िट स्टेटस और इश्यू नंबर लिखें।
+वर्कशीट इस्तेमाल करने पर ये जानकारी डाउनलोड की गई रिपोर्ट के **Follow-up** भाग में लिखें।
+JavaScript और WebAssembly की दोनों CLI पंक्तियों में `blocked` लिखें और वास्तविक नतीजे के खाने
+खाली छोड़ दें।
 
 [एडिटर का अभ्यास](https://github.com/zryna/zryna/blob/5290f45bb111b8de90d98f80f575b1f881a9e67d/docs/PORTABLE_SETUP.md#editor-exercise)
 करते समय फ़ॉर्मैट किए हुए `add` में `x + y` की जगह `x + missing` लिखें। त्रुटि संदेश देखें और बदलाव वापस लें।
