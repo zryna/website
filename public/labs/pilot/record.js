@@ -169,8 +169,8 @@ export function report(host, checks, entries, source = {}) {
 	const output = [
 		'# Private setup pilot draft',
 		'',
-		'[Fixed exercise](https://github.com/zryna/zryna/blob/2979b0b9f38f292d839a06473aa89b3f5a720396/docs/BETA_PILOT_KIT.md)',
-		'[Editor exercise](https://github.com/zryna/zryna/blob/2979b0b9f38f292d839a06473aa89b3f5a720396/docs/PORTABLE_SETUP.md#editor-exercise)',
+		'[Fixed exercise](https://github.com/zryna/zryna/blob/5290f45bb111b8de90d98f80f575b1f881a9e67d/docs/BETA_PILOT_KIT.md#fixed-candidate-exercise)',
+		'[Editor exercise](https://github.com/zryna/zryna/blob/5290f45bb111b8de90d98f80f575b1f881a9e67d/docs/PORTABLE_SETUP.md#editor-exercise)',
 		'[Run profile choices](https://zryna.com/guides/pilot/#pilot-run-profiles)',
 		'',
 		'Review before sharing. Omit secrets, source, logs and private paths.',
