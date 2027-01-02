@@ -11,10 +11,24 @@ Participation is optional. This is an exercise with an internal review candidate
 ## Check and run the setup
 
 1. Open the [local worksheet](https://zryna.com/guides/pilot/) or save a copy of the [Linux receipt](linux-receipt.md) or [Windows receipt](windows-receipt.md). Use one receipt per host and build, even when filenames match.
-2. Use the archive and independently supplied values from your reviewer. Ask for the exact target, outer setup commit and tree, unopened archive SHA-256, and extracted `setup.json` SHA-256. Check the unopened archive before extraction. In a new directory, verify the extracted manifest digest before comparing the target, commit, tree, and review status. If any value is missing or different, stop before the next step, record the first blocked field, and contact the reviewer. [Verification instructions](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/PORTABLE_SETUP.md#verify-before-running-anything)
-3. On the approved test host, install as an ordinary user. Use a separate project folder and fresh editor profile. Run the [fixed CLI commands](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/BETA_PILOT_KIT.md#fixed-candidate-exercise). Expect `zryna 0.2.3` and `i32 42` on JavaScript and WebAssembly. Record the outputs you actually see.
-4. Follow the [editor exercise](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/PORTABLE_SETUP.md#editor-exercise). In the formatted `add` function, replace `x + y` with `x + missing`. Check the diagnostic and undo the edit. In the M2 profile, format `control-flow.zry` twice, then save it before choosing **Zryna: Run Saved File**. The second format makes no edit and does not save the first one. Record scalar and M2 runs, formatting and diagnostic recovery, then M3 formatting and diagnostics as a separate row. M3 Run is unavailable in this setup. Use the [checkout comparison](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/BETA_PILOT_KIT.md#repository-local-cli-comparison) only if you already have a separate prepared checkout or the reviewer arranges one. Mark unavailable rows `not run`.
-5. Follow the [relocation, rollback and removal instructions](https://github.com/zryna/zryna/blob/9301004a415021837172b8eb40789a0576759e0d/docs/PORTABLE_SETUP.md#relocation-rollback-and-removal) if included in your handoff. Keep your project and unrelated files. Record which steps you observed.
+2. Use the archive and independently supplied values from your reviewer. Ask for the exact target, outer setup commit and tree, unopened archive SHA-256, and extracted `setup.json` SHA-256. Check the unopened archive before extraction. In a new directory, verify the extracted manifest digest before comparing the target, commit, tree, and review status. If any value is missing or different, stop before the next step, record the first blocked field, and contact the reviewer. [Verification instructions](https://github.com/zryna/zryna/blob/2979b0b9f38f292d839a06473aa89b3f5a720396/docs/PORTABLE_SETUP.md#verify-before-running-anything)
+3. On the approved test host, install as an ordinary user. Use a separate project folder and fresh editor profile. Run the [fixed CLI commands](https://github.com/zryna/zryna/blob/2979b0b9f38f292d839a06473aa89b3f5a720396/docs/BETA_PILOT_KIT.md#fixed-candidate-exercise). Expect `zryna 0.2.3` and `i32 42` on JavaScript and WebAssembly. Record the outputs you actually see.
+4. Follow the [editor exercise](https://github.com/zryna/zryna/blob/2979b0b9f38f292d839a06473aa89b3f5a720396/docs/PORTABLE_SETUP.md#editor-exercise). In the formatted `add` function, replace `x + y` with `x + missing`. Check the diagnostic and undo the edit. For `control-flow.zry`, use **Zryna: Select Editor Profile** and choose **M2 control flow**. Format the file twice, then save it before choosing **Zryna: Run Saved File**. The second format makes no edit and does not save the first one. Record scalar and M2 runs, formatting and diagnostic recovery, then M3 formatting and diagnostics as a separate row. M3 Run is unavailable in this setup. Use the [checkout comparison](https://github.com/zryna/zryna/blob/2979b0b9f38f292d839a06473aa89b3f5a720396/docs/BETA_PILOT_KIT.md#repository-local-cli-comparison) only if you already have a separate prepared checkout or the reviewer arranges one. Mark unavailable rows `not run`.
+5. Follow the [relocation, rollback and removal instructions](https://github.com/zryna/zryna/blob/2979b0b9f38f292d839a06473aa89b3f5a720396/docs/PORTABLE_SETUP.md#relocation-rollback-and-removal) if included in your handoff. Keep your project and unrelated files. Record which steps you observed.
+
+## Run the saved examples
+
+Choose a Run profile each time you run a saved file. Start **Zryna: Run Saved File** and select
+the listed profile in the first menu, **Zryna: Select Run profile**. Then choose the export and
+target and enter each argument when prompted. Use these choices if the setup README omits the
+Run profile.
+
+| File               | Run profile       | Export       | Target        | Arguments    | Expected result |
+| ------------------ | ----------------- | ------------ | ------------- | ------------ | --------------- |
+| `main.zry`         | `i32-v1`          | `add`        | `javascript`  | `13`, `-4`   | `i32 9`         |
+| `main.zry`         | `i32-v1`          | `double`     | `webassembly` | `13`         | `i32 26`        |
+| `control-flow.zry` | `control-flow-v1` | `accumulate` | `javascript`  | `true`, `5`  | `i32 10`        |
+| `control-flow.zry` | `control-flow-v1` | `accumulate` | `webassembly` | `false`, `3` | `i32 -6`        |
 
 ## Return a sanitized result
 
